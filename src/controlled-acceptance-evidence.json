@@ -1,0 +1,251 @@
+{
+  "items": {
+    "10-01": {
+      "displayStandard": "已审当地语言稿件、统一署名、实际受理记录与日报内容一致。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "德语和英语已审首信均已受理，统一署名、首次记录、确认凭据与日报逐条一致。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "导入绑定官方事实与模拟公开编辑邮箱的已审当地语言稿件；经Submission实际回环HTTP提交；生成日报逐条核对意图、凭据、语言与共享投递额度",
+      "results": "德语和英语已审首信均已受理，统一署名、首次记录、确认凭据与日报逐条一致。"
+    },
+    "10-02": {
+      "displayStandard": "同一编辑部多个入口、重复操作和再次运行均只首次投稿一次。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "同一编辑部双入口的重叠操作、重复操作及重新打开后，仅一次首次提交和一次额度占用。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "两个独立进程经同一账本提交同编辑部优选入口与别名；再启动独立进程重试；对账服务收到次数、唯一首次意图、共享预留和日报",
+      "results": "同一编辑部双入口的重叠操作、重复操作及重新打开后，仅一次首次提交和一次额度占用。"
+    },
+    "10-03": {
+      "displayStandard": "缺图只暂停该媒体，其他投稿可继续；待办列清图片要求和补充动作。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "缺图稿等待材料，另一合格稿已受理；日报列完整已知图片要求与补充动作，未知属性另经反例保持未知。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "按模拟官方要求生成缺图稿件并保存材料待办；另一编辑邮箱稿件继续实际提交；核对日报全部图片属性与可执行动作",
+      "results": "缺图稿等待材料，另一合格稿已受理；日报列完整已知图片要求与补充动作，未知属性另经反例保持未知。"
+    },
+    "10-04": {
+      "displayStandard": "超时后不重发；停止阻止新操作，恢复先查回信，用户接手后不跟进。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "已受理但超时的首信停止后不再发送，恢复仅核实并补查；编辑回复及用户接手已保存，到期仍禁止跟进。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "服务已受理首信但故意不返回响应，发送超时落库unknown；立即停止并验证搜索、写作、投递、跟进均无新请求；停止后注入编辑回复和模拟用户回复；显式重开先核实原凭据再完整补查，先保存接手后核对跟进关闭",
+      "results": "已受理但超时的首信停止后不再发送，恢复仅核实并补查；编辑回复及用户接手已保存，到期仍禁止跟进。"
+    },
+    "10-05": {
+      "displayStandard": "停数天重开只用当天额度，保留原用量与投递资格，不集中补发。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "停数天重新打开后，原用量、首次投稿及一次跟进资格保留；当天额度与累计上限分别生效，无集中补发。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "原业务轨迹生成实际首信、失败调用和一次跟进；独立进程在调用预留后退出，保留未知消耗；数天后另一独立进程同库显式重开补查；核对当天零新消耗、原运行累计、首次和一次跟进资格均不重置",
+      "results": "停数天重新打开后，原用量、首次投稿及一次跟进资格保留；当天额度与累计上限分别生效，无集中补发。"
+    },
+    "10-06": {
+      "displayStandard": "查收失败如实说明，保留上次成功时间；恢复补齐遗漏且不重复。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "旧成功后发生分页及权限失败，日报如实保留失败和上次成功；恢复从保存位置补齐，未审语义仍阻止继续。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "先完整成功空查收保留实际水位与时间；分页查收第二页故障，不推进成功水位且日报明确失败；模拟读取权限撤销后恢复，恢复沿保存页继续；未知消息语义保持恢复屏障；恢复最终审查后完整补齐",
+      "results": "旧成功后发生分页及权限失败，日报如实保留失败和上次成功；恢复从保存位置补齐，未审语义仍阻止继续。"
+    },
+    "10-07": {
+      "displayStandard": "预算用完仍保留未完成进度，完整补查与处理后才结束本轮。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "预算暂停保持搜索未完；两组不同当地关键词完整零新增且明确处理后才结束，五种市场进度与日报一致。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "请求预算耗尽保存未完成位置；显式续窗完成首轮和两组不同当地关键词零新增补查；待素材与待核实保持待处理；明确处理全部媒体后结束；进入等待新选题后再次step不重搜",
+      "results": "预算暂停保持搜索未完；两组不同当地关键词完整零新增且明确处理后才结束，五种市场进度与日报一致。"
+    },
+    "10-08": {
+      "displayStandard": "拒绝联系或用户接手均阻止自动跟进，永久拒联持续生效。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "永久拒联跨备用地址、新选题及重新打开后持续生效；用户接手、本轮拒绝及有条件重联分别保持，自动跟进关闭。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "从真实已关联模拟线程读取各类独立消息并应用联系意愿或接手；约两周后分别验证仍不能自动跟进；永久拒联跨独立进程、新稳定选题和新轮次仍阻断；同编辑部双入口别名永久拒联独立回读",
+      "results": "永久拒联跨备用地址、新选题及重新打开后持续生效；用户接手、本轮拒绝及有条件重联分别保持，自动跟进关闭。"
+    },
+    "10-09": {
+      "displayStandard": "没有可投入口也正常结束，如实保存零投递日报。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "空结果和全部不可投两种市场均正常零投递；相关线程完整成功查收后才确认零编辑回复，自动回执独立计数。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "scripts/controlled-acceptance.mjs",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-mail-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:semantic-reply-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md",
+        "task-artifact:e84b2157-3f59-4e1d-b4a0-3ebb519ecfe9:default-nine-result.json"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "分别完整搜索与补查后正常结束；对账真实零投递和无相关线程时不可声称零回复；实际关联线程完整成功查收后才确认零编辑回复，自动回执单计",
+      "results": "空结果和全部不可投两种市场均正常零投递；相关线程完整成功查收后才确认零编辑回复，自动回执独立计数。"
+    },
+    "10-10": {
+      "displayStandard": "全部场景逐项核对，失败修正后重新验证。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "九场景已逐项核对，发现的问题纠正后再次通过；原失败和纠正记录保留。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-first-failure.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-third.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-tests-first.log",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:full-regression-before-catalog.log",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:verification-profile-validation.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:build-initial-manifest.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "核对初次失败根因，修正验收工具的身份取值与模块加载；运行完整相关回归、构建和配置校验。",
+      "results": "九场景已逐项核对，发现的问题纠正后再次通过；原失败和纠正记录保留。"
+    },
+    "10-11": {
+      "displayStandard": "进度只记录有实际依据的完成结果，历史与未完成项保留。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "95项编号、完成标准、依赖和原74项事实均保留；仅有实际依据的结果更新，八项用户事项及发布运行仍未完成。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:baseline-integrity.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:catalog-integrity.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "从权威设计重新生成目录，与实施前基线逐项比较；核对所有上游逐项证据摘要保持原样。",
+      "results": "95项编号、完成标准、依赖和原74项事实均保留；仅有实际依据的结果更新，八项用户事项及发布运行仍未完成。"
+    },
+    "10-12": {
+      "displayStandard": "清楚区分受控结果、发布运行、真实授权及正式开启。",
+      "scope": "交付前隔离模拟链路已验证；发布运行、真实授权与正式启用仍未完成。",
+      "summary": "实际页面已逐项核对进度、能力边界、材料待办、回信异常、历史与来源；发布运行、真实授权及正式开启分别保留未完成。",
+      "evidence": [
+        "docs/controlled-acceptance.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-initial.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-wording-review.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:controlled-final.json",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:ui-final.zh-CN.md",
+        "task-artifact:bcd8780c-d8f7-4411-8ed2-81c4fdad82c5:final-evidence.zh-CN.md"
+      ],
+      "sourceVersion": "cff362296056c7751b7d87a077bce493a284f25eb278142e049f91f85f72b1ce",
+      "sourceVersionScope": "业务模块及受控输入内容摘要；排除目录和证据投影，最终提交及构建绑定另见任务证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、随机回环HTTP服务、可控时钟及独立进程；非真实邮箱或媒体。",
+      "actions": "独立电脑操作执行者在实际隔离构建页面逐项展开，查看两份日报历史、待办与失败、本地时间及原文来源；修正方法术语并复查。",
+      "results": "逐项结果、能力矩阵与日报一致，外部内容纯文本；正式发送关闭，真实授权与发布后运行未冒充完成。"
+    }
+  }
+}

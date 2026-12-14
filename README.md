@@ -1,0 +1,29 @@
+# ReachBot
+
+当前后端保留基础能力、官网资料、媒体发现、编辑部账本、投稿写作、受控提交、回信与一次跟进、启停预算、不可变日报和端到端受控验证。四页渠道工作台通过唯一适配层复用这些业务事实，日常界面为收件与待办、分发任务、产品与素材、设置。95 项建设目录、十一项历史及完整模拟验证能力保留在后端公开投影与验证入口，生产页面不再承载旧三页和工程建设面板。正式发送持续关闭，未连接真实邮箱；模拟和本机回环结果不代表真实授权或正式启用。
+
+一期接通已审查官网快照导入、完整配置版本保存、受控启停、现有媒体日程、缺图复核和账本处置。多项目元数据、多渠道任务管理、本地素材存储和手动提交归档仍为二期，页面明确显示边界，不伪造持久化。四语界面与页签偏好仅保存于按项目隔离的浏览器偏好；业务状态不在浏览器中持久化。
+
+需要 Node 24.22.1 或更新版本，无第三方依赖。建议使用专用、权限为 0700 的仓库外数据目录：
+
+```sh
+DOMORE_PROJECT_ID=your-project-id DOMORE_DATA_PATH=/private/application-data/domore/state.sqlite node src/server.mjs
+node --test test/*.test.mjs
+node scripts/build.mjs
+```
+
+服务只监听 `127.0.0.1`，默认端口 4317。可用 `PORT` 指定端口。配置保存后保持关闭；收件与待办、分发任务、产品与素材、设置四页共用同库只读状态，所有业务请求收口于唯一适配层；现有配置通过完整版本封套保存。业务历史及显式受控测试能力保留在后端及验证入口，生产界面不再承载旧建设详情面板。项目身份与数据库必须明确绑定，归属不明的旧库不会自动认领。启动、构建和查看不会自动联网。
+
+构建输出默认 `dist`，可以重复执行，已有文件须与自身清单及摘要一致且无额外文件；自定义目录须为空，也可 `node scripts/build.mjs /path/to/new-artifact`。产物包含启动入口、页面、目录与摘要。构建 Git 程序可由 `MAH_GIT_EXECUTABLE` 注入；MAH 任务使用其绑定的 Git guard。发布适配器由独立脚本负责，构建本身不证明已经发布。
+
+边界、接口和验证范围见 [基础验证说明](docs/foundation.md) 、[官网资料说明](docs/official-materials.md) 与 [媒体发现说明](docs/media-discovery.md) 、[去重与市场进度说明](docs/editorial-ledger.md) 、[投稿写作说明](docs/local-writing.md) 与 [发信与表单说明](docs/submission.md) 与 [回信与跟进说明](docs/reply-followup.md) 、[启停与预算说明](docs/run-control.md) 与 [日报说明](docs/daily-report.md)。
+
+阶段08独立交付前检查：`node scripts/verify-profile.mjs submission-run-control`。该配置验证模拟和隔离开发边界，不代表正式启用、真实邮箱、自然触发或发布后R-01已通过。
+
+阶段09独立交付前检查：`node scripts/verify-profile.mjs submission-daily-report`。按配置选择首页或历史位置，选择业务日期生成并查看已保存快照；旧日报不会随后续查收和账本更新而改写。新生成的过去日期报告明确标注生成时状态，不冒充过去已知的事实。日报不触发搜索、查收、模型调用或发送。
+
+阶段10统一受控验收入口：`node scripts/verify-profile.mjs submission-controlled-acceptance`。九场景和十二项逐项依据见[端到端受控验收与能力矩阵](docs/controlled-acceptance.md)；开发受控结果、发布后运行、真实授权与正式开启分别记录。交付前配置完整覆盖九业务场景、四项隔离检查和受控定时；日报HTTP对账不代表浏览器观察。发布后 `submission-runtime` 使用独立只读入口，仅核对规范开发发布完整身份与产物、观察已有服务的固定GET接口；不执行受控场景或导入目标业务模块。当前自然记录缺少产生时发布身份，即使存在记录也明确未就绪（退出2），不继承历史R-01。
+
+渠道运营实现与交付前验证边界见[四页工作台说明](docs/channel-operations.md)。专项入口：`node scripts/verify-profile.mjs channel-operations-source`。本步骤页面冒烟不替代后续独立四页、侧边栏入口或开发版整体验收。
+
+在 Project Git 根目录运行源码项目入口：`npm --prefix components/app run project-entry -- --project-root /absolute/project/root --port 4317`。MAH 的“渠道运营”入口使用同一准备器，前台等待项目、源码和页面资源核验后退出，并在主窗口内部打开；不会打开系统浏览器。独立 Node 也可直接运行 `scripts/project-entry.mjs --project-root /absolute/project/root`。运行目录、端口、复用和失败恢复见[项目入口说明](docs/project-entry.md)。该入口从源码运行，不改变发布构建合同。

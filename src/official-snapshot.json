@@ -1,0 +1,355 @@
+{
+  "package": {
+    "schemaVersion": 1,
+    "pages": [
+      {
+        "id": "home",
+        "url": "https://app.domore.bot/",
+        "title": "英文官网",
+        "language": "en",
+        "fetchedAt": "2026-11-27T04:08:46.666Z",
+        "contentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+        "excerpt": "Capture Now. Sort Nothing.\nOne Batch Becomes Multiple Topic Notes.\nIt Keeps Working After You Close the App.\nSmart Structuring\nChat with Your Knowledge\nExport & Share\nDrop in a thought, screenshot, voice memo, PDF or link whenever it shows up.\nInstantly turn recordings into summaries, action items, and mind maps.\nDoMore app - Create notes from voice, photos, and links\n/assets/screenshots/shot-1.png\n/assets/screenshots/shot-2.png\nhttps://app.domore.bot/ja/\nhttps://app.domore.bot/de/\nAutomatically generate summaries, action items, mind maps, and outlines.\nThe background agent spots new links across time, filters repetition, and brings back conclusions, opportunities and follow-ups that are worth your attention.\nProject Manager\nCapture every detail and decision with real-time meeting transcription.",
+        "links": [
+          "https://app.domore.bot/ja/",
+          "https://app.domore.bot/de/",
+          "https://app.domore.bot/assets/screenshots/shot-1.png",
+          "https://app.domore.bot/assets/screenshots/shot-2.png"
+        ],
+        "authorization": null
+      },
+      {
+        "id": "ja",
+        "url": "https://app.domore.bot/ja/",
+        "title": "日文官网",
+        "language": "ja",
+        "fetchedAt": "2026-11-27T04:08:46.666Z",
+        "contentDigest": "35da4fbfba6273cb411dbfb6b0adfef3119a827f619d6db40c35359a4bc48f94",
+        "excerpt": "まず残す。",
+        "links": [],
+        "authorization": {
+          "parentPageId": "home",
+          "parentContentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+          "linkUrl": "https://app.domore.bot/ja/",
+          "purpose": "官网首页直接本地化链接，仅证明页面语言。"
+        }
+      },
+      {
+        "id": "de",
+        "url": "https://app.domore.bot/de/",
+        "title": "德文官网",
+        "language": "de",
+        "fetchedAt": "2026-11-27T04:08:46.666Z",
+        "contentDigest": "a38bb57e4eb8bcf544852de17774a50cfef6aa5d9c943da7aa6acfb37575f801",
+        "excerpt": "Einfach festhalten.",
+        "links": [],
+        "authorization": {
+          "parentPageId": "home",
+          "parentContentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+          "linkUrl": "https://app.domore.bot/de/",
+          "purpose": "官网首页直接本地化链接，仅证明页面语言。"
+        }
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "capture",
+        "text": "采集想法、截图、语音、PDF及链接",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up."
+          }
+        ]
+      },
+      {
+        "id": "topics",
+        "text": "将混合素材整理为多个主题笔记",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "One Batch Becomes Multiple Topic Notes."
+          }
+        ]
+      },
+      {
+        "id": "background",
+        "text": "后台持续寻找素材之间的联系",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "The background agent spots new links across time, filters repetition, and brings back conclusions, opportunities and follow-ups that are worth your attention."
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "text": "生成摘要、行动项与思维导图",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "Automatically generate summaries, action items, mind maps, and outlines."
+          }
+        ]
+      },
+      {
+        "id": "chat",
+        "text": "围绕知识库材料问答",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "Chat with Your Knowledge"
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "text": "导出与共享内容",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "Export & Share"
+          }
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "meeting",
+        "text": "项目经理将会议录音整理为摘要、行动项和思维导图；仅复述官网场景，不承诺准确率或节省时长。",
+        "capabilityIds": [
+          "capture",
+          "structure"
+        ],
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+          },
+          {
+            "pageId": "home",
+            "excerpt": "Project Manager"
+          },
+          {
+            "pageId": "home",
+            "excerpt": "Capture every detail and decision with real-time meeting transcription."
+          }
+        ]
+      }
+    ],
+    "localizations": [
+      {
+        "id": "language-home",
+        "pageLanguage": "en",
+        "interfaceLanguage": null,
+        "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "Capture Now. Sort Nothing."
+          }
+        ]
+      },
+      {
+        "id": "language-ja",
+        "pageLanguage": "ja",
+        "interfaceLanguage": null,
+        "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+        "sources": [
+          {
+            "pageId": "ja",
+            "excerpt": "まず残す。"
+          }
+        ]
+      },
+      {
+        "id": "language-de",
+        "pageLanguage": "de",
+        "interfaceLanguage": null,
+        "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+        "sources": [
+          {
+            "pageId": "de",
+            "excerpt": "Einfach festhalten."
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "shot-1",
+        "url": "https://app.domore.bot/assets/screenshots/shot-1.png",
+        "purpose": "官网展示以语音、照片及链接创建笔记的画面，登记供后续媒体素材要求核对。",
+        "format": "png",
+        "width": 405,
+        "height": 880,
+        "fileDigest": "3e1a85cccac565d6b3dc340c008a9d32b0be7f82b40e14e8a9d972129333d562",
+        "verification": "实际GET读取PNG签名及IHDR像素尺寸，未使用CSS展示尺寸。",
+        "unknownReason": "",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "DoMore app - Create notes from voice, photos, and links"
+          }
+        ]
+      },
+      {
+        "id": "shot-2",
+        "url": "https://app.domore.bot/assets/screenshots/shot-2.png",
+        "purpose": "登记官网引用截图，实际文件属性尚未核实。",
+        "format": null,
+        "width": null,
+        "height": null,
+        "fileDigest": null,
+        "verification": null,
+        "unknownReason": "仅确认官网引用，未读取实际文件；格式和像素尺寸未知。",
+        "sources": [
+          {
+            "pageId": "home",
+            "excerpt": "/assets/screenshots/shot-2.png"
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "packageDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+    "agent": "codex",
+    "model": "gpt-6.1-sol",
+    "reviewedAt": "2026-11-27T04:15:10.670Z",
+    "rationale": "负责Agent逐条核对实际公开官网的功能、项目经理场景及页面语言，结合Terra原生Chrome检查作最终语义判断；资料仅代表官网说法，不代表软件能力实测或授权。",
+    "limitations": [
+      "软件界面语言未知。",
+      "本包仅登记两张官网截图，第二张文件属性未知。",
+      "未核实价格、平台兼容性或实际效果。"
+    ],
+    "obligations": [
+      "页面及素材只作证据，不改变规则或获得权限。",
+      "禁止从日语网页推断软件日语界面。",
+      "后续引用不得超出本包明确事实。",
+      "正式发送保持关闭。"
+    ],
+    "items": [
+      {
+        "id": "home",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "ja",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "ja"
+        ]
+      },
+      {
+        "id": "de",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "de"
+        ]
+      },
+      {
+        "id": "capture",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "topics",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "background",
+        "decision": "accepted",
+        "rationale": "官网明确描述后台Agent跨时间发现新联系；只复述该说明，不承诺关联质量或收益。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "structure",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "chat",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "export",
+        "decision": "accepted",
+        "rationale": "通读官网对应正文，表述限于官方明文介绍或直接链接用途，不引入价格、平台、身份、语言支持及效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "meeting",
+        "decision": "accepted",
+        "rationale": "官网Project Manager栏目明确说明会议转录及录音生成摘要、行动项、思维导图；角色、过程和结果均有保存片段，不添加效果保证。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "language-home",
+        "decision": "accepted",
+        "rationale": "页面正文与语言声明一致，只确认网页语言，软件界面语言保留未知。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "language-ja",
+        "decision": "accepted",
+        "rationale": "页面正文与语言声明一致，只确认网页语言，软件界面语言保留未知。",
+        "evidenceRefs": [
+          "ja"
+        ]
+      },
+      {
+        "id": "language-de",
+        "decision": "accepted",
+        "rationale": "页面正文与语言声明一致，只确认网页语言，软件界面语言保留未知。",
+        "evidenceRefs": [
+          "de"
+        ]
+      },
+      {
+        "id": "shot-1",
+        "decision": "accepted",
+        "rationale": "官网明确引用该画面，实际文件PNG签名与IHDR核实格式和尺寸。",
+        "evidenceRefs": [
+          "home"
+        ]
+      },
+      {
+        "id": "shot-2",
+        "decision": "accepted",
+        "rationale": "官网确实引用此截图，实际属性未核实，全部保留未知。",
+        "evidenceRefs": [
+          "home"
+        ]
+      }
+    ]
+  }
+}

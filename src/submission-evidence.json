@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "canonicalSource": "docs/architecture/domore-editorial-submission.md",
+  "items": {
+    "06-01": {
+      "displayStandard": "仅获受控发送或核实权限后才能操作；正式邮箱仍关闭。",
+      "scope": "仅获受控发送或核实权限后才能操作；正式邮箱仍关闭。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "未授权、撤销及权限错误时均没有提交到达；真实邮箱仍未连接。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "每次请求重新解析受控授权，测试未授权、撤销、错误权限、正式及外域拒绝",
+          "result": "零未授权发送到达；公开投影无秘密。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0",
+          "environment": "Terra实际原生Chrome与隔离开发构建产物",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "默认未绑定界面显示权限未提供且不能开启；受控界面与正式发送分别显示，正式发送保持关闭。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-exact-commit.zh-CN.md"
+        }
+      ]
+    },
+    "06-02": {
+      "displayStandard": "所有语言的邮件显示名和正文落款均为DoMore Team。",
+      "scope": "所有语言的邮件显示名和正文落款均为DoMore Team。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "德英实际受控邮件的显示名、标题、正文与保存稿件一致；改名和头字段注入被阻止。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "逐稿语义审查德英完整标题正文，在接收端核对邮件头与组合落款，并测试署名及头注入反例",
+          "result": "两语言邮件与保存的已审稿件一致；署名及格式反例拒绝。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0；先前工作树构建，源码及文件摘要见initial-build-manifest.json；最新精确提交另有只读回读",
+          "environment": "Terra原生Chrome操作先前隔离构建；最新精确构建通过受保护API驱动并由界面只读回读，二者分开记录",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "界面预览德英完整稿件、邮件方式、DoMore Team显示名和落款；没有把受理称作送达或已读。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-final.zh-CN.md"
+        }
+      ]
+    },
+    "06-03": {
+      "displayStandard": "停止后不再发起新请求，已发出的结果继续保存。",
+      "scope": "停止后不再发起新请求，已发出的结果继续保存。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "意图保存后、表单预检后及提交前停止均阻止新提交；在途请求保留实际结果。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "独立进程与三个受控屏障执行停止，核对HTTP请求启动与停止事务顺序",
+          "result": "停止先完成则不产生新POST；在途受理仍保存，持久关闭可回读。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0；先前工作树构建，源码及文件摘要见initial-build-manifest.json；最新精确提交另有只读回读",
+          "environment": "Terra原生Chrome操作先前隔离构建；最新精确构建通过受保护API驱动并由界面只读回读，二者分开记录",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "点击立即停止后，受控及正式均显示关闭，提交按钮禁用并显示关闭原因；此界面观察不替代竞争测试。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-final.zh-CN.md"
+        }
+      ]
+    },
+    "06-04": {
+      "displayStandard": "邮件和表单共享每日投递额度，重叠操作不能超限。",
+      "scope": "邮件和表单共享每日投递额度，重叠操作不能超限。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "重叠执行只占一次额度，不同媒体竞争不超限；未知记录跨日仍不能重发。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "不同编辑部邮件和表单多进程竞争日额度，按Asia/Tokyo测试日界与未知意图重启；核对共享调用账本",
+          "result": "日预留与唯一意图原子保存；失败和未知不返额，普通HTTP没有虚构模型调用。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0；先前工作树构建，源码及文件摘要见initial-build-manifest.json；最新精确提交另有只读回读",
+          "environment": "Terra原生Chrome操作先前隔离构建；最新精确构建通过受保护API驱动并由界面只读回读，二者分开记录",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "界面显示预留从2/4推进到4/4，核实不改变额度；额度耗尽时提交按钮禁用并显示原因。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-final.zh-CN.md"
+        }
+      ]
+    },
+    "06-05": {
+      "displayStandard": "隔离邮箱收到与已审稿件一致的邮件，受理只记已发送。",
+      "scope": "隔离邮箱收到与已审稿件一致的邮件，受理只记已发送。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "两种语言的受控邮箱实际收到邮件；权限、跳转和异常结果不冒充成功。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "启动真实回环HTTP服务，发送已审德英稿，核对接收内容、重定向、权限和畸形响应",
+          "result": "实际受理只记已发送，不声称送达、已读或采用；正式外发为零。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0；先前工作树构建，源码及文件摘要见initial-build-manifest.json；最新精确提交另有只读回读",
+          "environment": "Terra原生Chrome操作先前隔离构建；最新精确构建通过受保护API驱动并由界面只读回读，二者分开记录",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "德语邮箱操作显示已发送并说明只代表受控受理；英语先待确认后凭核实显示已发送。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-final.zh-CN.md"
+        }
+      ]
+    },
+    "06-06": {
+      "displayStandard": "每次投稿先留下唯一记录，崩溃和重启不会获得再次发送资格。",
+      "scope": "每次投稿先留下唯一记录，崩溃和重启不会获得再次发送资格。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "已保存稿件和投稿记录在崩溃后仍可核对，归并冲突保留历史与额度。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "在意图后、请求开始后、响应后及结果写入未提交四处注入独立进程崩溃，核对迁移与归并",
+          "result": "唯一意图永久阻断重发；事务回滚和未知结果可追溯，旧数据保留。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0",
+          "environment": "Terra实际原生Chrome与隔离开发构建产物",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "应用重启后四条记录、两种待表单原因及4/4额度保持可见，正式和受控均关闭。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-exact-commit.zh-CN.md"
+        }
+      ]
+    },
+    "06-07": {
+      "displayStandard": "表单凭据须对应本稿；需要登录、验证码或未知要求时说明原因。",
+      "scope": "表单凭据须对应本稿；需要登录、验证码或未知要求时说明原因。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "受控表单确认凭据已保存；需要登录、验证码或未知要求时不提交并保留处理原因。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "真实HTTP表单预检及确认；匹配意图、稿件与入口凭据；对待表单状态执行顺序及并发核实反例",
+          "result": "确认具备持久对应凭据；已知未提交原因不被空核实或晚到响应覆盖。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0",
+          "environment": "Terra实际原生Chrome与隔离开发构建产物",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "界面分别显示需要登录和验证码的具体处理原因；修复后的待表单记录不提供核实按钮。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-exact-commit.zh-CN.md"
+        }
+      ]
+    },
+    "06-08": {
+      "displayStandard": "结果不明时先核实已有记录，查不到也不盲目重发。",
+      "scope": "结果不明时先核实已有记录，查不到也不盲目重发。 仅验证隔离受控环境；真实授权和正式启用仍未完成。",
+      "summary": "邮件与表单超时后用同一稿件的凭据核实；空结果、权限不足和冲突继续待确认。",
+      "evidence": [
+        {
+          "version": "0.6.0；精确提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、私有隔离存储、真实回环HTTP与独立进程；无真实账号或外部投稿",
+          "action": "模拟服务受理但响应丢失、未受理、核实中断、缺read权限与冲突回执，独立进程重启对账",
+          "result": "邮件及表单仅凭匹配证据推进，接收端POST次数不因核实或重启增加。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:exact-commit-tests.log"
+        },
+        {
+          "version": "0.6.0；先前工作树构建，源码及文件摘要见initial-build-manifest.json；最新精确提交另有只读回读",
+          "environment": "Terra原生Chrome操作先前隔离构建；最新精确构建通过受保护API驱动并由界面只读回读，二者分开记录",
+          "action": "查看稿件、方式、署名、受理/待确认/待表单原因、停止、额度和重启记录",
+          "result": "英语邮箱提交后先显示待确认，点击核实后显示已发送；界面明确未知结果不会盲目重发。",
+          "reference": "task-artifact:da2a10e3-c237-4663-a6f2-76fb0f850847:ui-final.zh-CN.md"
+        }
+      ]
+    }
+  }
+}

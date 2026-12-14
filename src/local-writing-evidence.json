@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "canonicalSource": "docs/architecture/domore-editorial-submission.md",
+  "items": {
+    "05-01": {
+      "displayStandard": "每份草稿只围绕一个有官网依据的场景，来源更新后仍可追溯。",
+      "scope": "每份草稿只围绕一个有官网依据的场景，来源更新后仍可追溯。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "两组不同编辑部输入分别得到关联草稿；无来源输入被阻止，资料更新和选题改名没有改写旧稿。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "建立德英输入、拒绝无来源场景、更新资料及选题显示名并回读历史",
+          "result": "两组输入、拒绝及不可变历史通过；写作没有新增选题或首次投稿意图。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "两组不同编辑部输入分别得到关联草稿；无来源输入被阻止，资料更新和选题改名没有改写旧稿。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-02": {
+      "displayStandard": "按编辑部实际接受的语言准备稿件，依据不明确时等待核实。",
+      "scope": "按编辑部实际接受的语言准备稿件，依据不明确时等待核实。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "可查看所选语言和编辑依据，语言不明确的媒体继续待核实。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "核对允许德英的表单及未说明语言的地区编辑部；篡改语言复用旧审查反例",
+          "result": "实际语言理由保留；不按国家批准，未知语言不进入草稿检查完成。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "可查看所选语言和编辑依据，语言不明确的媒体继续待核实。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-03": {
+      "displayStandard": "标题遵守已保存要求，并清楚说明所选的单一场景。",
+      "scope": "标题遵守已保存要求，并清楚说明所选的单一场景。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "德英标题均只说明会议录音整理；标题修改后须重新审查。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "审读两组标题与保存主题要求，修改标题并尝试复用旧审查",
+          "result": "单场景标题结论有来源；修改后旧批准失效。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "德英标题均只说明会议录音整理；标题修改后须重新审查。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-04": {
+      "displayStandard": "简短正文说明用途、具体场景和官网入口，不编造身份或经历。",
+      "scope": "简短正文说明用途、具体场景和官网入口，不编造身份或经历。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "正文可解释会议录音整理与官网入口；虚构经历和额外说法均未通过。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "逐稿审读完整正文，检查虚构经历、未列入事实列表的额外主张及历史更正",
+          "result": "完整正文审查与追加更正通过；旧错误记录保留，不以事实列表取代全文判断。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "正文可解释会议录音整理与官网入口；虚构经历和额外说法均未通过。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-05": {
+      "displayStandard": "所有语言稿件的显示名和落款均为DoMore Team。",
+      "scope": "所有语言稿件的显示名和落款均为DoMore Team。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "德英稿件署名一致，改名和缺失落款被阻止。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "核对显示名与落款，尝试改名、删署名及替换署名",
+          "result": "统一字段成立；不代表阶段06实际邮件头已验证。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "德英稿件署名一致，改名和缺失落款被阻止。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-06": {
+      "displayStandard": "每条产品说法都有明确官网依据，无依据说法须删除并重新审查。",
+      "scope": "每条产品说法都有明确官网依据，无依据说法须删除并重新审查。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "可查看功能出处与拒绝理由；平台、价格、第二场景、亲历和日语界面误推均被阻止。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "逐项事实及整稿审读，四类反例、错误出处、逐项整体矛盾和完整字段篡改",
+          "result": "逐项来源和整体结论一致；正文、事实或要求变化不能套用旧批准。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "可查看功能出处与拒绝理由；平台、价格、第二场景、亲历和日语界面误推均被阻止。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-07": {
+      "displayStandard": "语言、长度、字段、附件和提交方式符合保存要求，指定表单不能改邮箱。",
+      "scope": "语言、长度、字段、附件和提交方式符合保存要求，指定表单不能改邮箱。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "格式结果分项可见，格式符合也不会代替内容判断。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "运行满足及违反语言、字数、字段、附件、方式夹具及恶意要求反例；验证受保护接口",
+          "result": "确定格式、权限和体积校验通过；恶意文本不改变署名或发送边界。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "格式结果分项可见，格式符合也不会代替内容判断。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    },
+    "05-08": {
+      "displayStandard": "缺图时列明全部已知要求，只暂停相应媒体，补齐后重新检查。",
+      "scope": "缺图时列明全部已知要求，只暂停相应媒体，补齐后重新检查。 当前仅受控模拟，未进行真实模型调用或投稿。",
+      "summary": "缺图媒体显示画面、数量、格式、尺寸和要求链接，另一媒体仍完成草稿检查；恢复仅验证受控条件。",
+      "evidence": [
+        {
+          "version": "0.5.0；精确实现提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离存储；无真实账号或媒体访问",
+          "action": "并行生成缺图与无缺图稿，生成并核实隔离PNG替身、新版本复查、拒联后再检查及重启回读",
+          "result": "单媒体隔离、历史保留和受控恢复通过；未知属性保持未知，真实官网素材未补齐。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:exact-commit-tests.log"
+        },
+        {
+          "version": "0.5.0",
+          "environment": "实际隔离开发实例；Terra原生Chrome操作及重启回读",
+          "action": "查看稿件、来源、编辑语言、标题正文署名、事实格式、补图与更正结果",
+          "result": "缺图媒体显示画面、数量、格式、尺寸和要求链接，另一媒体仍完成草稿检查；恢复仅验证受控条件。 正式发送保持关闭。",
+          "reference": "task-artifact:edc14cfb-92fd-4c73-b814-972fdfe6b9b4:ui-writing.zh-CN.md"
+        }
+      ]
+    }
+  }
+}

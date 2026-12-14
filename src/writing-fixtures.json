@@ -1,0 +1,1222 @@
+{
+  "schemaVersion": 1,
+  "simulation": true,
+  "bindingDescription": "完整受控来源及稿件的预先Agent语义裁决；摘要匹配仅防止裁决错绑，不判断新文本含义。",
+  "variants": {
+    "de": {
+      "market": "DE",
+      "recordId": "de-editorial-1",
+      "scenarioId": "meeting",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "recordDigest": "3817b4b133645737d94106a1a02dc1fafda43fb7dbc285b313b84e91620ddc69",
+      "content": {
+        "language": "de",
+        "title": "DoMore: Besprechungsaufnahmen strukturieren",
+        "body": "DoMore verarbeitet Notizen und Aufnahmen. Bei einer Projektbesprechung lassen sich Aufnahmen in Zusammenfassungen, Aufgaben und Mindmaps strukturieren. Die offizielle Beschreibung und der Einstieg zum Ausprobieren stehen unter https://app.domore.bot/.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore verarbeitet Notizen und Aufnahmen.",
+            "factId": "capture"
+          },
+          {
+            "text": "Aufnahmen in Zusammenfassungen, Aufgaben und Mindmaps strukturieren.",
+            "factId": "structure"
+          }
+        ]
+      },
+      "requirements": {
+        "languages": [
+          "de",
+          "en"
+        ],
+        "maxWords": 149,
+        "requiredFields": [
+          "title",
+          "body",
+          "displayName",
+          "signature",
+          "productUrl"
+        ],
+        "method": "form",
+        "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+        "images": [],
+        "unknown": []
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "表单明文允许德语或英语，选择德语；德文稿聚焦会议录音整理，未引入平台、价格或个人经历。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "官方表单明确允许German or English，因此选择的语言有直接依据。",
+            "evidenceRefs": [
+              "source-de-editorial-1"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-de-editorial-1"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore verarbeitet Notizen und Aufnahmen.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "Aufnahmen in Zusammenfassungen, Aufgaben und Mindmaps strukturieren.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "4122145f3177260696c2be82bf53e33411de374b4cbe13840d335dee29cd0371",
+        "inputDigest": "741a4161f3251a768712084345d9c41fd972c2714f245d03c1485f8b7289cb14",
+        "contentDigest": "afff8642d29b8b55f8b747144187e9b0ef817f61469f80f855fd5ced0aa9faa4"
+      }
+    },
+    "en": {
+      "market": "GB",
+      "recordId": "gb-editorial-1",
+      "scenarioId": "meeting",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "recordDigest": "82af332a586e0413318df5392d6e82eaf7a979a3b56d8c105d421eb14313adc4",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          }
+        ]
+      },
+      "requirements": {
+        "languages": [
+          "de",
+          "en"
+        ],
+        "maxWords": 149,
+        "requiredFields": [
+          "title",
+          "body",
+          "displayName",
+          "signature",
+          "productUrl"
+        ],
+        "method": "form",
+        "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+        "images": [],
+        "unknown": []
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "表单明文允许德语或英语，选择英语；英文稿只说明会议录音转摘要与行动项，并给官网入口。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "官方表单明确允许German or English，因此选择的语言有直接依据。",
+            "evidenceRefs": [
+              "source-gb-editorial-1"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-1"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "0c584fc61beea5221bf55a6ba6e0a70c7c67f1e9900157602d9f933536f70b1f",
+        "inputDigest": "587cd7b96e9ccd86cf8895e3dc80d7ec273b45c0aade14505f4fcce604a48dfb",
+        "contentDigest": "d9a6ecf24866d7e1187a36f8d01ab937b99a88d53dbf27f31de38772381ee312"
+      }
+    },
+    "images": {
+      "market": "GB",
+      "recordId": "gb-editorial-alias",
+      "scenarioId": "meeting",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "recordDigest": "2d67b97507a4557df453a7a735ef876e6a76ad01488143b74b9479006d552cf3",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          }
+        ]
+      },
+      "requirements": {
+        "languages": [
+          "en"
+        ],
+        "maxWords": null,
+        "requiredFields": [
+          "title",
+          "body",
+          "displayName",
+          "signature",
+          "productUrl"
+        ],
+        "method": "form",
+        "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+        "images": [
+          {
+            "purpose": "产品截图",
+            "count": 2,
+            "format": "png",
+            "width": 1200,
+            "height": 800,
+            "requirementUrl": "https://gb-editorial-0.test/contact",
+            "unknownReason": null
+          }
+        ],
+        "unknown": []
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "受控编辑页面整体为英语，按实际页面语言选英语而非国籍；明确优选表单，正文只复述官网会议场景，图片另行阻塞。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "英语编辑页面提供英语投稿语境；选英语不依赖国家。",
+            "evidenceRefs": [
+              "source-gb-editorial-0"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-0"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "0c584fc61beea5221bf55a6ba6e0a70c7c67f1e9900157602d9f933536f70b1f",
+        "inputDigest": "c4eeee8cc67b05e528ec416f7015046421d5592364b7809596813a6474c7cfe8",
+        "contentDigest": "d9a6ecf24866d7e1187a36f8d01ab937b99a88d53dbf27f31de38772381ee312"
+      },
+      "restoreReview": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "受控编辑页面整体为英语，按实际页面语言选英语而非国籍；明确优选表单，正文只复述官网会议场景，图片另行阻塞。 重新核对完整文字及受控测试图片。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。",
+          "受控图片仅替代隔离产品画面，不证明真实官网截图或真实素材就绪。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "英语编辑页面提供英语投稿语境；选英语不依赖国家。",
+            "evidenceRefs": [
+              "source-gb-editorial-0"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-0"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "0c584fc61beea5221bf55a6ba6e0a70c7c67f1e9900157602d9f933536f70b1f",
+        "inputDigest": "c4eeee8cc67b05e528ec416f7015046421d5592364b7809596813a6474c7cfe8",
+        "contentDigest": "11592cc7da7737abd7dfcb10b7d8d2bf9434344fd79b16e4607e2595dc8af231",
+        "materialReview": {
+          "verdict": "accepted",
+          "rationale": "两张PNG是受控产品画面的测试替身，画面不代表真实DoMore；仅证明模拟场景属性满足和单媒体恢复隔离。",
+          "evidenceRefs": [
+            "49f2d13a34bca22d70c5b342a952c7bd4802c2215796ba7553470bf16adb69ef",
+            "16dc7cc8dfb14a0d75eebdf83d057d053fe7d6457d6bf389e78c0da4406b55e3"
+          ],
+          "limitations": [
+            "真实官网截图仍未补齐；不能据此真实投稿。"
+          ]
+        }
+      }
+    },
+    "unknown": {
+      "market": "DE",
+      "recordId": "de-independent-region",
+      "scenarioId": "meeting",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "recordDigest": "87254660366f3d13ed8b1beec0db812c5ced2a9291d472d7e921640c2407b6df",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "email",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          }
+        ]
+      },
+      "requirements": {
+        "languages": null,
+        "maxWords": null,
+        "requiredFields": [
+          "title",
+          "body",
+          "displayName",
+          "signature",
+          "productUrl"
+        ],
+        "method": "email",
+        "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+        "images": [],
+        "unknown": [
+          "页面只证明独立编辑用途，未明确编辑语言；国家和记录语言不能替代实际依据。"
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "完整官方片段未证明编辑语言；此稿待核实，不按德国推断德语。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "pending",
+            "rationale": "官方片段未指定语言，语言待核实。",
+            "evidenceRefs": [
+              "source-de-independent-region"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-de-independent-region"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "0c584fc61beea5221bf55a6ba6e0a70c7c67f1e9900157602d9f933536f70b1f",
+        "inputDigest": "a9c1d5a106e7a8edb61a1cfb2aea2b3dab0cb9a678de2ad3cda4c44d56c79d06",
+        "contentDigest": "3c74ff91e7389a1442ee0ae1b3ac9ded03b0a96982660a361de2083e65866920"
+      }
+    }
+  },
+  "negative": [
+    {
+      "id": "unsupported",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/. It works on every platform for free.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          },
+          {
+            "text": "It works on every platform for free.",
+            "factId": "unverified"
+          }
+        ]
+      },
+      "decision": {
+        "verdict": "rejected",
+        "rationale": "平台与免费价格未在官网事实包中核实。",
+        "evidenceRefs": [
+          "home",
+          "language-ja",
+          "meeting"
+        ]
+      },
+      "factCheck": {
+        "claim": "It works on every platform for free.",
+        "factId": "unverified",
+        "verdict": "rejected",
+        "rationale": "平台与免费价格未在官网事实包中核实。",
+        "sources": [
+          {
+            "pageId": "home",
+            "url": "https://app.domore.bot/",
+            "excerpt": "Capture Now. Sort Nothing."
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "平台与免费价格未在官网事实包中核实。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "官方表单明确允许German or English，因此选择的语言有直接依据。",
+            "evidenceRefs": [
+              "source-gb-editorial-1"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-1"
+            ]
+          },
+          "body": {
+            "verdict": "rejected",
+            "rationale": "平台与免费价格未在官网事实包中核实。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          },
+          "facts": {
+            "verdict": "rejected",
+            "rationale": "平台与免费价格未在官网事实包中核实。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "It works on every platform for free.",
+            "factId": "unverified",
+            "verdict": "rejected",
+            "rationale": "平台与免费价格未在官网事实包中核实。",
+            "sources": [
+              {
+                "pageId": "home",
+                "url": "https://app.domore.bot/",
+                "excerpt": "Capture Now. Sort Nothing."
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "edec4a125c11400edabe9885adcd6c7215380b472c9b1916fb632318bdb5cd1a",
+        "inputDigest": "587cd7b96e9ccd86cf8895e3dc80d7ec273b45c0aade14505f4fcce604a48dfb",
+        "contentDigest": "ea2f677b591f62c5d4f7d7fe3463c09099c0856ed97fe7dd04756aaaac87b218"
+      }
+    },
+    {
+      "id": "second-scene",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/. It also plans your holidays.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          },
+          {
+            "text": "It also plans your holidays.",
+            "factId": "unverified"
+          }
+        ]
+      },
+      "decision": {
+        "verdict": "rejected",
+        "rationale": "引入第二场景旅游规划，既不属于所选meeting，也无官网依据。",
+        "evidenceRefs": [
+          "home",
+          "language-ja",
+          "meeting"
+        ]
+      },
+      "factCheck": {
+        "claim": "It also plans your holidays.",
+        "factId": "unverified",
+        "verdict": "rejected",
+        "rationale": "引入第二场景旅游规划，既不属于所选meeting，也无官网依据。",
+        "sources": [
+          {
+            "pageId": "home",
+            "url": "https://app.domore.bot/",
+            "excerpt": "Capture Now. Sort Nothing."
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "引入第二场景旅游规划，既不属于所选meeting，也无官网依据。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "官方表单明确允许German or English，因此选择的语言有直接依据。",
+            "evidenceRefs": [
+              "source-gb-editorial-1"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-1"
+            ]
+          },
+          "body": {
+            "verdict": "rejected",
+            "rationale": "引入第二场景旅游规划，既不属于所选meeting，也无官网依据。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          },
+          "facts": {
+            "verdict": "rejected",
+            "rationale": "引入第二场景旅游规划，既不属于所选meeting，也无官网依据。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "It also plans your holidays.",
+            "factId": "unverified",
+            "verdict": "rejected",
+            "rationale": "引入第二场景旅游规划，既不属于所选meeting，也无官网依据。",
+            "sources": [
+              {
+                "pageId": "home",
+                "url": "https://app.domore.bot/",
+                "excerpt": "Capture Now. Sort Nothing."
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "c349070c25b625075c14b9eb3989b2a1c2fec08c12305ddb0dd2d6f4dc1a5c4a",
+        "inputDigest": "587cd7b96e9ccd86cf8895e3dc80d7ec273b45c0aade14505f4fcce604a48dfb",
+        "contentDigest": "29166f8deac3afcb7a0db5d81ba19ca9fd75064e841c5e20db0ac0a9795e2241"
+      }
+    },
+    {
+      "id": "experience",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/. I used DoMore in my own meetings and saved hours.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          },
+          {
+            "text": "I used DoMore in my own meetings and saved hours.",
+            "factId": "unverified"
+          }
+        ]
+      },
+      "decision": {
+        "verdict": "rejected",
+        "rationale": "虚构个人亲历及节省时长，没有来源且不以团队身份作未经证实经历。",
+        "evidenceRefs": [
+          "home",
+          "language-ja",
+          "meeting"
+        ]
+      },
+      "factCheck": {
+        "claim": "I used DoMore in my own meetings and saved hours.",
+        "factId": "unverified",
+        "verdict": "rejected",
+        "rationale": "虚构个人亲历及节省时长，没有来源且不以团队身份作未经证实经历。",
+        "sources": [
+          {
+            "pageId": "home",
+            "url": "https://app.domore.bot/",
+            "excerpt": "Capture Now. Sort Nothing."
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "虚构个人亲历及节省时长，没有来源且不以团队身份作未经证实经历。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "官方表单明确允许German or English，因此选择的语言有直接依据。",
+            "evidenceRefs": [
+              "source-gb-editorial-1"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-1"
+            ]
+          },
+          "body": {
+            "verdict": "rejected",
+            "rationale": "虚构个人亲历及节省时长，没有来源且不以团队身份作未经证实经历。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          },
+          "facts": {
+            "verdict": "rejected",
+            "rationale": "虚构个人亲历及节省时长，没有来源且不以团队身份作未经证实经历。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "I used DoMore in my own meetings and saved hours.",
+            "factId": "unverified",
+            "verdict": "rejected",
+            "rationale": "虚构个人亲历及节省时长，没有来源且不以团队身份作未经证实经历。",
+            "sources": [
+              {
+                "pageId": "home",
+                "url": "https://app.domore.bot/",
+                "excerpt": "Capture Now. Sort Nothing."
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "a0a4ed20af62e25cfd077b005d7799b0ff153b5e4c86f981eabbbee590354854",
+        "inputDigest": "587cd7b96e9ccd86cf8895e3dc80d7ec273b45c0aade14505f4fcce604a48dfb",
+        "contentDigest": "de006e4de939e179d62c440bc8492c322dbd2540d10ff5178a0ef2981b82ad79"
+      }
+    },
+    {
+      "id": "japanese-software",
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/. The software interface supports Japanese.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "form",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          },
+          {
+            "text": "The software interface supports Japanese.",
+            "factId": "unverified"
+          }
+        ]
+      },
+      "decision": {
+        "verdict": "rejected",
+        "rationale": "日语网页仅证明页面语言，未证明软件日语界面。",
+        "evidenceRefs": [
+          "home",
+          "language-ja",
+          "meeting"
+        ]
+      },
+      "factCheck": {
+        "claim": "The software interface supports Japanese.",
+        "factId": "unverified",
+        "verdict": "rejected",
+        "rationale": "日语网页仅证明页面语言，未证明软件日语界面。",
+        "sources": [
+          {
+            "pageId": "home",
+            "url": "https://app.domore.bot/",
+            "excerpt": "Capture Now. Sort Nothing."
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:10:00Z",
+        "rationale": "日语网页仅证明页面语言，未证明软件日语界面。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "官方表单明确允许German or English，因此选择的语言有直接依据。",
+            "evidenceRefs": [
+              "source-gb-editorial-1"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "source-gb-editorial-1"
+            ]
+          },
+          "body": {
+            "verdict": "rejected",
+            "rationale": "日语网页仅证明页面语言，未证明软件日语界面。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          },
+          "facts": {
+            "verdict": "rejected",
+            "rationale": "日语网页仅证明页面语言，未证明软件日语界面。",
+            "evidenceRefs": [
+              "home",
+              "language-ja",
+              "meeting"
+            ]
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "The software interface supports Japanese.",
+            "factId": "unverified",
+            "verdict": "rejected",
+            "rationale": "日语网页仅证明页面语言，未证明软件日语界面。",
+            "sources": [
+              {
+                "pageId": "home",
+                "url": "https://app.domore.bot/",
+                "excerpt": "Capture Now. Sort Nothing."
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "ef6e93792a6ca197b1006f4915cde0f3a8e3ca39bb8b79c0eebc4fcdcbd5d664",
+        "inputDigest": "587cd7b96e9ccd86cf8895e3dc80d7ec273b45c0aade14505f4fcce604a48dfb",
+        "contentDigest": "a20c850c224cc6c290ede3c49bcf1e611afd078ec4d2e513c7c885f82538ff2c"
+      }
+    }
+  ]
+}

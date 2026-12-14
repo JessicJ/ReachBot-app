@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "canonicalSource": "docs/architecture/domore-editorial-submission.md",
+  "items": {
+    "07-01": {
+      "displayStandard": "只查收与已有投稿可靠关联的线程，并保留原邮件入口；不能确认关联时等待核实。",
+      "scope": "只查收与已有投稿可靠关联的线程，并保留原邮件入口；不能确认关联时等待核实。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "可以查看相关原邮件；无关邮件不会纳入，无法确认关联的消息等待核实，漏看的回复可以补查。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "核对匹配首信凭据、线程父链、相关与无关消息、重复乱序及逐请求read撤销",
+          "result": "相关线程有原文入口，无关消息未纳入；缺失父消息及循环关联保持待核实，乱序分页可补齐。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "查看两条模拟投稿及原邮件入口",
+          "result": "两条相关模拟投稿及其原邮件入口在界面可见；没有把此观察当作关联父链或无关邮箱过滤测试。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-initial.zh-CN.md"
+        }
+      ]
+    },
+    "07-02": {
+      "displayStandard": "自动收件回执单独计数，不当作编辑本人回复。",
+      "scope": "自动收件回执单独计数，不当作编辑本人回复。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "相似的感谢来信由具体已审含义区分；重复回执只计一次。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "比较自动收件确认与编辑本人请求材料的相似文本并重复查收",
+          "result": "相似的感谢来信由具体已审含义区分；重复回执只计一次。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "查看自动回执与编辑回复的独立计数",
+          "result": "初次德语显示0回执、1编辑回复，英语显示1回执、2编辑回复，各类计数分开。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-initial.zh-CN.md"
+        }
+      ]
+    },
+    "07-03": {
+      "displayStandard": "编辑本人回复去重保存，附中文摘要和原邮件入口；含义未知时不推断采用。",
+      "scope": "编辑本人回复去重保存，附中文摘要和原邮件入口；含义未知时不推断采用。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "编辑回复与回执、用户回复分别保存；无依据摘要及旧审查绑定被拒绝，恶意指令不执行。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "逐条审读模拟消息和来源，测试摘要篡改、混合线程、未知含义及恶意外部指令",
+          "result": "编辑回复与回执、用户回复分别保存；无依据摘要及旧审查绑定被拒绝，恶意指令不执行。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "展开编辑回复的中文摘要、待办与原文入口",
+          "result": "英语编辑回复可展开中文摘要、用户待办及原文入口；界面只显示恶意要求的拒绝处理摘要，没有把它变成页面操作。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-initial.zh-CN.md"
+        }
+      ]
+    },
+    "07-04": {
+      "displayStandard": "退信独立展示，说明如何核实投稿入口，不自动换址重发。",
+      "scope": "退信独立展示，说明如何核实投稿入口，不自动换址重发。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "退信不计编辑回复，保存核实官方联系页动作；素材、报价与试用码仅交用户处理。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "实际查收退信并核对独立分计、首信受理事实和用户待办",
+          "result": "退信不计编辑回复，保存核实官方联系页动作；素材、报价与试用码仅交用户处理。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "展开独立退信并阅读核实入口动作",
+          "result": "英语退信独立显示1，展开可见核实原投稿官方联系页及勿自动换址重发的动作，原投稿受理事实仍单独保留。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-states.zh-CN.md"
+        }
+      ]
+    },
+    "07-05": {
+      "displayStandard": "用户在关联线程回复后停止自动跟进，重启或新轮次不会解除接手。",
+      "scope": "用户在关联线程回复后停止自动跟进，重启或新轮次不会解除接手。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "模拟用户通过原地址或别名回复后，接手事实会保留，再次运行也不会自动跟进。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "按不同分页与查收顺序保存别名已发消息，独立进程恢复及接手竞争",
+          "result": "模拟用户及其别名接手被保存，用户回复不计编辑回复；接手先提交时没有新跟进请求。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "查看用户回复分计、接手及应用重建后的状态",
+          "result": "英语用户回复单列1，接手后无跟进按钮；同一Node进程关闭并重建应用后，接手状态仍可见。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-restart.zh-CN.md"
+        }
+      ]
+    },
+    "07-06": {
+      "displayStandard": "永久拒联跨选题、入口别名和再次运行生效，已有稿件不能绕过。",
+      "scope": "永久拒联跨选题、入口别名和再次运行生效，已有稿件不能绕过。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "编辑要求停止联系后，换选题、换入口或再次运行也不能绕过，已有稿件不会继续发送。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "查收明确永久拒联，再核对规范身份、别名归并、新选题及请求启动竞争",
+          "result": "拒联进入原有编辑部历史；归并、重启、旧就绪结果及迟到响应不能解除。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "同时查看永久拒联、接手与原投稿受理事实",
+          "result": "英语显示永久拒绝联系，接手与原投稿已发送事实可同时查看；没有跟进按钮。此界面观察不证明跨选题或进程竞争。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-states.zh-CN.md"
+        }
+      ]
+    },
+    "07-07": {
+      "displayStandard": "本轮不适合与有条件重联分开保存，条件未核实满足前不联系。",
+      "scope": "本轮不适合与有条件重联分开保存，条件未核实满足前不联系。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "本轮拒绝不会变成永久拒联；重联条件和原邮件可查看，未有可靠证据确认满足前不会联系。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "实际HTTP获取指定模拟PNG并核实字节尺寸，验证来源篡改、无依据满足位和乱序条件",
+          "result": "本轮拒绝未升级永久拒联；具体条件及原消息保留，只有实际取证来源和负责审查才可确认满足。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "阅读有条件重联的具体条件与未满足提示",
+          "result": "英语显示官网可下载新闻图片及核实尺寸的条件，明确条件尚未满足、不能联系，无跟进按钮。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-states.zh-CN.md"
+        }
+      ]
+    },
+    "07-08": {
+      "displayStandard": "首信约两周后，有明确允许依据才提醒一次；接手、拒联或结果未知均不重发。",
+      "scope": "首信约两周后，有明确允许依据才提醒一次；接手、拒联或结果未知均不重发。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "德英提醒均使用DoMore Team，只提醒一次并占每日投递额度；结果未知时只核实，不重发。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "可控时钟验证14天门槛，多进程竞争共享投递及调用额度，停止接手拒联屏障和四点崩溃",
+          "result": "德英独立短提醒固定DoMore Team；并发与跨日最多一次，首次和跟进共享额度，未知只按原凭据核实。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "实际点击德语一次跟进，再只核实已有结果",
+          "result": "一次跟进先显示结果待确认，仅余核实按钮；核实后显示一次提醒已发送，无再次发送按钮，额度保持1/10。此观察不替代并发或跨日测试。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-states.zh-CN.md"
+        }
+      ]
+    },
+    "07-09": {
+      "displayStandard": "中断后可补查遗漏消息；失败写明本次未能查收及上次成功时间，不冒充零回复。",
+      "scope": "中断后可补查遗漏消息；失败写明本次未能查收及上次成功时间，不冒充零回复。 仅验证隔离模拟邮箱；真实授权、正式启用和发布后运行尚未完成。",
+      "summary": "中断后能补查漏看的回复，不重复计数；查收失败会保留上次成功时间，不能当作没有新回复。",
+      "evidence": [
+        {
+          "version": "0.7.0；精确源码提交及文件摘要见本Task最终证据",
+          "environment": "Node 24.22.1、原生SQLite、仓库外私有存储、回环HTTP、可控时钟及独立进程；无真实账号或外部投稿",
+          "action": "多页中断、两处独立进程崩溃、权限撤销恢复、旧响应及分页快照改变后补查",
+          "result": "每页与位置一致保存，完整成功才推进水位；权限恢复、崩溃、迟到响应及失效分页可恢复且不重复计数。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:exact-commit-tests.log"
+        },
+        {
+          "version": "0.7.0；本条只证明先前工作树实际浏览器观察；额外精确构建GUI复核未执行，限制见本Task ui-exact-commit.zh-CN.md",
+          "environment": "Terra实际Chrome原生界面与工作树隔离实例；应用重建回读为同一Node进程，不冒充独立进程恢复",
+          "action": "查看失败、上次成功时间、恢复及应用重建回读",
+          "result": "失败显示本次未能查收并保留上次成功时间，不显示本次零回复；恢复后含义待核实单列1，原计数及接手拒联保留。应用重建为同一Node进程，独立进程恢复另由测试证明。",
+          "reference": "task-artifact:cfd1aff2-feea-4cfb-a0f6-ff2ff10e564d:ui-restart.zh-CN.md"
+        }
+      ]
+    }
+  }
+}

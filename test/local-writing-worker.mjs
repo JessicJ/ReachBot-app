@@ -1,0 +1,4 @@
+import {activateControl} from './control-helper.mjs';
+import {Store} from '../src/store.mjs';
+import {LocalWriting} from '../src/local-writing.mjs';
+const store=new Store(process.argv[2]),writing=new LocalWriting({store});try{if(process.argv[3]!=='read')await activateControl(store);if(process.argv[3]==='read')console.log(JSON.stringify({drafts:writing.list(),calls:store.db.prepare('SELECT * FROM calls').all(),history:store.db.prepare("SELECT body FROM editorial_history WHERE kind LIKE 'writing_%' ORDER BY rowid").all().map(x=>JSON.parse(x.body)),intentCount:store.db.prepare('SELECT count(*) n FROM editorial_intents').get().n,formalEnabled:store.enabled()}));else if(process.argv[3]==='generate')console.log(JSON.stringify(await writing.generate(process.argv[4])));}catch(e){console.log(JSON.stringify({code:e.code??'UNKNOWN'}));process.exitCode=1;}finally{store.close();}

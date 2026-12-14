@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "08-01": {
+      "displayStandard": "配置确认和模拟读发权限齐全后，主动开启模拟运行；正式发送保持关闭。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "确认配置前、缺读取或发送权限、撤权和配置改变均关闭；新建及重启不会自动取得执行权。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "受保护接口及实际页面核对主动开启、权限反例和配置关闭。",
+      "results": "模拟开启、撤权关闭和正式拒绝均通过，未连接真实邮箱。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-02": {
+      "displayStandard": "停止后不再开始搜索、写稿、投递或自动跟进；已有请求结果仍保留。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "停止覆盖直接操作和界面入口；旧操作在重新开启后也不能继续发出请求。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "搜索、写作、首投、表单和跟进在预留后与请求前竞争停止，核对真实到达及迟到结果。",
+      "results": "停止先保存时无新调用；在途结果与一次资格保留，迟到明确结果只结算原调用。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-03": {
+      "displayStandard": "每日时间与运行时区可配置，重复触发只执行一次，停止仍有效。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "受控日程复用既有计划接口，失败绑定继续待核实，不能冒充已创建正式计划。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "注入公开计划端口与非整点时区，核对绑定失败、重试、重启、重复触发及配置变化。",
+      "results": "受控绑定、失败恢复和去重通过；没有创建正式计划，未验证自然触发。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-04": {
+      "displayStandard": "重复开启或重叠操作只有一个有效运行，同一投稿不会重复发送。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "重开保留业务运行与用量，旧执行代次失效；双进程不能同时取得执行权。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "独立进程同步屏障竞争并向真实回环邮箱提交，检查一次到达与唯一意图。",
+      "results": "仅一个有效执行者；首次与同投稿一次跟进资格未重获，旧代次被拒绝。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-05": {
+      "displayStandard": "搜索、写作和理解共用单次及每日调用上限，失败重试同样占用。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "实际用量未知时只执行调用数硬上限，不显示虚构token或金额。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "以3次跨模块上限及每日竞争、旧快照、续窗、跨日余额与单次耗尽反例核对账本。",
+      "results": "单次和每日均不超限；停止、重启或跨日不刷新未完成运行的单次消耗，HTTP不计模型调用。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-06": {
+      "displayStandard": "中断后保存搜索位置、投稿结果、查收位置、用量和运行进度。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "未知投递只核实，搜索与查收从保存位置继续；完整日报仍待后续建设。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "在预留、启动、响应、页面保存和状态推进注入故障并由独立进程重启回读。",
+      "results": "唯一业务库保留原事实与预留、分页水位及日报生成状态，没有新增待发队列。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-07": {
+      "displayStandard": "停止数日后先完整补查回信，应用接手或拒联，再用当天剩余额度继续。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "补查失败、分页未完或尚待核实会阻止新工作；恢复不补发或扩大额度。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "非整点时区跨日、分页失败后继续、双线程并发查收及迟到结果逐项验证。",
+      "results": "最终事务复核线程证据和版本；接手及拒联先应用，失败维持屏障，历史消耗和资格保留。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    },
+    "08-08": {
+      "displayStandard": "分别查看核实可投媒体和完成可发稿件的成本，失败及重试也有记录。",
+      "scope": "交付前隔离模拟结果已验证；真实授权、正式启用和发布后运行尚未验证。",
+      "summary": "同一编辑部多个入口只算一家；调用数与记录可对账，实际token仍未知。",
+      "sourceVersion": "905b448488290f698e1df0154cb0560eb0a6e9c2",
+      "environment": "Node 24.22.1原生SQLite；仓库外隔离数据；真实回环HTTP模拟服务、可控时钟与独立进程。实际页面由Terra读取精确提交构建。",
+      "actions": "核对两类成功、失败、重试与拒额；4入口归3家、共享调用、待核实线索及原调用预留精确对账。",
+      "results": "媒体与稿件成本、其他调用合计等于总账；完成对象去重，零完成的单位成本未知。",
+      "evidence": [
+        "docs/run-control.md",
+        "test/run-control.test.mjs",
+        "test/run-control-api.test.mjs",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-full-regression.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-run-control-profile.log",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:committed-controlled-samples.jsonl",
+        "task-artifact:23158558-3b29-4d2a-a539-caedb4d2d383:ui-committed-costs.zh-CN.md"
+      ]
+    }
+  }
+}

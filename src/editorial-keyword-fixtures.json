@@ -1,0 +1,110 @@
+{
+  "DE": [
+    {
+      "package": {
+        "market": "DE",
+        "language": "de",
+        "queries": [
+          "Redaktion App Vorschlag Kontakt",
+          "Software Tipp an Redaktion senden",
+          "App Neuheiten Redaktion einreichen",
+          "Newsletter App Empfehlung Redaktion"
+        ]
+      },
+      "review": {
+        "packageDigest": "478eb1bee79fe1a25cb784ccacfc47d0b72a8d1464c926fc9c3d1faaebb6ec80",
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读这两组查询的德语或英语表达；它们分别保持评测、软件推荐、科技应用栏目和编辑通讯范围，第二组实质更换措辞而非只改轮次。",
+        "obligations": [
+          "只能完整成功轮次计算零新增。",
+          "两轮关键词必须不同；不作媒体评分。"
+        ],
+        "limitations": [
+          "只验证查询计划与模拟结果，不代表真实搜索覆盖。"
+        ]
+      }
+    },
+    {
+      "package": {
+        "market": "DE",
+        "language": "de",
+        "queries": [
+          "Neue Anwendungen zur Besprechung vorschlagen",
+          "Programm Empfehlung an Fachredaktion",
+          "Technik Redaktion App Rezension einsenden",
+          "Redaktioneller Newsletter Software Hinweise"
+        ]
+      },
+      "review": {
+        "packageDigest": "55f88c5b488d96a8631c7655e045a008cd534991a42196f6e981ec173e3765ca",
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读这两组查询的德语或英语表达；它们分别保持评测、软件推荐、科技应用栏目和编辑通讯范围，第二组实质更换措辞而非只改轮次。",
+        "obligations": [
+          "只能完整成功轮次计算零新增。",
+          "两轮关键词必须不同；不作媒体评分。"
+        ],
+        "limitations": [
+          "只验证查询计划与模拟结果，不代表真实搜索覆盖。"
+        ]
+      }
+    }
+  ],
+  "GB": [
+    {
+      "package": {
+        "market": "GB",
+        "language": "en",
+        "queries": [
+          "submit app idea editorial desk",
+          "send software tip to editorial team",
+          "app news editorial submissions",
+          "newsletter app recommendation editors"
+        ]
+      },
+      "review": {
+        "packageDigest": "56325cca97646aef20c6f84884c7d310927f43f7ae56c87f5871834566065f62",
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读这两组查询的德语或英语表达；它们分别保持评测、软件推荐、科技应用栏目和编辑通讯范围，第二组实质更换措辞而非只改轮次。",
+        "obligations": [
+          "只能完整成功轮次计算零新增。",
+          "两轮关键词必须不同；不作媒体评分。"
+        ],
+        "limitations": [
+          "只验证查询计划与模拟结果，不代表真实搜索覆盖。"
+        ]
+      }
+    },
+    {
+      "package": {
+        "market": "GB",
+        "language": "en",
+        "queries": [
+          "suggest an application for editorial review",
+          "share a program recommendation with editors",
+          "technology publication application review pitches",
+          "independent software newsletter contact desk"
+        ]
+      },
+      "review": {
+        "packageDigest": "d1a5df24005690e5f2633e95c9ff4bace3e0187d6748f87455d2ea03ebb99e2c",
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读这两组查询的德语或英语表达；它们分别保持评测、软件推荐、科技应用栏目和编辑通讯范围，第二组实质更换措辞而非只改轮次。",
+        "obligations": [
+          "只能完整成功轮次计算零新增。",
+          "两轮关键词必须不同；不作媒体评分。"
+        ],
+        "limitations": [
+          "只验证查询计划与模拟结果，不代表真实搜索覆盖。"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "canonicalSource": "docs/architecture/domore-editorial-submission.md",
+  "items": {
+    "04-01": {
+      "scope": "同一编辑部的多个入口可归并，优选入口与别名依据可查看；仅模拟。",
+      "summary": "可以查看同一编辑部的优选入口和别名，归并后仍保留联系历史。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "双入口优选与别名、冻结语义证据及跨页核实、晚归并阻断",
+          "result": "优选表单与邮箱别名一致；变更同ID资料不继承旧裁决，跨页先待核实，归并不允许再次首次投稿。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "可以查看同一编辑部的优选入口和别名，归并后仍保留联系历史。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "同一编辑部保留一个优选联系入口，别名及官方依据可查看。"
+    },
+    "04-02": {
+      "scope": "独立地区编辑部须有官方依据；集团或地址差异不足时保持待核实；仅模拟。",
+      "summary": "可以分辨有官方独立依据的地区编辑部；依据不足时不能分别联系。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "官方独立编辑部及独立入口双依据、集团地区反例、含糊入口无优选",
+          "result": "独立地区正例成立；集团普通联系与不同办公地址不授予独立联系，含糊记录无优选。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "可以分辨有官方独立依据的地区编辑部；依据不足时不能分别联系。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "只有官方说明地区编辑部和入口独立时，才允许分别联系。"
+    },
+    "04-03": {
+      "scope": "同一编辑部同一选题只能首次投稿一次，未知结果不会盲目重发；仅模拟。",
+      "summary": "重复入口或再次运行不会产生第二次首次投稿，结果未知时持续待核实。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "SQLite唯一约束、独立进程竞争、HTTP一次到达、前后崩溃与重启不重发",
+          "result": "正常并发只有一次受控HTTP到达；意图后和HTTP到达后崩溃均保持阻断，独立编辑部与不同选题边界通过。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "重复入口或再次运行不会产生第二次首次投稿，结果未知时持续待核实。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "同一编辑部同一选题只能首次投稿一次，重复操作或再次运行不会再次首次投稿。"
+    },
+    "04-04": {
+      "scope": "用途跳过、已投稿、拒联与待处理原因可追溯，暂时跳过仍待处理；仅模拟。",
+      "summary": "可以查看跳过和拒联原因，等待素材与暂时跳过仍作为待办显示。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "完整用途跳过、跨选题拒联不可降级、归并及重启保留历史",
+          "result": "广告、客服、拒稿、付费等理由完整；拒联不可降级且跨选题/归并/重启生效，临时跳过仍待处理。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "可以查看跳过和拒联原因，等待素材与暂时跳过仍作为待办显示。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "已投稿、拒联和用途不符等原因可追溯，公开历史不含私密内容。"
+    },
+    "04-05": {
+      "scope": "第一轮当地关键词补查保存范围、位置、来源和新增入口；仅模拟。",
+      "summary": "可以查看首次补查的关键词、范围、来源、位置和新增数。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "第一轮当地关键词、市场选题范围、分页来源与规范新增快照",
+          "result": "第一轮补查完整保存查询、范围、位置、来源与新增数，失败/分页未完不计完整零新增。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "可以查看首次补查的关键词、范围、来源、位置和新增数。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "使用不同的当地关键词进行第一轮补查，保存搜索范围和新增入口数。"
+    },
+    "04-06": {
+      "scope": "再次更换当地关键词补查，有新增会继续搜索，重复与别名不冒充新增；仅模拟。",
+      "summary": "新增入口出现后会继续补查，直到再次满足连续两轮无新增。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "实质不同第二组关键词、0/1/0/0反例、分页重试及共享预算恢复",
+          "result": "新增出现重置连续零新增，最后两轮不同关键词零新增才结束搜索；独立进程恢复保持位置和当日消耗。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "新增入口出现后会继续补查，直到再次满足连续两轮无新增。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "再次更换当地关键词补查并保存新增数，有新入口时继续搜索。"
+    },
+    "04-07": {
+      "scope": "搜索、预算暂停、待处理、本轮结束和等待新选题分别展示；仅模拟。",
+      "summary": "预算耗尽不会冒充市场结束，待办清楚展示；只有有依据事件才重开。",
+      "evidence": [
+        {
+          "version": "0.4.0；精确组件提交及文件摘要见本任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；无真实账号或媒体请求",
+          "action": "五状态、待素材/待核实持续、等待后冲突优先、市场幂等创建及重开事件去重",
+          "result": "预算暂停不冒充结束；待处理优先于等待；同市场选题重复创建幂等，同公告只消费一次，高预算重开不误报耗尽。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:final-semantic-regression-tests.log"
+        },
+        {
+          "version": "0.4.0",
+          "environment": "隔离开发实例；Terra实际浏览器阅读与操作",
+          "action": "展开身份、优选与别名、处理历史、补查轮次和市场进度；复核来源修正",
+          "result": "预算耗尽不会冒充市场结束，待办清楚展示；只有有依据事件才重开。 所有结果均为模拟，正式发送关闭。",
+          "reference": "task-artifact:7f409f4f-f0b8-4810-a057-78fd69d70719:ui-semantic-correction.zh-CN.md"
+        }
+      ],
+      "displayStandard": "连续两轮补查无新增且全部已有明确处理结果才结束本轮，待处理和等待新选题分别展示。"
+    }
+  },
+  "schemaVersion": 1
+}

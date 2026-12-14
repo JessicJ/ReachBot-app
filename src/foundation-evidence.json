@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "01-01": {
+      "scope": "MAH公开预览已执行；隔离时钟及持久去重通过，尚未验证MAH自然触发。",
+      "summary": "受控日程预览与一次触发已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "公开MAH预览、时钟到点和重启后重复检查",
+          "result": "ready投影正确，受控触发一次，重启不重复。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:mah-schedule-preview.json"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行受控日程与持久去重回归",
+          "result": "结构预览、受控时钟触发一次及重启去重通过；未验证MAH自然触发。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行受控日程与持久去重",
+          "result": "受控时钟到点一次及重启去重通过；不代表MAH自然触发。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-02": {
+      "scope": "SQLite受控测试，不含真实邮箱材料。",
+      "summary": "事务与重启持久化已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "独立进程退出后回读配置、事务中断及版本迁移",
+          "result": "配置保留，中断回滚，迁移关闭、未知版本拒绝。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:foundation-tests.log"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行独立进程竞争、重启、事务回滚及迁移回归",
+          "result": "持久回读、预算事务与未知版本拒绝通过，未接触真实材料。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行独立进程竞争、重启、迁移与事务回滚",
+          "result": "持久回读、预算事务、未知版本拒绝及迁移关闭通过。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-03": {
+      "scope": "只核实官方安全方案与模拟引用；真实授权尚未发生。",
+      "summary": "Gmail发信方式与秘密边界已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "核对gmail.send权限，缺模拟授权调用及脱敏诊断",
+          "result": "发送最小权限方案已记录，未授权拒绝，诊断不含秘密。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:environment-research.zh-CN.md"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行模拟发送权限与脱敏诊断回归",
+          "result": "缺模拟授权拒绝且诊断不含测试秘密；原官方权限方案历史保留，本次未连接真实邮箱。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行模拟发信授权引用与脱敏诊断",
+          "result": "缺模拟权限拒绝，诊断边界通过；未连接真实邮箱，保留原官方研究。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-04": {
+      "scope": "只核实相关线程、已发送及历史补查方案，不证明真实收信。",
+      "summary": "Gmail读信方式与权限范围已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "核对gmail.readonly、threads.get与history同步官方说明，受控引用诊断",
+          "result": "正文读取权限及应用层相关线程限制已记录，无真实邮箱访问。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:environment-research.zh-CN.md"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行受控读信引用诊断回归",
+          "result": "模拟权限边界及脱敏诊断通过；原官方线程与历史补查研究不改写，未读取真实邮箱。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行模拟读信授权引用与脱敏诊断",
+          "result": "模拟读取权限及诊断边界通过；未读取真实邮箱，保留历史研究。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-05": {
+      "scope": "仅支持显式声明的回环JSON字段协议；不支持任意网页表单。",
+      "summary": "受控表单填写与确认已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "真实回环HTTP填写字段，GET预检登录/验证码，读取确认和未知结果",
+          "result": "字段到达正确；登录/验证码零POST；无确认保持待确认，重定向拒绝。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:foundation-tests.log"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行回环HTTP表单与反例回归",
+          "result": "字段到达、确认读取、未知结果、登录及验证码零POST、重定向拒绝通过。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行真实回环HTTP表单和反例",
+          "result": "字段与确认核对、未知结果、登录及验证码零POST和重定向拒绝通过。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-06": {
+      "scope": "实际token不可核实，采用调用数模式，token明确未知。",
+      "summary": "调用数硬上限已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "8个独立进程争抢日额度、单次与每日独立上限、重试及跨日检查",
+          "result": "每日总量20未超限；事务检查run2/day3，重试计数，时区跨日正确。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:foundation-tests.log"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行8独立进程额度竞争、跨日及重试回归",
+          "result": "单次与每日额度分别受限，事务回滚和时区跨日通过，actualTokens保持未知。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行独立进程额度竞争、跨日、重试与事务回滚",
+          "result": "单次及每日硬上限和时区归属通过，actualTokens保持未知。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-07": {
+      "scope": "模拟配置与用户正式确认分别记录；保存不启用发送。",
+      "summary": "配置保存与回读已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "市场、时间、时区、限额、预算、日报位置校验；浏览器保存及重新进入",
+          "result": "合法配置持久回读，非法时区中文报错，确认框未勾选。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:ui-acceptance.zh-CN.md"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行配置白名单、校验和实际HTTP保存回读",
+          "result": "合法配置持久回读，非法配置拒绝，未确认默认值保持false；本次未操作浏览器。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行配置校验与实际HTTP保存回读",
+          "result": "合法配置持久回读、非法配置拒绝及confirmed默认false通过；未操作浏览器。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-08": {
+      "scope": "新建、重启、迁移、未确认与伪造开启均关闭；正式通道本阶段拒绝。",
+      "summary": "正式出口默认关闭已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "持久关闭状态、实际HTTP零到达及伪造enable请求检查",
+          "result": "正式请求零到达；API启用403，重定向与外部目标被拒绝。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:foundation-tests.log"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行正式出口零到达、迁移关闭及伪造启用回归",
+          "result": "正式发送持续拒绝；新建、重启及迁移保持关闭，启用API返回403。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "重新执行默认关闭、迁移、重启及正式出口零到达",
+          "result": "正式发送持续拒绝，伪造启用返回403，未进行外部投稿。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:组件全量测试.log"
+        }
+      ]
+    },
+    "01-09": {
+      "scope": "基础profile实际执行；发布后10项合同场景及其中5项细分检查均未就绪。",
+      "summary": "验证配置可执行与分层已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "校验应用自有profile协议、MAH目录回读及执行两profile",
+          "result": "13测试通过，runtime退出2，10项合同场景与5项子检查均not_ready；MAH目录回读和应用协议校验通过。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:foundation-tests.log"
+        },
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "运行发布后验证配置，逐项保留未就绪事实",
+          "result": "10项合同场景与5项子检查均not_ready，退出2。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:runtime-profile-not-ready.json"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "校验现有五项配置并实际执行submission-foundation及submission-runtime",
+          "result": "普通全量99测试与基础配置51测试通过；完整树矩阵绑定现有foundation/profiles入口。runtime按预期退出2且10场景及5子检查均not_ready。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-foundation-profile.log"
+        },
+        {
+          "version": "0.9.0（本Task候选源码提交见交付报告）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "执行现行独立声明、13类克隆反例、全量测试、基础profile与未就绪CLI",
+          "result": "独立完整合同及九业务绑定一致，13类反例拒绝；273项全量、67项基础profile通过，10场景及5子检查not_ready且CLI退出2。",
+          "reference": "task-artifact:d8222bd5-5933-40b2-914b-bfbca7b55e85:验证命令回执.json"
+        }
+      ]
+    },
+    "01-10": {
+      "scope": "受控适配器测试不等同MAH发布；无生产动作。",
+      "summary": "开发构建与发布适配器已完成交付前验证。",
+      "evidence": [
+        {
+          "version": "0.1.0（精确源码提交见最终交付清单）",
+          "environment": "Node 24.22.1 / SQLite 3.54.1；普通机器、仓外隔离数据、无真实授权",
+          "action": "干净提交构建、隔离产物启动、幂等回读及损坏摘要反例",
+          "result": "自包含产物启动且正式关闭；安装版原生协议接受匹配返回，缺失/不匹配不接受。",
+          "reference": "task-artifact:651b2a75-6d3b-411e-b906-73f55898d8e9:release-adapter-test.json"
+        },
+        {
+          "version": "0.4.0（本次组件提交见任务交付证据）",
+          "environment": "Node 24.22.1；普通机器，仓外隔离数据与产物，无真实授权",
+          "action": "在仓外临时组件默认构建及受控发布夹具中逐项注入18种异常",
+          "result": "默认重复构建、合法published回读与同effect幂等通过；额外文件、空目录、嵌套同名清单、根/清单/文件/目录链接、缺项、坏摘要及非法结构/路径均拒绝，完整树快照不变，恢复后正常回读。未执行MAH发布。",
+          "reference": "task-artifact:6313fe73-4b1f-419b-b0e3-b67d891e8214:correction-tests.log"
+        }
+      ]
+    }
+  }
+}

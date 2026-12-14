@@ -1,0 +1,34 @@
+import {reconfigureStopped} from './control-helper.mjs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createApp} from '../src/server.mjs';
+import {activateApp,controlledAppOptions} from './control-helper.mjs';
+import {request} from 'node:http';
+
+test('04 API回环、同源、CSRF、字段和体积保护；身份/意图/历史/补查回读及正式关闭',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'domore-ledger-api-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));const app=createApp({projectId:'isolated-test-project',...controlledAppOptions,dataPath:join(dir,'state.sqlite')});await app.listen();await activateApp(app);t.after(()=>app.close());const origin=`http://127.0.0.1:${app.server.address().port}`,state=await(await fetch(origin+'/api/state')).json(),headers={origin,'x-csrf-token':state.csrf,'content-type':'application/json'};
+ const post=(action,body,h=headers)=>fetch(origin+'/api/editorial-ledger/'+action,{method:'POST',headers:h,body:typeof body==='string'?body:JSON.stringify(body)});
+ assert.equal((await fetch(origin+'/api/editorial-ledger')).status,403);assert.equal((await fetch(origin+'/api/editorial-ledger',{headers:{...headers,origin:'https://other.test'}})).status,403);assert.equal(await new Promise((resolve,reject)=>{const req=request(origin+'/api/editorial-ledger',{headers:{...headers,host:'evil.test'}},res=>{res.resume();resolve(res.statusCode)});req.on('error',reject);req.end();}),403);
+ assert.equal((await post('create',{market:'DE'},{...headers,origin:'https://other.test'})).status,403);assert.equal((await post('create',{market:'DE'},{...headers,'x-csrf-token':'wrong'})).status,403);assert.equal((await post('create',{market:'DE'},{...headers,'content-type':'text/plain'})).status,415);assert.equal((await post('create','x'.repeat(9000))).status,413);
+ for(const body of [{market:'DE',approved:true},{market:'DE',review:{}},{market:'DE',address:'https://evil.test/'},{market:3},{market:'FR'}])assert.equal((await post('create',body)).status,400);
+ let response=await post('create',{market:'DE'});assert.equal(response.status,200);let run=(await response.json()).run;assert.ok(run.id);assert.equal(run.topicId,'controlled-topic');const wrong=await fetch(origin+'/api/discovery/step',{method:'POST',headers,body:JSON.stringify({runId:run.id})});assert.equal(wrong.status,400);assert.equal(app.ledger.get(run.id).requestCount,0);assert.equal((await(await fetch(origin+'/api/discovery',{headers})).json()).runs.length,0);assert.equal((await post('wait',{roundId:run.id})).status,409);assert.equal((await post('reopen',{roundId:run.id,package:{kind:'new_channel'}})).status,400);
+ for(let i=0;i<20&&!run.searchComplete&&run.status!=='paused';i++){response=await post('step',{roundId:run.id});assert.equal(response.status,200);run=(await response.json()).run;}
+ assert.deepEqual(run.requests.map(r=>r.round),[1,1,1,1,2,2,2,2,3,3,3,3]);assert.equal(run.rounds.length,3);assert.ok(run.editorials.some(e=>e.entries.some(x=>x.alias)));assert.ok(run.editorials.some(e=>e.independence));assert.ok(run.editorials.length);assert.ok(run.history.length);assert.ok(run.requests.length);const editorial=run.editorials.find(x=>x.status==='ready');assert.ok(editorial);assert.ok(editorial.review.rationale);assert.ok(editorial.entries.length);assert.ok(editorial.preferredReason);
+ response=await post('submit',{roundId:run.id,editorialId:editorial.id});assert.equal(response.status,400);assert.equal(app.store.db.prepare('SELECT count(*) n FROM editorial_intents').get().n,0);
+ assert.equal((await post('disposition',{roundId:run.id,editorialId:editorial.id,status:'ended'})).status,400);assert.equal((await post('step',{roundId:run.id,status:'ended'})).status,400);
+ const view=await(await fetch(origin+'/api/editorial-ledger',{headers})).json();assert.equal(Object.keys(view.states).length,5);assert.equal(view.simulation,true);assert.equal(view.runs[0].id,run.id);assert.ok(view.runs[0].history.some(x=>x.kind==='identity'));assert.equal((await fetch(origin+'/api/enable',{method:'POST',headers,body:'{}'})).status,403);assert.equal((await(await fetch(origin+'/api/state')).json()).formalEnabled,false);
+ const html=await(await fetch(origin)).text(),js=readFileSync(new URL('../public/views/inbox-view.js',import.meta.url),'utf8');assert.match(html,/id="view-inbox"/);assert.match(js,/textContent/);assert.doesNotMatch(js,/innerHTML|insertAdjacentHTML|document\.write/);const unified=await fetch(origin+'/api/channel-state').then(r=>r.json());assert.deepEqual(unified.ledger.states,view.states);assert.deepEqual(unified.ledger.runs,view.runs);
+});
+
+test('04 API服务重启保持身份、历史、未知外部文字与预算位置，旧页面凭据失效',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'domore-ledger-restart-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));const dataPath=join(dir,'state.sqlite');let app=createApp({projectId:'isolated-test-project',...controlledAppOptions,dataPath});await app.listen();await activateApp(app);
+ reconfigureStopped(app.store,{...app.store.config(),searchRequests:1,dailyCalls:1});await activateApp(app);let origin=`http://127.0.0.1:${app.server.address().port}`,state=await(await fetch(origin+'/api/state')).json();let headers={origin,'x-csrf-token':state.csrf,'content-type':'application/json'};
+ let run=(await(await fetch(origin+'/api/editorial-ledger/create',{method:'POST',headers,body:'{"market":"DE"}'})).json()).run;
+ run=(await(await fetch(origin+'/api/editorial-ledger/step',{method:'POST',headers,body:JSON.stringify({roundId:run.id})})).json()).run;assert.equal(run.marketStatus,'budget_paused');assert.ok(run.records.some(r=>r.sources.some(s=>s.excerpt.includes('<img'))));const before=structuredClone(run),oldToken=state.csrf;await app.close();
+ app=createApp({projectId:'isolated-test-project',...controlledAppOptions,dataPath});await app.listen();await activateApp(app);t.after(()=>app.close());origin=`http://127.0.0.1:${app.server.address().port}`;state=await(await fetch(origin+'/api/state')).json();headers={origin,'x-csrf-token':state.csrf,'content-type':'application/json'};
+ assert.equal((await fetch(origin+'/api/editorial-ledger',{headers:{...headers,'x-csrf-token':oldToken}})).status,403);const restored=(await(await fetch(origin+'/api/editorial-ledger',{headers})).json()).runs[0];assert.deepEqual(restored,before);assert.equal(state.formalEnabled,false);
+ await fetch(origin+'/api/editorial-ledger/resume',{method:'POST',headers,body:JSON.stringify({roundId:run.id})});const denied=(await(await fetch(origin+'/api/editorial-ledger/step',{method:'POST',headers,body:JSON.stringify({roundId:run.id})})).json()).run;assert.equal(denied.marketStatus,'budget_paused');assert.equal(denied.requestCount,1);assert.equal(denied.cursor,before.cursor);assert.equal(app.store.db.prepare('SELECT count(*) n FROM calls').get().n,1);
+});

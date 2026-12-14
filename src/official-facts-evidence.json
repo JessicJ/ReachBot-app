@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "02-01": {
+      "scope": "交付前官网资料源码、受控夹具、实际回环API及隔离开发界面验证；不代表真实产品效果、发布后运行或正式启用。",
+      "summary": "官方入口与直接链接约束已验证，第三方、伪装地址和重定向均拒绝。",
+      "evidence": [
+        {
+          "version": "0.2.0（精确源码提交与文件摘要见本次交付清单）",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Safari开发界面；无真实账号授权",
+          "action": "允许来源及第三方、伪装域名、端口、凭据、重定向和外部指令反例",
+          "result": "官方入口与直接链接约束已验证，第三方、伪装地址和重定向均拒绝。",
+          "reference": "task-artifact:a2cd6d27-d66b-48b0-abab-a76a59fb4628:official-tests.log"
+        },
+        {
+          "version": "0.2.0",
+          "environment": "源码内公开官网快照与负责Agent审查",
+          "action": "逐条出处与语义审查完整性核对",
+          "result": "页面、抓取时刻、必要片段、摘要、审查理由和限制均绑定同一包。",
+          "reference": "components/app/src/official-snapshot.json"
+        }
+      ]
+    },
+    "02-02": {
+      "scope": "交付前官网资料源码、受控夹具、实际回环API及隔离开发界面验证；不代表真实产品效果、发布后运行或正式启用。",
+      "summary": "六条官网功能逐条绑定明文依据及负责Agent语义审查。",
+      "evidence": [
+        {
+          "version": "0.2.0（精确源码提交与文件摘要见本次交付清单）",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Safari开发界面；无真实账号授权",
+          "action": "通读真实官网功能，逐条核对文本与来源并绑定资料摘要",
+          "result": "六条官网功能逐条绑定明文依据及负责Agent语义审查。",
+          "reference": "task-artifact:a2cd6d27-d66b-48b0-abab-a76a59fb4628:official-source-observation.json"
+        },
+        {
+          "version": "0.2.0",
+          "environment": "源码内公开官网快照与负责Agent审查",
+          "action": "逐条出处与语义审查完整性核对",
+          "result": "页面、抓取时刻、必要片段、摘要、审查理由和限制均绑定同一包。",
+          "reference": "components/app/src/official-snapshot.json"
+        }
+      ]
+    },
+    "02-03": {
+      "scope": "交付前官网资料源码、受控夹具、实际回环API及隔离开发界面验证；不代表真实产品效果、发布后运行或正式启用。",
+      "summary": "会议场景绑定采集和结构化功能，结果有官网原文依据。",
+      "evidence": [
+        {
+          "version": "0.2.0（精确源码提交与文件摘要见本次交付清单）",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Safari开发界面；无真实账号授权",
+          "action": "核对项目经理会议场景的过程、结果、功能关联和限定",
+          "result": "会议场景绑定采集和结构化功能，结果有官网原文依据。",
+          "reference": "task-artifact:a2cd6d27-d66b-48b0-abab-a76a59fb4628:official-web-review.zh-CN.md"
+        },
+        {
+          "version": "0.2.0",
+          "environment": "源码内公开官网快照与负责Agent审查",
+          "action": "逐条出处与语义审查完整性核对",
+          "result": "页面、抓取时刻、必要片段、摘要、审查理由和限制均绑定同一包。",
+          "reference": "components/app/src/official-snapshot.json"
+        }
+      ]
+    },
+    "02-04": {
+      "scope": "交付前官网资料源码、受控夹具、实际回环API及隔离开发界面验证；不代表真实产品效果、发布后运行或正式启用。",
+      "summary": "英文、日文、德文网页来源已保存，软件界面语言保留未知。",
+      "evidence": [
+        {
+          "version": "0.2.0（精确源码提交与文件摘要见本次交付清单）",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Safari开发界面；无真实账号授权",
+          "action": "实际读取三种网页语言，测试日语网页不能证明日语界面",
+          "result": "英文、日文、德文网页来源已保存，软件界面语言保留未知。",
+          "reference": "task-artifact:a2cd6d27-d66b-48b0-abab-a76a59fb4628:official-tests.log"
+        },
+        {
+          "version": "0.2.0",
+          "environment": "源码内公开官网快照与负责Agent审查",
+          "action": "逐条出处与语义审查完整性核对",
+          "result": "页面、抓取时刻、必要片段、摘要、审查理由和限制均绑定同一包。",
+          "reference": "components/app/src/official-snapshot.json"
+        }
+      ]
+    },
+    "02-05": {
+      "scope": "交付前官网资料源码、受控夹具、实际回环API及隔离开发界面验证；不代表真实产品效果、发布后运行或正式启用。",
+      "summary": "两张官网截图已登记，一张实际PNG405×880，另一张属性未知。",
+      "evidence": [
+        {
+          "version": "0.2.0（精确源码提交与文件摘要见本次交付清单）",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Safari开发界面；无真实账号授权",
+          "action": "读取第一张PNG签名与IHDR，第二张仅核实引用并保留未知",
+          "result": "两张官网截图已登记，一张实际PNG405×880，另一张属性未知。",
+          "reference": "task-artifact:a2cd6d27-d66b-48b0-abab-a76a59fb4628:official-source-observation.json"
+        },
+        {
+          "version": "0.2.0",
+          "environment": "源码内公开官网快照与负责Agent审查",
+          "action": "逐条出处与语义审查完整性核对",
+          "result": "页面、抓取时刻、必要片段、摘要、审查理由和限制均绑定同一包。",
+          "reference": "components/app/src/official-snapshot.json"
+        }
+      ]
+    },
+    "02-06": {
+      "scope": "交付前官网资料源码、受控夹具、实际回环API及隔离开发界面验证；不代表真实产品效果、发布后运行或正式启用。",
+      "summary": "事务追加版本、来源完整性、历史回读及独立进程恢复已验证。",
+      "evidence": [
+        {
+          "version": "0.2.0（精确源码提交与文件摘要见本次交付清单）",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Safari开发界面；无真实账号授权",
+          "action": "新包与更新包保存、旧版本回读、失败回滚、迁移及独立进程重启",
+          "result": "事务追加版本、来源完整性、历史回读及独立进程恢复已验证。",
+          "reference": "task-artifact:a2cd6d27-d66b-48b0-abab-a76a59fb4628:ui-acceptance.zh-CN.md"
+        },
+        {
+          "version": "0.2.0",
+          "environment": "源码内公开官网快照与负责Agent审查",
+          "action": "逐条出处与语义审查完整性核对",
+          "result": "页面、抓取时刻、必要片段、摘要、审查理由和限制均绑定同一包。",
+          "reference": "components/app/src/official-snapshot.json"
+        }
+      ]
+    }
+  }
+}

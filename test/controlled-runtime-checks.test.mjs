@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {appRoot, loadAcceptanceModules, startAcceptanceService} from '../scripts/controlled-acceptance.mjs';
+import {createControlledRuntimeChecks} from '../scripts/controlled-runtime-checks.mjs';
+
+test('交付前隔离检查启动独立服务，页面项仅证明HTTP对账', async () => {
+ const checks = createControlledRuntimeChecks(startAcceptanceService);
+ const release = {releaseRef: 'test:source', sourceCommit: 'test:source', artifactSha256: 'test:source'};
+ const options = {targetRoot: appRoot, modules: await loadAcceptanceModules(), release};
+ const schedule = await checks['controlled-schedule'](options);
+ assert.equal(schedule.status, 'passed');
+ assert.equal(schedule.observations.triggered, 1);
+ assert.equal(schedule.observations.retryTriggered, false);
+ assert.equal(schedule.observations.reports, 1);
+ const restarted = await checks['service-restart'](options);
+ assert.equal(restarted.status, 'passed');
+ assert.equal(restarted.observations.pids.length, 2);
+ assert.notEqual(...restarted.observations.pids);
+ assert.equal(restarted.observations.newRequests, 0);
+ assert.equal(restarted.releaseRef, release.releaseRef);
+ const closed = await checks['default-closed'](options);
+ assert.equal(closed.status, 'passed');
+ assert.equal(closed.observations.outboundRequests, 0);
+ const competition = await checks['trigger-competition'](options);
+ assert.equal(competition.status, 'passed');
+ assert.equal(competition.observations.uniqueIntents, 1);
+ assert.equal(competition.observations.outboundPosts, 1);
+ const page = await checks['page-report-reconciliation'](options);
+ assert.equal(page.status, 'passed');
+ assert.equal(page.observations.apiMatchedLedger, true);
+ assert.match(page.observations.browserObservation, /未执行/);
+});

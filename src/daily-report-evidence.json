@@ -1,0 +1,200 @@
+{
+  "items": {
+    "09-01": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "缺图画面、数量、格式、尺寸与未知属性保留，材料请求可回到官方依据或原邮件，单媒体等待不阻止其他记录。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-mixed.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "待办先列具体媒体、所需材料、用户动作和官方依据。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "准备缺图、未知属性和保存行动的受控记录，核对待办字段与来源；实际界面查看链接。",
+      "results": "缺图画面、数量、格式、尺寸与未知属性保留，材料请求可回到官方依据或原邮件，单媒体等待不阻止其他记录。"
+    },
+    "09-02": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "四类消息逐条分计和去重，中文摘要与原文保留；同日后续空查收不抹去编辑回复。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-mixed.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "编辑回复、自动回执、退信和用户消息分别计数，可查看摘要与原文。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "回环查收混合消息、重复空查收及未审消息，逐条比较保存摘要、原文与数量。",
+      "results": "四类消息逐条分计和去重，中文摘要与原文保留；同日后续空查收不抹去编辑回复。"
+    },
+    "09-03": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "首次与一次跟进分别核对原意图和凭据，国家、语言、选题、方式、时间及状态一致；历史记录不升级为已发送。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-mixed.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "逐次核对编辑部、国家、语言、选题、方式、时间和实际投递状态。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "实际回环首次及一次跟进，核对匹配凭据、投递预留与跨日报告，加入旧记录反例。",
+      "results": "首次与一次跟进分别核对原意图和凭据，国家、语言、选题、方式、时间及状态一致；历史记录不升级为已发送。"
+    },
+    "09-04": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "退信、发送待确认、查收失败和表单未提交均保留实际说明及核实动作；未知发送不重发。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-matrix.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "退信、发送待确认、查收失败和表单待提交各有核实动作。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "制造实际HTTP未知及表单不可提交、退信与查收失败；实际界面核对动作与历史成功。",
+      "results": "退信、发送待确认、查收失败和表单未提交均保留实际说明及核实动作；未知发送不重发。"
+    },
+    "09-05": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "五种市场状态分别保留，新增入口规范去重，已投与跳过理由可核对，查看日报不会重开搜索。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-matrix.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "新增、已投、跳过原因、预算暂停和本轮结束分别显示。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "按既有轮次、预算和处理动作依次进入五态，逐次生成并核对规范入口和处理历史。逐条核对发现阶段四类跳过及原请求，首日新增三家后次日空补查不重计。",
+      "results": "五种市场状态分别保留，新增入口规范去重，已投与跳过理由可核对，查看日报不会重开搜索。"
+    },
+    "09-06": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "调用、失败、未知、重试和投递预留按原日期对账，单次与每日上限及两类成本分别显示，实际token保持未知。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-matrix.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "查看调用次数、每日及单次上限、失败和未知消耗，实际用量未知时如实说明。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "核对原calls、投递预留、失败重试、额度命中和两类成本；确认生成不增加调用。跨日当天零调用时，仍展示原运行已耗尽的累计单次额度。",
+      "results": "调用、失败、未知、重试和投递预留按原日期对账，单次与每日上限及两类成本分别显示，实际token保持未知。"
+    },
+    "09-07": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "完整空搜索在额度内正常结束并明确零投递，预算未完及结果未知另行说明。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-zero-delivery.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "无合适入口时正常结束，明确区分零投递、结果未知和尚在处理。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "完整空结果搜索至完成，并与预算耗尽未完样例比较，保存独立零投递快照。",
+      "results": "完整空搜索在额度内正常结束并明确零投递，预算未完及结果未知另行说明。"
+    },
+    "09-08": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "完整成功覆盖后空查收显示零编辑回复，自动回执单计；未决消息、旧水位和分页不冒充成功。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-success-empty.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-check-failed.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-recovered.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "只有相关线程完整成功查收且没有编辑回复时才显示零回复。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "完整空查收与待关联、未审、分页、旧水位、修订变化逐一比较。分页开始边界持久化，延迟跨日提交不扩张覆盖，原始匹配凭据和安全线程条件缺失均不计零。",
+      "results": "完整成功覆盖后空查收显示零编辑回复，自动回执单计；未决消息、旧水位和分页不冒充成功。"
+    },
+    "09-09": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "失败、未查收和恢复分别保留，上次成功时间如实显示，旧成功与失败日报不随后续恢复改写。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-success-empty.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-check-failed.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:final-snapshot-recovered.json",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "查收失败或未完整查收时显示实际情况和上次成功时间。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "保存未查收、成功空结果、失败、恢复和次日未完整查收五份不可变报告。",
+      "results": "失败、未查收和恢复分别保留，上次成功时间如实显示，旧成功与失败日报不随后续恢复改写。"
+    },
+    "09-10": {
+      "scope": "交付前受控模拟结果已验证；真实邮箱、正式启用与发布后运行尚未验证。",
+      "summary": "95项总数、已验证数、当前、下一项及八项用户事项随逐项状态计算，所有标准、依赖和既有事实保留。",
+      "evidence": [
+        "docs/daily-report.md",
+        "test/daily-report.test.mjs",
+        "test/daily-report-api.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-report-profile-final.log",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:daily-controlled-samples-final.jsonl",
+        "test/profiles.test.mjs",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:ui-empty-initial.zh-CN.md",
+        "task-artifact:9650dbfb-d580-4a57-9c41-6b9975689231:architecture-correction-review.zh-CN.md"
+      ],
+      "displayStandard": "建设进度显示真实已验证数量、当前、下一项和需用户处理事项。",
+      "sourceVersion": "ac9752c4cdf6e5151b364a33243612fd5a1f4503a7940baae33212be49234205",
+      "sourceVersionScope": "业务源码及受控夹具内容摘要；最终提交和构建版本另见任务交付证据。",
+      "environment": "Node 24.22.1、仓库外隔离SQLite、回环模拟服务、可控时钟与独立进程；Terra实际原生浏览器观察。",
+      "actions": "独立聚合测试观察64到74及下一项变化，实际界面核对初始顶部与最终目录。",
+      "results": "95项总数、已验证数、当前、下一项及八项用户事项随逐项状态计算，所有标准、依赖和既有事实保留。"
+    }
+  },
+  "schemaVersion": 1
+}

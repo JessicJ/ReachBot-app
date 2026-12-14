@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "03-01": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "未确认市场时只能模拟搜索；正式搜索须使用已确认的市场。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "未确认与模拟确认反例、市场范围及默认适配器权限",
+          "result": "未确认正式搜索被拒绝；未确认模拟、已确认市场及配置变更门禁通过。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-02": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "德国使用德语搜索词，英国使用英语搜索词；只查找约定的四类媒体。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "核对关键词、范围及配置快照稳定性",
+          "result": "德语及英语四组当地查询和四类范围已保存，未知市场明确拒绝。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-03": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "搜索会遵守请求次数、时间和调用限额；用完即暂停，并保存查询、来源和新增数量。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "请求耗尽、调用收紧、超时、跨窗口及空结果",
+          "result": "请求、调用和时间预算、失败重试、受控空结果通过，查询来源及新增数持久保存。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-04": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "中断后可从保存的位置继续；限额用完后也可接着搜索，之前的记录和用量仍保留。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "独立进程退出、分页与跨预算窗口恢复、旧窗口历史及共享日调用上限",
+          "result": "独立进程中断和分页恢复只继续未完成位置；预算耗尽后显式新窗口沿原位置续搜，累计消耗与旧窗口不清零。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-05": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "官方依据与第三方线索分别保存；第三方汇总不能作为可投稿的官方证明。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "官方/第三方/伪装来源与证据片段篡改",
+          "result": "官方归属、第三方仅线索、伪装主机及失效摘要反例通过。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-06": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "编辑邮箱和表单都保留用途说明及官方依据；用途不明确的入口等待确认。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "负责Agent审读16条模拟资料；客户端批准位拒绝",
+          "result": "编辑邮箱与表单有逐条语义理由和官方依据，含糊用途保留待确认。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-07": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "广告、客服、拒稿和仅付费入口分别跳过，每一项都能查看原因。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "四种跳过状态及空原因反例",
+          "result": "广告、客服、拒稿及仅付费各有独立跳过原因，可由API与页面回读。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    },
+    "03-08": {
+      "scope": "本项已用模拟资料检查，并在页面确认结果。尚未核实真实媒体，也未进行真实搜索或投稿。",
+      "summary": "媒体名称、市场、语言、编辑部、入口、官方依据和投稿要求均已保存，可再次查看。",
+      "evidence": [
+        {
+          "version": "0.3.0；精确组件提交及文件摘要见本次任务最终证据",
+          "environment": "Node 24.22.1；原生SQLite；仓库外私有隔离数据；Chrome开发界面；无真实账号或外部媒体请求",
+          "action": "字段缺失、图片/语言/字数要求及外部指令反例",
+          "result": "名称、市场、语言、编辑部标识、地址、官方依据、要求及状态完整，持久回读通过。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:media-tests.log"
+        },
+        {
+          "version": "0.3.0",
+          "environment": "隔离开发实例与服务端已审查模拟资料",
+          "action": "实际界面展开来源、用途理由、投稿要求和状态，刷新回读",
+          "result": "八类模拟记录可读，首轮完成不解释为市场结束，正式发送关闭。",
+          "reference": "task-artifact:77d4e419-a4ab-44ba-b180-aa4d5c18b603:ui-acceptance.zh-CN.md"
+        }
+      ]
+    }
+  }
+}

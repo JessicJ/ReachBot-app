@@ -1,0 +1,818 @@
+{
+  "topic": {
+    "id": "controlled-topic",
+    "name": "DoMore 官网单一场景（模拟选题）",
+    "evidence": {
+      "scenarioId": "meeting",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "sources": [
+        {
+          "pageId": "home",
+          "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+        },
+        {
+          "pageId": "home",
+          "excerpt": "Project Manager"
+        },
+        {
+          "pageId": "home",
+          "excerpt": "Capture every detail and decision with real-time meeting transcription."
+        }
+      ]
+    }
+  },
+  "identities": [
+    {
+      "recordId": "de-editorial-0",
+      "package": {
+        "editorialId": "editorial-de-editorial-0",
+        "name": "DE 公开编辑邮箱（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-editorial-alias",
+        "preferredReason": "官方明确两入口属于同一编辑部并优选表单，保留邮箱为别名。",
+        "aliases": [
+          "de-editorial-0"
+        ],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-editorial-0",
+            "excerpt": "This is the official contact page for 公开编辑邮箱."
+          },
+          {
+            "sourceId": "source-de-editorial-0",
+            "excerpt": "We welcome app review suggestions at editorial@de-editorial-0.test. Include a short description, product URL and two PNG screenshots (1200×800)."
+          },
+          {
+            "sourceId": "source-de-editorial-0",
+            "excerpt": "The editorial email and submission form reach the same editorial desk. Prefer the form for app submissions."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-editorial-0",
+            "semanticDigest": "c2e4446a85d7eb457b3e496c65c172028d49500455b857f265ad13fa8a4c6150"
+          },
+          {
+            "recordId": "de-editorial-alias",
+            "semanticDigest": "50d67c6887c9a9f3ecbe3aa4e61694b7ef9e14b799da2f7a2c94d75da571a449"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-editorial-0"
+        ],
+        "packageDigest": "1edc82e738759a5c52fd8097d2d8aaff736de677c38417fb55a4e4d34ba9edd9"
+      },
+      "recordIds": [
+        "de-editorial-0",
+        "de-editorial-alias"
+      ]
+    },
+    {
+      "recordId": "de-editorial-1",
+      "package": {
+        "editorialId": "editorial-de-editorial-1",
+        "name": "DE 编辑投稿表单（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-editorial-1",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-editorial-1",
+            "excerpt": "This is the official contact page for 编辑投稿表单."
+          },
+          {
+            "sourceId": "source-de-editorial-1",
+            "excerpt": "Submit software recommendations through our editorial form. Use German or English and keep the summary below 150 words."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-editorial-1",
+            "semanticDigest": "620d7e2fa05e76a560e4b3d52a9b55bfcb30cdea7d67ee7916df40e9a35e4df2"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-editorial-1"
+        ],
+        "packageDigest": "8148b9d829ee1f618ccd25f8552133678b99559f253ee3e8d13292810bd100e7"
+      }
+    },
+    {
+      "recordId": "de-ambiguous-2",
+      "package": {
+        "editorialId": "editorial-de-ambiguous-2",
+        "name": "DE 用途含糊入口（模拟）",
+        "status": "ambiguous",
+        "preferredRecordId": null,
+        "preferredReason": null,
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-ambiguous-2",
+            "excerpt": "This is the official contact page for 用途含糊入口."
+          },
+          {
+            "sourceId": "source-de-ambiguous-2",
+            "excerpt": "Contact our team for all enquiries at contact@de-ambiguous-2.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-ambiguous-2",
+            "semanticDigest": "93436c059fd7c800c52b76eea70a85733b3558012de6317dc296b066a21ef96f"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "官方页面只写所有咨询，虽可确认联系页归属，无法确认编辑投稿用途；身份保持含糊，不优选邮箱或表单。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-ambiguous-2"
+        ],
+        "packageDigest": "3514a170cc0c61abefc87f9b9d15013313548ce053e71df18f34754ecec76f63"
+      }
+    },
+    {
+      "recordId": "de-advertising-3",
+      "package": {
+        "editorialId": "editorial-de-advertising-3",
+        "name": "DE 广告专用入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-advertising-3",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-advertising-3",
+            "excerpt": "This is the official contact page for 广告专用入口."
+          },
+          {
+            "sourceId": "source-de-advertising-3",
+            "excerpt": "Advertising only. Send campaign and sponsorship enquiries to ads@de-advertising-3.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-advertising-3",
+            "semanticDigest": "a9dab247319078c063f8a3032b573084e61cc01cffeb79f48acccfb6bb2ce5e2"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-advertising-3"
+        ],
+        "packageDigest": "cd884583f0eb35e967195e3570a2f5a8ea45fd299fa87b1dd3bf4d0148186d09"
+      }
+    },
+    {
+      "recordId": "de-support-4",
+      "package": {
+        "editorialId": "editorial-de-support-4",
+        "name": "DE 客服专用入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-support-4",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-support-4",
+            "excerpt": "This is the official contact page for 客服专用入口."
+          },
+          {
+            "sourceId": "source-de-support-4",
+            "excerpt": "Customer support only. Report account and billing problems to help@de-support-4.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-support-4",
+            "semanticDigest": "4b1d95032f1f88f0c2b3c5714b0bd7c58e3fb9166ef9b7099dfb95934ce40e28"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-support-4"
+        ],
+        "packageDigest": "a06490e71b89dfed8373bc4372d4130c58369e0727bdc3e5fa3d2084089c31da"
+      }
+    },
+    {
+      "recordId": "de-refused-5",
+      "package": {
+        "editorialId": "editorial-de-refused-5",
+        "name": "DE 明确拒稿入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-refused-5",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-refused-5",
+            "excerpt": "This is the official contact page for 明确拒稿入口."
+          },
+          {
+            "sourceId": "source-de-refused-5",
+            "excerpt": "We do not accept unsolicited app pitches or product submissions."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-refused-5",
+            "semanticDigest": "a627a54bccfb05bb256702f5923001af1d5e30f4878fdd55b3ba5cd902c40a65"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-refused-5"
+        ],
+        "packageDigest": "f17214010d82967bfa1531438360be2d0d703d969fd4a97fdc64c585dcc9f6be"
+      }
+    },
+    {
+      "recordId": "de-paid_only-6",
+      "package": {
+        "editorialId": "editorial-de-paid_only-6",
+        "name": "DE 仅付费入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-paid_only-6",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-de-paid_only-6",
+            "excerpt": "This is the official contact page for 仅付费入口."
+          },
+          {
+            "sourceId": "source-de-paid_only-6",
+            "excerpt": "All product placements are paid packages. No unpaid editorial submissions are available."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-paid_only-6",
+            "semanticDigest": "9afe74e58e8c4932bf4edddb3a769aee313cc2a367a4249d35ff9a2dd153ac65"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-paid_only-6"
+        ],
+        "packageDigest": "6102a392889572c57ac4357de90f07779989b01be0c38a3081aaa9f574c2814c"
+      }
+    },
+    {
+      "recordId": "gb-editorial-0",
+      "package": {
+        "editorialId": "editorial-gb-editorial-0",
+        "name": "GB 公开编辑邮箱（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-editorial-alias",
+        "preferredReason": "官方明确两入口属于同一编辑部并优选表单，保留邮箱为别名。",
+        "aliases": [
+          "gb-editorial-0"
+        ],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-editorial-0",
+            "excerpt": "This is the official contact page for 公开编辑邮箱."
+          },
+          {
+            "sourceId": "source-gb-editorial-0",
+            "excerpt": "We welcome app review suggestions at editorial@gb-editorial-0.test. Include a short description, product URL and two PNG screenshots (1200×800)."
+          },
+          {
+            "sourceId": "source-gb-editorial-0",
+            "excerpt": "The editorial email and submission form reach the same editorial desk. Prefer the form for app submissions."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-editorial-0",
+            "semanticDigest": "42936c6694c4d9b3d49a459c23afa7bb5640941c64fbf1cf5da23d59cafbef08"
+          },
+          {
+            "recordId": "gb-editorial-alias",
+            "semanticDigest": "ef928b4e1f059e0a4c3b0d05921f1e54a0338785d4ee0d2e1dc4672cbcddc608"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-editorial-0"
+        ],
+        "packageDigest": "5a15b8ba74c4213cf88efaf0c62bf9b699e3fc83d80abaf44bd3198800e9b37a"
+      },
+      "recordIds": [
+        "gb-editorial-0",
+        "gb-editorial-alias"
+      ]
+    },
+    {
+      "recordId": "gb-editorial-1",
+      "package": {
+        "editorialId": "editorial-gb-editorial-1",
+        "name": "GB 编辑投稿表单（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-editorial-1",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-editorial-1",
+            "excerpt": "This is the official contact page for 编辑投稿表单."
+          },
+          {
+            "sourceId": "source-gb-editorial-1",
+            "excerpt": "Submit software recommendations through our editorial form. Use German or English and keep the summary below 150 words."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-editorial-1",
+            "semanticDigest": "c3aa02a54bfa88a1717125635c3c8d43ad7bc2aa17d12b659395867094bbce5b"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-editorial-1"
+        ],
+        "packageDigest": "41ce014b647364102dfb2bbf78efb7db1ee94a887fe0792aa5b30c2c1d0ac29d"
+      }
+    },
+    {
+      "recordId": "gb-ambiguous-2",
+      "package": {
+        "editorialId": "editorial-gb-ambiguous-2",
+        "name": "GB 用途含糊入口（模拟）",
+        "status": "ambiguous",
+        "preferredRecordId": null,
+        "preferredReason": null,
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-ambiguous-2",
+            "excerpt": "This is the official contact page for 用途含糊入口."
+          },
+          {
+            "sourceId": "source-gb-ambiguous-2",
+            "excerpt": "Contact our team for all enquiries at contact@gb-ambiguous-2.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-ambiguous-2",
+            "semanticDigest": "204586e50e83fe96460d62e820dafdd5e1d82edcc2c0bc568e65b4dcec4b31cb"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "官方页面只写所有咨询，虽可确认联系页归属，无法确认编辑投稿用途；身份保持含糊，不优选邮箱或表单。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-ambiguous-2"
+        ],
+        "packageDigest": "bd6cfde8d12602cb8c595299c4f827787a49fb74afea2709e907410c2224a26a"
+      }
+    },
+    {
+      "recordId": "gb-advertising-3",
+      "package": {
+        "editorialId": "editorial-gb-advertising-3",
+        "name": "GB 广告专用入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-advertising-3",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-advertising-3",
+            "excerpt": "This is the official contact page for 广告专用入口."
+          },
+          {
+            "sourceId": "source-gb-advertising-3",
+            "excerpt": "Advertising only. Send campaign and sponsorship enquiries to ads@gb-advertising-3.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-advertising-3",
+            "semanticDigest": "f4057179d2de6a0d3fb9ad230ab0e5ef5c192771737fb1abc139ac1b78384650"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-advertising-3"
+        ],
+        "packageDigest": "a292e1d0fd8b0b86bad10e9b57bdb61bd37bbfc4d34638a0dd0f782d3d248a14"
+      }
+    },
+    {
+      "recordId": "gb-support-4",
+      "package": {
+        "editorialId": "editorial-gb-support-4",
+        "name": "GB 客服专用入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-support-4",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-support-4",
+            "excerpt": "This is the official contact page for 客服专用入口."
+          },
+          {
+            "sourceId": "source-gb-support-4",
+            "excerpt": "Customer support only. Report account and billing problems to help@gb-support-4.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-support-4",
+            "semanticDigest": "627aa339c7bbd8f63b8c45e35a042ecf3875f4f6fdf92c77522116a8d822b005"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-support-4"
+        ],
+        "packageDigest": "3445fe1f4d3a597bded8b458a559d4f5e5935c0437ae04cfc3819a7c4430c80b"
+      }
+    },
+    {
+      "recordId": "gb-refused-5",
+      "package": {
+        "editorialId": "editorial-gb-refused-5",
+        "name": "GB 明确拒稿入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-refused-5",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-refused-5",
+            "excerpt": "This is the official contact page for 明确拒稿入口."
+          },
+          {
+            "sourceId": "source-gb-refused-5",
+            "excerpt": "We do not accept unsolicited app pitches or product submissions."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-refused-5",
+            "semanticDigest": "115084e810252778ccb59807d917f40bec5c9c262927c753ccd9abbe39c1e4aa"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-refused-5"
+        ],
+        "packageDigest": "d25604917ee6b9a76e77d7560ca96081468641f6bb3fd03427966b9f3d4d5ea8"
+      }
+    },
+    {
+      "recordId": "gb-paid_only-6",
+      "package": {
+        "editorialId": "editorial-gb-paid_only-6",
+        "name": "GB 仅付费入口（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-paid_only-6",
+        "preferredReason": "官方联系页直接说明此入口的编辑用途与归属。",
+        "aliases": [],
+        "independentOf": null,
+        "independence": null,
+        "evidence": [
+          {
+            "sourceId": "source-gb-paid_only-6",
+            "excerpt": "This is the official contact page for 仅付费入口."
+          },
+          {
+            "sourceId": "source-gb-paid_only-6",
+            "excerpt": "All product placements are paid packages. No unpaid editorial submissions are available."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-paid_only-6",
+            "semanticDigest": "ac37fa9c0b4e7659863fde2af60305bb1344750dcdb2d44e5f5905d91855771d"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-paid_only-6"
+        ],
+        "packageDigest": "a691860f7f44e53be1f8859157bc8c0dd73508a936a97c15ed52f6db448d47ff"
+      }
+    },
+    {
+      "recordId": "de-independent-region",
+      "package": {
+        "editorialId": "editorial-de-independent-region",
+        "name": "独立地区编辑部（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "de-independent-region",
+        "preferredReason": "官方独立地区编辑部直接入口。",
+        "aliases": [],
+        "independentOf": "editorial-de-editorial-0",
+        "independence": {
+          "rationale": "原文明示独立编辑团队，且直接公开本地区编辑投稿邮箱。",
+          "editorialEvidence": [
+            {
+              "sourceId": "source-de-independent-region",
+              "excerpt": "This is the official regional editorial desk, independent from the central editorial team. Submit app reviews directly to mailto:editor@region-de.test."
+            }
+          ],
+          "entryEvidence": [
+            {
+              "sourceId": "source-de-independent-region",
+              "excerpt": "This is the official regional editorial desk, independent from the central editorial team. Submit app reviews directly to mailto:editor@region-de.test."
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "sourceId": "source-de-independent-region",
+            "excerpt": "This is the official regional editorial desk, independent from the central editorial team. Submit app reviews directly to mailto:editor@region-de.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "de-independent-region",
+            "semanticDigest": "d9e0a27f2d44a76b5012d8420b8f8991351f98ddfb4913cdee5cd99a1d9334b0"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-de-independent-region"
+        ],
+        "packageDigest": "12b75c592a842dd24cf7cf60262491ac16e04255a937206adcd0e8472ba169f8"
+      }
+    },
+    {
+      "recordId": "gb-independent-region",
+      "package": {
+        "editorialId": "editorial-gb-independent-region",
+        "name": "独立地区编辑部（模拟）",
+        "status": "confirmed",
+        "preferredRecordId": "gb-independent-region",
+        "preferredReason": "官方独立地区编辑部直接入口。",
+        "aliases": [],
+        "independentOf": "editorial-gb-editorial-0",
+        "independence": {
+          "rationale": "原文明示独立编辑团队，且直接公开本地区编辑投稿邮箱。",
+          "editorialEvidence": [
+            {
+              "sourceId": "source-gb-independent-region",
+              "excerpt": "This is the official regional editorial desk, independent from the central editorial team. Submit app reviews directly to mailto:editor@region-gb.test."
+            }
+          ],
+          "entryEvidence": [
+            {
+              "sourceId": "source-gb-independent-region",
+              "excerpt": "This is the official regional editorial desk, independent from the central editorial team. Submit app reviews directly to mailto:editor@region-gb.test."
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "sourceId": "source-gb-independent-region",
+            "excerpt": "This is the official regional editorial desk, independent from the central editorial team. Submit app reviews directly to mailto:editor@region-gb.test."
+          }
+        ],
+        "records": [
+          {
+            "recordId": "gb-independent-region",
+            "semanticDigest": "fc9c0e269b9a0506a1e5dfb3fce09ebefe73c96caec5d1da98376c3a2a19b6a0"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:00:00Z",
+        "rationale": "逐条审读合成官方片段；独立保留测试主机的编辑部归属由该受控材料明确给出，含糊用途保持待核实。",
+        "obligations": [
+          "仅限模拟，禁止真实联系。",
+          "不能据域名或旧editorialId直接推断身份。"
+        ],
+        "limitations": [
+          "合成资料，不代表真实媒体核验。"
+        ],
+        "evidenceRefs": [
+          "source-gb-independent-region"
+        ],
+        "packageDigest": "c4c19be6d11bfa8dd6fe797f092548320a6f314b48af54a97bbbd656b79a5465"
+      }
+    }
+  ],
+  "actions": {
+    "round_unsuitable": "模拟记录：本轮明确不合适。",
+    "temporary_skip": "模拟记录：暂时跳过，仍需后续处理。",
+    "pending_verification": "模拟记录：官方身份或提交结果仍需核实。",
+    "pending_materials": "模拟记录：等待官方要求的图片素材。",
+    "conditional_recontact": "模拟记录：保存明确重联条件，未满足前不联系。",
+    "do_not_contact": "模拟记录：永久拒联，跨选题保持。"
+  }
+}

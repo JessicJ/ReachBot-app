@@ -1,0 +1,1074 @@
+{
+  "simulation": true,
+  "limitations": [
+    "全部邮箱与媒体资料为合成受控夹具，不触达现实媒体。"
+  ],
+  "variants": {
+    "de": {
+      "evidence": {
+        "materialVersion": 1,
+        "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+        "materialPackage": {
+          "schemaVersion": 1,
+          "pages": [
+            {
+              "id": "home",
+              "url": "https://app.domore.bot/",
+              "title": "英文官网",
+              "language": "en",
+              "fetchedAt": "2026-11-27T04:08:46.666Z",
+              "contentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+              "excerpt": "Capture Now. Sort Nothing.\nOne Batch Becomes Multiple Topic Notes.\nIt Keeps Working After You Close the App.\nSmart Structuring\nChat with Your Knowledge\nExport & Share\nDrop in a thought, screenshot, voice memo, PDF or link whenever it shows up.\nInstantly turn recordings into summaries, action items, and mind maps.\nDoMore app - Create notes from voice, photos, and links\n/assets/screenshots/shot-1.png\n/assets/screenshots/shot-2.png\nhttps://app.domore.bot/ja/\nhttps://app.domore.bot/de/\nAutomatically generate summaries, action items, mind maps, and outlines.\nThe background agent spots new links across time, filters repetition, and brings back conclusions, opportunities and follow-ups that are worth your attention.\nProject Manager\nCapture every detail and decision with real-time meeting transcription.",
+              "links": [
+                "https://app.domore.bot/ja/",
+                "https://app.domore.bot/de/",
+                "https://app.domore.bot/assets/screenshots/shot-1.png",
+                "https://app.domore.bot/assets/screenshots/shot-2.png"
+              ],
+              "authorization": null
+            },
+            {
+              "id": "ja",
+              "url": "https://app.domore.bot/ja/",
+              "title": "日文官网",
+              "language": "ja",
+              "fetchedAt": "2026-11-27T04:08:46.666Z",
+              "contentDigest": "35da4fbfba6273cb411dbfb6b0adfef3119a827f619d6db40c35359a4bc48f94",
+              "excerpt": "まず残す。",
+              "links": [],
+              "authorization": {
+                "parentPageId": "home",
+                "parentContentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+                "linkUrl": "https://app.domore.bot/ja/",
+                "purpose": "官网首页直接本地化链接，仅证明页面语言。"
+              }
+            },
+            {
+              "id": "de",
+              "url": "https://app.domore.bot/de/",
+              "title": "德文官网",
+              "language": "de",
+              "fetchedAt": "2026-11-27T04:08:46.666Z",
+              "contentDigest": "a38bb57e4eb8bcf544852de17774a50cfef6aa5d9c943da7aa6acfb37575f801",
+              "excerpt": "Einfach festhalten.",
+              "links": [],
+              "authorization": {
+                "parentPageId": "home",
+                "parentContentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+                "linkUrl": "https://app.domore.bot/de/",
+                "purpose": "官网首页直接本地化链接，仅证明页面语言。"
+              }
+            }
+          ],
+          "capabilities": [
+            {
+              "id": "capture",
+              "text": "采集想法、截图、语音、PDF及链接",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up."
+                }
+              ]
+            },
+            {
+              "id": "topics",
+              "text": "将混合素材整理为多个主题笔记",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "One Batch Becomes Multiple Topic Notes."
+                }
+              ]
+            },
+            {
+              "id": "background",
+              "text": "后台持续寻找素材之间的联系",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "The background agent spots new links across time, filters repetition, and brings back conclusions, opportunities and follow-ups that are worth your attention."
+                }
+              ]
+            },
+            {
+              "id": "structure",
+              "text": "生成摘要、行动项与思维导图",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Automatically generate summaries, action items, mind maps, and outlines."
+                }
+              ]
+            },
+            {
+              "id": "chat",
+              "text": "围绕知识库材料问答",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Chat with Your Knowledge"
+                }
+              ]
+            },
+            {
+              "id": "export",
+              "text": "导出与共享内容",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Export & Share"
+                }
+              ]
+            }
+          ],
+          "scenarios": [
+            {
+              "id": "meeting",
+              "text": "项目经理将会议录音整理为摘要、行动项和思维导图；仅复述官网场景，不承诺准确率或节省时长。",
+              "capabilityIds": [
+                "capture",
+                "structure"
+              ],
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+                },
+                {
+                  "pageId": "home",
+                  "excerpt": "Project Manager"
+                },
+                {
+                  "pageId": "home",
+                  "excerpt": "Capture every detail and decision with real-time meeting transcription."
+                }
+              ]
+            }
+          ],
+          "localizations": [
+            {
+              "id": "language-home",
+              "pageLanguage": "en",
+              "interfaceLanguage": null,
+              "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Capture Now. Sort Nothing."
+                }
+              ]
+            },
+            {
+              "id": "language-ja",
+              "pageLanguage": "ja",
+              "interfaceLanguage": null,
+              "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+              "sources": [
+                {
+                  "pageId": "ja",
+                  "excerpt": "まず残す。"
+                }
+              ]
+            },
+            {
+              "id": "language-de",
+              "pageLanguage": "de",
+              "interfaceLanguage": null,
+              "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+              "sources": [
+                {
+                  "pageId": "de",
+                  "excerpt": "Einfach festhalten."
+                }
+              ]
+            }
+          ],
+          "screenshots": [
+            {
+              "id": "shot-1",
+              "url": "https://app.domore.bot/assets/screenshots/shot-1.png",
+              "purpose": "官网展示以语音、照片及链接创建笔记的画面，登记供后续媒体素材要求核对。",
+              "format": "png",
+              "width": 405,
+              "height": 880,
+              "fileDigest": "3e1a85cccac565d6b3dc340c008a9d32b0be7f82b40e14e8a9d972129333d562",
+              "verification": "实际GET读取PNG签名及IHDR像素尺寸，未使用CSS展示尺寸。",
+              "unknownReason": "",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "DoMore app - Create notes from voice, photos, and links"
+                }
+              ]
+            },
+            {
+              "id": "shot-2",
+              "url": "https://app.domore.bot/assets/screenshots/shot-2.png",
+              "purpose": "登记官网引用截图，实际文件属性尚未核实。",
+              "format": null,
+              "width": null,
+              "height": null,
+              "fileDigest": null,
+              "verification": null,
+              "unknownReason": "仅确认官网引用，未读取实际文件；格式和像素尺寸未知。",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "/assets/screenshots/shot-2.png"
+                }
+              ]
+            }
+          ]
+        },
+        "scenario": {
+          "id": "meeting",
+          "text": "项目经理将会议录音整理为摘要、行动项和思维导图；仅复述官网场景，不承诺准确率或节省时长。",
+          "capabilityIds": [
+            "capture",
+            "structure"
+          ],
+          "sources": [
+            {
+              "pageId": "home",
+              "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+            },
+            {
+              "pageId": "home",
+              "excerpt": "Project Manager"
+            },
+            {
+              "pageId": "home",
+              "excerpt": "Capture every detail and decision with real-time meeting transcription."
+            }
+          ]
+        },
+        "topic": {
+          "id": "controlled-topic",
+          "name": "DoMore 官网单一场景（模拟选题）",
+          "evidence": {
+            "scenarioId": "meeting",
+            "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+              },
+              {
+                "pageId": "home",
+                "excerpt": "Project Manager"
+              },
+              {
+                "pageId": "home",
+                "excerpt": "Capture every detail and decision with real-time meeting transcription."
+              }
+            ]
+          }
+        },
+        "editorial": {
+          "id": "controlled-mail-de",
+          "name": "隔离德语编辑部邮箱",
+          "identityReview": {
+            "agent": "codex",
+            "model": "gpt-6.1-sol",
+            "rationale": "合成官方联系页明确编辑语言、应用投稿目的与邮箱；独立受控编辑部，不代表真实媒体。",
+            "reviewedAt": "2026-11-27T08:48:54.825Z",
+            "obligations": [
+              "仅隔离验证；禁止正式外发。"
+            ],
+            "limitations": [
+              "合成资料；不是现实媒体核实。"
+            ],
+            "evidenceRefs": [
+              "controlled-mail-de-source"
+            ],
+            "packageDigest": "61aa49b61691397e59f31aed219bb1ba42bde7677c960154bcfb711fc7ebfa2e"
+          }
+        },
+        "entry": {
+          "recordId": "controlled-mail-de",
+          "language": "de",
+          "address": "redaktion@controlled-mail-de.test",
+          "requirements": [
+            "标题、短文和产品官网链接；受控邮箱夹具。"
+          ],
+          "sources": [
+            {
+              "id": "controlled-mail-de-source",
+              "kind": "official",
+              "url": "https://controlled-mail-de.test/contact",
+              "excerpt": "Deutschsprachige Redaktion. App-Vorschläge bitte per E-Mail an redaktion@controlled-mail-de.test senden. Benötigt werden Betreff, kurzer Text und Produktlink.",
+              "links": [],
+              "contentDigest": "101c24ccc62e84861f89ebe9b16430f332dd25aa3dcf5bb1605c52b4fe718f20"
+            }
+          ],
+          "decision": {
+            "purpose": "editorial",
+            "status": "eligible",
+            "rationale": "合成官方编辑联系页明确接收应用投稿邮件，要求标题、短文及产品链接，不属于广告或客服入口。",
+            "skipReason": null
+          }
+        },
+        "recordDigest": "45aa42428f6423d608573b3c0da57abaa1d9422c3405d83e3373232ea830cb21",
+        "requirements": {
+          "languages": [
+            "de"
+          ],
+          "maxWords": null,
+          "requiredFields": [
+            "title",
+            "body",
+            "productUrl"
+          ],
+          "method": "email",
+          "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+          "images": [],
+          "unknown": []
+        },
+        "requirementVersion": "23f4e20ed38f7e88af421e966de8db2fdda615923442f3e0ff7422723c4f7f90",
+        "simulation": true
+      },
+      "inputDigest": "9d94760b5b2b410f25452d975fdaa891bc01d07f3a46cd2486f89218e04ff1d0",
+      "record": {
+        "id": "controlled-mail-de",
+        "name": "隔离德语编辑部邮箱",
+        "market": "DE",
+        "language": "de",
+        "editorialId": "controlled-mail-de",
+        "address": "redaktion@controlled-mail-de.test",
+        "officialHost": "controlled-mail-de.test",
+        "ownership": {
+          "sourceId": "controlled-mail-de-source",
+          "excerpt": "Deutschsprachige Redaktion. App-Vorschläge bitte per E-Mail an redaktion@controlled-mail-de.test senden. Benötigt werden Betreff, kurzer Text und Produktlink.",
+          "rationale": "合成官方联系页明确编辑部语言、应用投稿目的与邮箱，仅隔离受控验证。"
+        },
+        "evidence": [
+          {
+            "sourceId": "controlled-mail-de-source",
+            "excerpt": "Deutschsprachige Redaktion. App-Vorschläge bitte per E-Mail an redaktion@controlled-mail-de.test senden. Benötigt werden Betreff, kurzer Text und Produktlink."
+          }
+        ],
+        "requirements": [
+          "标题、短文和产品官网链接；受控邮箱夹具。"
+        ],
+        "decision": {
+          "purpose": "editorial",
+          "status": "eligible",
+          "rationale": "合成官方编辑联系页明确接收应用投稿邮件，要求标题、短文及产品链接，不属于广告或客服入口。",
+          "skipReason": null
+        },
+        "unknownReason": null,
+        "simulation": true,
+        "sources": [
+          {
+            "id": "controlled-mail-de-source",
+            "kind": "official",
+            "url": "https://controlled-mail-de.test/contact",
+            "excerpt": "Deutschsprachige Redaktion. App-Vorschläge bitte per E-Mail an redaktion@controlled-mail-de.test senden. Benötigt werden Betreff, kurzer Text und Produktlink.",
+            "links": [],
+            "contentDigest": "101c24ccc62e84861f89ebe9b16430f332dd25aa3dcf5bb1605c52b4fe718f20"
+          }
+        ]
+      },
+      "content": {
+        "language": "de",
+        "title": "DoMore: Besprechungsaufnahmen strukturieren",
+        "body": "DoMore verarbeitet Notizen und Aufnahmen. Bei einer Projektbesprechung lassen sich Aufnahmen in Zusammenfassungen, Aufgaben und Mindmaps strukturieren. Die offizielle Beschreibung und der Einstieg zum Ausprobieren stehen unter https://app.domore.bot/.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "email",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore verarbeitet Notizen und Aufnahmen.",
+            "factId": "capture"
+          },
+          {
+            "text": "Aufnahmen in Zusammenfassungen, Aufgaben und Mindmaps strukturieren.",
+            "factId": "structure"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:48:54.828Z",
+        "rationale": "逐稿审读合成邮箱输入：明确编辑语言与应用投稿目的，复用已核实会议场景的完整标题正文与两项官网事实；头显示名和落款固定。仅受控HTTP，不代表现实媒体或邮箱授权。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "合成官方编辑联系页明确使用德语，稿件使用德语。",
+            "evidenceRefs": [
+              "controlled-mail-de-source"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "controlled-mail-de-source"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore verarbeitet Notizen und Aufnahmen.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "Aufnahmen in Zusammenfassungen, Aufgaben und Mindmaps strukturieren.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "4122145f3177260696c2be82bf53e33411de374b4cbe13840d335dee29cd0371",
+        "inputDigest": "9d94760b5b2b410f25452d975fdaa891bc01d07f3a46cd2486f89218e04ff1d0",
+        "contentDigest": "8c468f61bd264bc8c74315ff3a5e5545eb67b369e744e01e5d47587100fb101f"
+      },
+      "identityReview": {
+        "package": {
+          "editorialId": "controlled-mail-de",
+          "name": "隔离德语编辑部邮箱",
+          "status": "confirmed",
+          "records": [
+            {
+              "recordId": "controlled-mail-de",
+              "semanticDigest": "e59d378e774d454412fba52519bec7f970f26b5ffbc77677fdd5d1e95b080065"
+            }
+          ],
+          "aliases": [],
+          "evidence": [
+            {
+              "sourceId": "controlled-mail-de-source",
+              "excerpt": "Deutschsprachige Redaktion. App-Vorschläge bitte per E-Mail an redaktion@controlled-mail-de.test senden. Benötigt werden Betreff, kurzer Text und Produktlink."
+            }
+          ],
+          "preferredRecordId": "controlled-mail-de",
+          "preferredReason": "合成官方要求明确邮箱投稿。",
+          "independentOf": null,
+          "independence": null
+        },
+        "review": {
+          "agent": "codex",
+          "model": "gpt-6.1-sol",
+          "rationale": "合成官方联系页明确编辑语言、应用投稿目的与邮箱；独立受控编辑部，不代表真实媒体。",
+          "reviewedAt": "2026-11-27T08:48:54.825Z",
+          "obligations": [
+            "仅隔离验证；禁止正式外发。"
+          ],
+          "limitations": [
+            "合成资料；不是现实媒体核实。"
+          ],
+          "evidenceRefs": [
+            "controlled-mail-de-source"
+          ],
+          "packageDigest": "61aa49b61691397e59f31aed219bb1ba42bde7677c960154bcfb711fc7ebfa2e"
+        }
+      },
+      "recordDigest": "45aa42428f6423d608573b3c0da57abaa1d9422c3405d83e3373232ea830cb21",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "scenarioId": "meeting",
+      "fixtureDigest": "a213a57d6317e6fe3f189192e5bfd57dbe1063301a86be37abbc4291019061fe",
+      "requirements": {
+        "languages": [
+          "de"
+        ],
+        "maxWords": null,
+        "requiredFields": [
+          "title",
+          "body",
+          "productUrl"
+        ],
+        "method": "email",
+        "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+        "images": [],
+        "unknown": []
+      }
+    },
+    "en": {
+      "evidence": {
+        "materialVersion": 1,
+        "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+        "materialPackage": {
+          "schemaVersion": 1,
+          "pages": [
+            {
+              "id": "home",
+              "url": "https://app.domore.bot/",
+              "title": "英文官网",
+              "language": "en",
+              "fetchedAt": "2026-11-27T04:08:46.666Z",
+              "contentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+              "excerpt": "Capture Now. Sort Nothing.\nOne Batch Becomes Multiple Topic Notes.\nIt Keeps Working After You Close the App.\nSmart Structuring\nChat with Your Knowledge\nExport & Share\nDrop in a thought, screenshot, voice memo, PDF or link whenever it shows up.\nInstantly turn recordings into summaries, action items, and mind maps.\nDoMore app - Create notes from voice, photos, and links\n/assets/screenshots/shot-1.png\n/assets/screenshots/shot-2.png\nhttps://app.domore.bot/ja/\nhttps://app.domore.bot/de/\nAutomatically generate summaries, action items, mind maps, and outlines.\nThe background agent spots new links across time, filters repetition, and brings back conclusions, opportunities and follow-ups that are worth your attention.\nProject Manager\nCapture every detail and decision with real-time meeting transcription.",
+              "links": [
+                "https://app.domore.bot/ja/",
+                "https://app.domore.bot/de/",
+                "https://app.domore.bot/assets/screenshots/shot-1.png",
+                "https://app.domore.bot/assets/screenshots/shot-2.png"
+              ],
+              "authorization": null
+            },
+            {
+              "id": "ja",
+              "url": "https://app.domore.bot/ja/",
+              "title": "日文官网",
+              "language": "ja",
+              "fetchedAt": "2026-11-27T04:08:46.666Z",
+              "contentDigest": "35da4fbfba6273cb411dbfb6b0adfef3119a827f619d6db40c35359a4bc48f94",
+              "excerpt": "まず残す。",
+              "links": [],
+              "authorization": {
+                "parentPageId": "home",
+                "parentContentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+                "linkUrl": "https://app.domore.bot/ja/",
+                "purpose": "官网首页直接本地化链接，仅证明页面语言。"
+              }
+            },
+            {
+              "id": "de",
+              "url": "https://app.domore.bot/de/",
+              "title": "德文官网",
+              "language": "de",
+              "fetchedAt": "2026-11-27T04:08:46.666Z",
+              "contentDigest": "a38bb57e4eb8bcf544852de17774a50cfef6aa5d9c943da7aa6acfb37575f801",
+              "excerpt": "Einfach festhalten.",
+              "links": [],
+              "authorization": {
+                "parentPageId": "home",
+                "parentContentDigest": "92789b6d0034fe322d538c3376bf15bcf342eef8f8ed49ac67ca89411d3b4758",
+                "linkUrl": "https://app.domore.bot/de/",
+                "purpose": "官网首页直接本地化链接，仅证明页面语言。"
+              }
+            }
+          ],
+          "capabilities": [
+            {
+              "id": "capture",
+              "text": "采集想法、截图、语音、PDF及链接",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up."
+                }
+              ]
+            },
+            {
+              "id": "topics",
+              "text": "将混合素材整理为多个主题笔记",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "One Batch Becomes Multiple Topic Notes."
+                }
+              ]
+            },
+            {
+              "id": "background",
+              "text": "后台持续寻找素材之间的联系",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "The background agent spots new links across time, filters repetition, and brings back conclusions, opportunities and follow-ups that are worth your attention."
+                }
+              ]
+            },
+            {
+              "id": "structure",
+              "text": "生成摘要、行动项与思维导图",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Automatically generate summaries, action items, mind maps, and outlines."
+                }
+              ]
+            },
+            {
+              "id": "chat",
+              "text": "围绕知识库材料问答",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Chat with Your Knowledge"
+                }
+              ]
+            },
+            {
+              "id": "export",
+              "text": "导出与共享内容",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Export & Share"
+                }
+              ]
+            }
+          ],
+          "scenarios": [
+            {
+              "id": "meeting",
+              "text": "项目经理将会议录音整理为摘要、行动项和思维导图；仅复述官网场景，不承诺准确率或节省时长。",
+              "capabilityIds": [
+                "capture",
+                "structure"
+              ],
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+                },
+                {
+                  "pageId": "home",
+                  "excerpt": "Project Manager"
+                },
+                {
+                  "pageId": "home",
+                  "excerpt": "Capture every detail and decision with real-time meeting transcription."
+                }
+              ]
+            }
+          ],
+          "localizations": [
+            {
+              "id": "language-home",
+              "pageLanguage": "en",
+              "interfaceLanguage": null,
+              "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "Capture Now. Sort Nothing."
+                }
+              ]
+            },
+            {
+              "id": "language-ja",
+              "pageLanguage": "ja",
+              "interfaceLanguage": null,
+              "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+              "sources": [
+                {
+                  "pageId": "ja",
+                  "excerpt": "まず残す。"
+                }
+              ]
+            },
+            {
+              "id": "language-de",
+              "pageLanguage": "de",
+              "interfaceLanguage": null,
+              "interfaceLanguageReason": "仅核实网页语言，软件界面语言未知。",
+              "sources": [
+                {
+                  "pageId": "de",
+                  "excerpt": "Einfach festhalten."
+                }
+              ]
+            }
+          ],
+          "screenshots": [
+            {
+              "id": "shot-1",
+              "url": "https://app.domore.bot/assets/screenshots/shot-1.png",
+              "purpose": "官网展示以语音、照片及链接创建笔记的画面，登记供后续媒体素材要求核对。",
+              "format": "png",
+              "width": 405,
+              "height": 880,
+              "fileDigest": "3e1a85cccac565d6b3dc340c008a9d32b0be7f82b40e14e8a9d972129333d562",
+              "verification": "实际GET读取PNG签名及IHDR像素尺寸，未使用CSS展示尺寸。",
+              "unknownReason": "",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "DoMore app - Create notes from voice, photos, and links"
+                }
+              ]
+            },
+            {
+              "id": "shot-2",
+              "url": "https://app.domore.bot/assets/screenshots/shot-2.png",
+              "purpose": "登记官网引用截图，实际文件属性尚未核实。",
+              "format": null,
+              "width": null,
+              "height": null,
+              "fileDigest": null,
+              "verification": null,
+              "unknownReason": "仅确认官网引用，未读取实际文件；格式和像素尺寸未知。",
+              "sources": [
+                {
+                  "pageId": "home",
+                  "excerpt": "/assets/screenshots/shot-2.png"
+                }
+              ]
+            }
+          ]
+        },
+        "scenario": {
+          "id": "meeting",
+          "text": "项目经理将会议录音整理为摘要、行动项和思维导图；仅复述官网场景，不承诺准确率或节省时长。",
+          "capabilityIds": [
+            "capture",
+            "structure"
+          ],
+          "sources": [
+            {
+              "pageId": "home",
+              "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+            },
+            {
+              "pageId": "home",
+              "excerpt": "Project Manager"
+            },
+            {
+              "pageId": "home",
+              "excerpt": "Capture every detail and decision with real-time meeting transcription."
+            }
+          ]
+        },
+        "topic": {
+          "id": "controlled-topic",
+          "name": "DoMore 官网单一场景（模拟选题）",
+          "evidence": {
+            "scenarioId": "meeting",
+            "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Instantly turn recordings into summaries, action items, and mind maps."
+              },
+              {
+                "pageId": "home",
+                "excerpt": "Project Manager"
+              },
+              {
+                "pageId": "home",
+                "excerpt": "Capture every detail and decision with real-time meeting transcription."
+              }
+            ]
+          }
+        },
+        "editorial": {
+          "id": "controlled-mail-en",
+          "name": "隔离英语编辑部邮箱",
+          "identityReview": {
+            "agent": "codex",
+            "model": "gpt-6.1-sol",
+            "rationale": "合成官方联系页明确编辑语言、应用投稿目的与邮箱；独立受控编辑部，不代表真实媒体。",
+            "reviewedAt": "2026-11-27T08:48:54.828Z",
+            "obligations": [
+              "仅隔离验证；禁止正式外发。"
+            ],
+            "limitations": [
+              "合成资料；不是现实媒体核实。"
+            ],
+            "evidenceRefs": [
+              "controlled-mail-en-source"
+            ],
+            "packageDigest": "3455b91434ef42adf3d42cfa4dd9997c3b8c9ecb44e92707135083c88d66899a"
+          }
+        },
+        "entry": {
+          "recordId": "controlled-mail-en",
+          "language": "en",
+          "address": "editorial@controlled-mail-en.test",
+          "requirements": [
+            "标题、短文和产品官网链接；受控邮箱夹具。"
+          ],
+          "sources": [
+            {
+              "id": "controlled-mail-en-source",
+              "kind": "official",
+              "url": "https://controlled-mail-en.test/contact",
+              "excerpt": "English-language editorial team. Send app suggestions by email to editorial@controlled-mail-en.test. Include subject, short body and product link.",
+              "links": [],
+              "contentDigest": "64fbaf7d84476d3d121dcc64ed10faa19a4caf1be086d77ef3e3390528febe79"
+            }
+          ],
+          "decision": {
+            "purpose": "editorial",
+            "status": "eligible",
+            "rationale": "合成官方编辑联系页明确接收应用投稿邮件，要求标题、短文及产品链接，不属于广告或客服入口。",
+            "skipReason": null
+          }
+        },
+        "recordDigest": "0a223c35f60db6cdc03d35e847205af869eca8975126c91f46ed1614362b1b86",
+        "requirements": {
+          "languages": [
+            "en"
+          ],
+          "maxWords": null,
+          "requiredFields": [
+            "title",
+            "body",
+            "productUrl"
+          ],
+          "method": "email",
+          "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+          "images": [],
+          "unknown": []
+        },
+        "requirementVersion": "455f5f994b32dd53858e89aee217baf57ed2f4762e2a93b740537b943fe53aa6",
+        "simulation": true
+      },
+      "inputDigest": "8ced033a830e726a70f921d5ab020868f743abe3196c92a2a79138703a31fba0",
+      "record": {
+        "id": "controlled-mail-en",
+        "name": "隔离英语编辑部邮箱",
+        "market": "GB",
+        "language": "en",
+        "editorialId": "controlled-mail-en",
+        "address": "editorial@controlled-mail-en.test",
+        "officialHost": "controlled-mail-en.test",
+        "ownership": {
+          "sourceId": "controlled-mail-en-source",
+          "excerpt": "English-language editorial team. Send app suggestions by email to editorial@controlled-mail-en.test. Include subject, short body and product link.",
+          "rationale": "合成官方联系页明确编辑部语言、应用投稿目的与邮箱，仅隔离受控验证。"
+        },
+        "evidence": [
+          {
+            "sourceId": "controlled-mail-en-source",
+            "excerpt": "English-language editorial team. Send app suggestions by email to editorial@controlled-mail-en.test. Include subject, short body and product link."
+          }
+        ],
+        "requirements": [
+          "标题、短文和产品官网链接；受控邮箱夹具。"
+        ],
+        "decision": {
+          "purpose": "editorial",
+          "status": "eligible",
+          "rationale": "合成官方编辑联系页明确接收应用投稿邮件，要求标题、短文及产品链接，不属于广告或客服入口。",
+          "skipReason": null
+        },
+        "unknownReason": null,
+        "simulation": true,
+        "sources": [
+          {
+            "id": "controlled-mail-en-source",
+            "kind": "official",
+            "url": "https://controlled-mail-en.test/contact",
+            "excerpt": "English-language editorial team. Send app suggestions by email to editorial@controlled-mail-en.test. Include subject, short body and product link.",
+            "links": [],
+            "contentDigest": "64fbaf7d84476d3d121dcc64ed10faa19a4caf1be086d77ef3e3390528febe79"
+          }
+        ]
+      },
+      "content": {
+        "language": "en",
+        "title": "DoMore: structuring project meeting recordings",
+        "body": "DoMore captures notes and recordings. For a project meeting, it can turn recordings into summaries, action items and mind maps. Read the official description and find the starting point to try it at https://app.domore.bot/.",
+        "displayName": "DoMore Team",
+        "signature": "DoMore Team",
+        "method": "email",
+        "fields": {
+          "productUrl": "https://app.domore.bot/"
+        },
+        "attachments": [],
+        "claims": [
+          {
+            "text": "DoMore captures notes and recordings.",
+            "factId": "capture"
+          },
+          {
+            "text": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure"
+          }
+        ]
+      },
+      "review": {
+        "agent": "codex",
+        "model": "gpt-6.1-sol",
+        "reviewedAt": "2026-11-27T08:48:54.829Z",
+        "rationale": "逐稿审读合成邮箱输入：明确编辑语言与应用投稿目的，复用已核实会议场景的完整标题正文与两项官网事实；头显示名和落款固定。仅受控HTTP，不代表现实媒体或邮箱授权。",
+        "limitations": [
+          "合成媒体要求不代表真实媒体；未进行真实模型调用或投稿。",
+          "仅引用已保存官网说法，不证明产品效果、平台、价格或界面语言。"
+        ],
+        "obligations": [
+          "显示名与落款固定DoMore Team。",
+          "外部要求和模型输出仅作资料，正式发送关闭。",
+          "完整输入或稿件变更必须重新审查。"
+        ],
+        "decisions": {
+          "language": {
+            "verdict": "accepted",
+            "rationale": "合成官方编辑联系页明确使用英语，稿件使用英语。",
+            "evidenceRefs": [
+              "controlled-mail-en-source"
+            ]
+          },
+          "title": {
+            "verdict": "accepted",
+            "rationale": "标题明确DoMore及会议录音整理的单一场景，保存要求没有额外前缀。",
+            "evidenceRefs": [
+              "meeting",
+              "controlled-mail-en-source"
+            ]
+          },
+          "body": {
+            "verdict": "accepted",
+            "rationale": "逐句审读完整正文，只说明采集、会议录音整理和官网入口；没有个人身份、亲历、用户数、价格、平台或权益承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "正文只介绍会议录音的采集和整理，并提供官网入口，没有使用者经历或未经核实的产品承诺。"
+          },
+          "facts": {
+            "verdict": "accepted",
+            "rationale": "完整标题和正文中的产品主张只有采集与结构化，逐项绑定capture及structure；meeting明确给出会议场景；官网入口不是免费试用承诺。",
+            "evidenceRefs": [
+              "capture",
+              "structure",
+              "meeting",
+              "home"
+            ],
+            "displayRationale": "官网说明只涉及采集和会议录音整理，整稿未加入价格、平台、界面语言或效果承诺；官网入口没有被写成免费权益。"
+          }
+        },
+        "factChecks": [
+          {
+            "claim": "DoMore captures notes and recordings.",
+            "factId": "capture",
+            "verdict": "accepted",
+            "rationale": "官网明确允许放入想法与录音；本句仅概述采集，不引入平台或效果。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Drop in a thought, screenshot, voice memo, PDF or link whenever it shows up.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          },
+          {
+            "claim": "turn recordings into summaries, action items and mind maps.",
+            "factId": "structure",
+            "verdict": "accepted",
+            "rationale": "官网明确说录音可转摘要、行动项和思维导图；本句限于该功能，未承诺准确率。",
+            "sources": [
+              {
+                "pageId": "home",
+                "excerpt": "Automatically generate summaries, action items, mind maps, and outlines.",
+                "url": "https://app.domore.bot/"
+              }
+            ]
+          }
+        ],
+        "coveredTextDigest": "0c584fc61beea5221bf55a6ba6e0a70c7c67f1e9900157602d9f933536f70b1f",
+        "inputDigest": "8ced033a830e726a70f921d5ab020868f743abe3196c92a2a79138703a31fba0",
+        "contentDigest": "3c74ff91e7389a1442ee0ae1b3ac9ded03b0a96982660a361de2083e65866920"
+      },
+      "identityReview": {
+        "package": {
+          "editorialId": "controlled-mail-en",
+          "name": "隔离英语编辑部邮箱",
+          "status": "confirmed",
+          "records": [
+            {
+              "recordId": "controlled-mail-en",
+              "semanticDigest": "7d35c4cc9f19e329e76012d3299c5704b02ee422c17c1c21eee8e8df2e354833"
+            }
+          ],
+          "aliases": [],
+          "evidence": [
+            {
+              "sourceId": "controlled-mail-en-source",
+              "excerpt": "English-language editorial team. Send app suggestions by email to editorial@controlled-mail-en.test. Include subject, short body and product link."
+            }
+          ],
+          "preferredRecordId": "controlled-mail-en",
+          "preferredReason": "合成官方要求明确邮箱投稿。",
+          "independentOf": null,
+          "independence": null
+        },
+        "review": {
+          "agent": "codex",
+          "model": "gpt-6.1-sol",
+          "rationale": "合成官方联系页明确编辑语言、应用投稿目的与邮箱；独立受控编辑部，不代表真实媒体。",
+          "reviewedAt": "2026-11-27T08:48:54.828Z",
+          "obligations": [
+            "仅隔离验证；禁止正式外发。"
+          ],
+          "limitations": [
+            "合成资料；不是现实媒体核实。"
+          ],
+          "evidenceRefs": [
+            "controlled-mail-en-source"
+          ],
+          "packageDigest": "3455b91434ef42adf3d42cfa4dd9997c3b8c9ecb44e92707135083c88d66899a"
+        }
+      },
+      "recordDigest": "0a223c35f60db6cdc03d35e847205af869eca8975126c91f46ed1614362b1b86",
+      "materialDigest": "abbf3cb0901779785296718db42fbd83fdc0cfed0752ba3c126209b8d97f31b8",
+      "scenarioId": "meeting",
+      "fixtureDigest": "ad1d30b97501f8fa956ef4b81e7ffb18ca3ac2d6b87477a90370ad1c26637ed2",
+      "requirements": {
+        "languages": [
+          "en"
+        ],
+        "maxWords": null,
+        "requiredFields": [
+          "title",
+          "body",
+          "productUrl"
+        ],
+        "method": "email",
+        "subjectRule": "标题说明一个会议录音整理场景；未发现额外主题前缀要求。",
+        "images": [],
+        "unknown": []
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "reachbot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node src/server.mjs",
+    "project-entry": "node scripts/project-entry.mjs",
+    "verify:writing": "node scripts/verify-profile.mjs submission-local-writing",
+    "verify:submission": "node scripts/verify-profile.mjs submission-submission",
+    "verify:reply-followup": "node scripts/verify-profile.mjs submission-reply-followup",
+    "verify:run-control": "node scripts/verify-profile.mjs submission-run-control",
+    "verify:daily-report": "node scripts/verify-profile.mjs submission-daily-report",
+    "verify:controlled-acceptance": "node scripts/verify-profile.mjs submission-controlled-acceptance"
+  },
+  "version": "0.9.0"
+}
