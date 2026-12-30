@@ -5,10 +5,18 @@ export const publicAssets=Object.freeze([
  {path:'/styles.css',file:'styles.css',type:'text/css; charset=utf-8'},
  {path:'/favicon.svg',file:'favicon.svg',type:'image/svg+xml'},
  {path:'/core/adapter.js',file:'core/adapter.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/operations.js',file:'core/operations.js',type:'text/javascript; charset=utf-8'},
  {path:'/core/i18n.js',file:'core/i18n.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/market-time.js',file:'core/market-time.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/submission.js',file:'core/submission.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/locales.js',file:'core/locales.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/task-locales.js',file:'core/task-locales.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/phrases.js',file:'core/phrases.js',type:'text/javascript; charset=utf-8'},
+ {path:'/core/asset-locales.js',file:'core/asset-locales.js',type:'text/javascript; charset=utf-8'},
  {path:'/components/custom-select.js',file:'components/custom-select.js',type:'text/javascript; charset=utf-8'},
  {path:'/components/modal.js',file:'components/modal.js',type:'text/javascript; charset=utf-8'},
  {path:'/components/page-reload.js',file:'components/page-reload.js',type:'text/javascript; charset=utf-8'},
+ {path:'/components/next-step.js',file:'components/next-step.js',type:'text/javascript; charset=utf-8'},
  {path:'/components/ui.js',file:'components/ui.js',type:'text/javascript; charset=utf-8'},
  {path:'/views/topbar.js',file:'views/topbar.js',type:'text/javascript; charset=utf-8'},
  {path:'/views/inbox-view.js',file:'views/inbox-view.js',type:'text/javascript; charset=utf-8'},
@@ -17,6 +25,7 @@ export const publicAssets=Object.freeze([
  {path:'/views/settings-view.js',file:'views/settings-view.js',type:'text/javascript; charset=utf-8'}
 ].map(Object.freeze));
 export class PublicError extends Error { constructor(code, message, status=400) { super(message); this.code=code; this.status=status; } }
+export const mahWaitMs=20*60*1000;
 export const fail=(code,message,status)=>{throw new PublicError(code,message,status)};
 export const defaults=()=>({schemaVersion:1,markets:['DE','GB'],time:'10:00',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,dailyDeliveries:3,runCalls:20,dailyCalls:20,searchRequests:12,searchSeconds:900,reportLocation:'home',confirmed:false});
 export function validateConfig(value){

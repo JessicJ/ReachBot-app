@@ -12,8 +12,8 @@ import {Store} from '../src/store.mjs';
 import {DailyReport} from '../src/daily-report.mjs';
 import {createWorkbenchAdapter} from '../public/core/adapter.js';
 import {publicPaths} from '../scripts/project-entry.mjs';
-const expectedPublicPaths=['/','/app.js','/styles.css','/favicon.svg','/core/adapter.js','/core/i18n.js','/components/custom-select.js','/components/modal.js','/components/page-reload.js','/components/ui.js','/views/topbar.js','/views/inbox-view.js','/views/tasks-view.js','/views/assets-view.js','/views/settings-view.js'];
-test('公开地址派生投影保留完整15项及原顺序且不可修改',()=>{
+const expectedPublicPaths=['/','/app.js','/styles.css','/favicon.svg','/core/adapter.js','/core/operations.js','/core/i18n.js','/core/market-time.js','/core/submission.js','/core/locales.js','/core/task-locales.js','/core/phrases.js','/core/asset-locales.js','/components/custom-select.js','/components/modal.js','/components/page-reload.js','/components/next-step.js','/components/ui.js','/views/topbar.js','/views/inbox-view.js','/views/tasks-view.js','/views/assets-view.js','/views/settings-view.js'];
+test('公开地址派生投影保留完整23项及登记顺序且不可修改',()=>{
  assert.deepEqual(publicPaths,expectedPublicPaths);assert.equal(Object.isFrozen(publicPaths),true);
  assert.throws(()=>publicPaths.push('/fictional'),TypeError);
 });
@@ -53,7 +53,7 @@ test('隔离副本只改共享登记，真实服务与就绪遍历跟随额外�
  assert.deepEqual(seen,[...expectedPublicPaths,alias]);assert.deepEqual(readFileSync(registry(f)),before);assert.equal(server.listening,true);
  broken=false;seen.length=0;const recovered=await launch(f,p);assert.equal(recovered.code,0,recovered.stderr);assert.equal(recovered.result.state,'reused');
  assert.equal(recovered.result.instanceId,record.instanceId);assert.deepEqual(seen,[...expectedPublicPaths,alias]);assert.deepEqual(readFileSync(registry(f)),before);
- t.diagnostic('仓外副本仅修改config登记并复用favicon.svg；真实服务提供新增地址，准备器逐项访问16项。只损坏新增地址时拒绝，修复后复用；真实子进程已退出，响应夹具由清理钩子关闭。');
+ t.diagnostic('仓外副本仅修改config登记并复用favicon.svg；真实服务提供新增地址，准备器逐项访问扩展后的清单。只损坏新增地址时拒绝，修复后复用；真实子进程已退出，响应夹具由清理钩子关闭。');
 });
 test('源码项目入口',async t=>{
  await t.test('stdin只导入模块，不误运行命令入口',async t=>{const f=fixture(t);const url=pathToFileURL(resolve(f.root,'components/app/scripts/project-entry.mjs')).href;const result=await invoke(['--input-type=module','-'],`await import(${JSON.stringify(url)});console.log('已导入');`);assert.equal(result.code,0,result.stderr);assert.equal(result.stdout.trim(),'已导入')});
@@ -87,7 +87,13 @@ test('源码项目入口',async t=>{
   assert.notEqual(second.instanceId,first.result.instanceId);assert.notEqual(second.pid,first.result.pid);assert.notEqual(second.sourceDigest,first.result.sourceDigest);assert.equal(alive(first.result.pid),false);
   await identity(second);await resources(second);assert.deepEqual(snapshot(seeded.path),before);assert.equal(statSync(seeded.path).ino,inode);
   appendFileSync(resolve(f.root,'components/app/public/styles.css'),'\n/* 虚构的页面更新 */\n');
-  const third=await launch(f,p);assert.equal(third.code,0,third.stderr);assert.equal(third.result.state,'started');assert.notEqual(third.result.instanceId,second.instanceId);assert.equal(alive(second.pid),false);
+  const adapterPath=resolve(f.root,'components/app/public/core/adapter.js');
+  const originalAdapter=readFileSync(adapterPath,'utf8');
+  const servedAdapter=async()=>await (await fetch(new URL('/core/adapter.js',second.url))).text();
+  appendFileSync(adapterPath,'\n// changed readback contract\n');
+  assert.equal(await servedAdapter(),originalAdapter,'old process must not serve the new adapter');
+  const third=await launch(f,p);assert.equal(third.code,0,third.stderr);assert.equal(third.result.state,'started');
+  assert.equal(await servedAdapter(),readFileSync(adapterPath,'utf8'));assert.notEqual(third.result.instanceId,second.instanceId);assert.equal(alive(second.pid),false);
   await identity(third.result);await resources(third.result);assert.deepEqual(snapshot(seeded.path),before);assert.equal(statSync(seeded.path).ino,inode);
   const state=await (await fetch(new URL('/api/channel-state',third.result.url))).json();assert.equal(state.formalEnabled,false);assert.equal(state.projectId,'entry-project');
   const reused=await launch(f,p);assert.equal(reused.code,0,reused.stderr);assert.equal(reused.result.state,'reused');assert.equal(reused.result.instanceId,third.result.instanceId);
@@ -156,15 +162,16 @@ test('项目入口公开边界的持续回归',async t=>{
   const f=fixture(t),p=await port(),entry=pathToFileURL(resolve(f.root,'components/app/scripts/project-entry.mjs')).href;
   const computed=await invoke(['--input-type=module','-e',`const {entryConfig}=await import(${JSON.stringify(entry)});console.log(JSON.stringify(entryConfig(process.argv.slice(1))));`,'--','--project-root',f.root,'--state-root',f.stateRoot,'--port',String(p)]);assert.equal(computed.code,0,computed.stderr);
   const config=JSON.parse(computed.stdout),record={schemaVersion:1,...config,instanceId:randomUUID(),pid:process.pid};writeFileSync(registry(f),JSON.stringify(record),{mode:0o600});
-  let broken=true,identityRequests=0,resourceRequests=0;const server=createServer((req,res)=>{
+  let broken=true,identityRequests=0,resourceRequests=0,mailActive=false;const server=createServer((req,res)=>{
    res.setHeader('content-security-policy',"default-src 'self'; frame-ancestors 'none'");
    if(req.url==='/__project-entry'){identityRequests++;res.setHeader('content-type','application/json');return res.end(JSON.stringify(record))}
-   if(req.url==='/api/channel-state'){res.setHeader('content-type','application/json');return res.end(JSON.stringify({projectId:record.projectId,formalEnabled:false}))}
+   if(req.url==='/api/channel-state'){res.setHeader('content-type','application/json');return res.end(JSON.stringify({projectId:record.projectId,formalEnabled:mailActive,mail:{enabled:mailActive},gmail:{connected:mailActive},submission:{formalEnabled:false}}))}
    resourceRequests++;if(broken&&req.url==='/app.js'){if(fault==='missing'){res.statusCode=404;return res.end()}if(fault==='bytes')return res.end('/* 虚构损坏响应 */');res.removeHeader('content-security-policy')}
    const path=resolve(f.root,'components/app/public',req.url==='/'?'index.html':req.url.slice(1));res.end(readFileSync(path));
   });await new Promise(r=>server.listen(p,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));
   const before=readFileSync(registry(f),'utf8'),failed=await launch(f,p);assert.equal(failed.code,1);assert.match(failed.stderr,/RESOURCE_NOT_READY/);assert.ok(identityRequests>0&&resourceRequests>0);assert.equal(readFileSync(registry(f),'utf8'),before);assert.equal(server.listening,true);
   broken=false;const recovered=await launch(f,p);assert.equal(recovered.code,0,recovered.stderr);assert.equal(recovered.result.state,'reused');assert.equal(recovered.result.instanceId,record.instanceId);assert.equal(readFileSync(registry(f),'utf8'),before);
+  mailActive=true;assert.equal((await launch(f,p)).result.state,'reused');
   t.diagnostic(`受控 HTTP 夹具使用真实源码摘要、根目录、项目和实际 PID；${fault} 在身份核验后得到 RESOURCE_NOT_READY，修复响应后复用同一实例。`);
  });
  await t.test('两个真实项目共享私有父目录，历史只读保持，真实 adapter 切换与配置写入隔离',async t=>{
@@ -213,4 +220,144 @@ test('项目入口公开边界的持续回归',async t=>{
   assert.deepEqual(readFileSync(registry(f)),original);assert.deepEqual(readFileSync(otherFile),otherBytes);assert.deepEqual(snapshot(resolve(f.stateRoot,'entry-project/state.sqlite')),business);
   t.diagnostic('三个登记字段分别篡改均得到 SERVICE_MISMATCH 且非零退出，原实例存活、登记与他项目哨兵字节不变；恢复正确登记后复用同一实例：'+JSON.stringify({instanceId:actual.instanceId,pid:actual.pid,projectId:actual.projectId}));
  });
+});
+
+test('旧服务替换要核对第二产品的发信、授权和受控执行权',async t=>{
+ const {verifyIdleProducts}=await import('../scripts/project-entry.mjs');
+ let active='mail';
+ const server=createServer((req,res)=>{
+  const productId=req.headers['x-product-id']??'default',second=productId==='second';
+  const enabled=second&&active==='mail';
+  const persistent=second&&active==='auto-mail';
+  res.end(JSON.stringify({projectId:'isolation',products:[{id:'default'},{id:'second'}],productId,
+   formalEnabled:enabled||persistent,mail:{enabled:enabled||persistent},gmail:{connected:persistent,authorizing:second&&active==='authorizing'},
+   automation:persistent?{enabled:true}:undefined,submission:{formalEnabled:false},
+   library:{collecting:second&&active==='collecting',generating:second&&active==='generating'},
+   runControl:{executionOwned:second&&active==='control'}}));
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ t.after(()=>server.close());
+ const config={port:server.address().port,projectId:'isolation'};
+ await assert.rejects(verifyIdleProducts(config),{code:'SERVICE_MISMATCH'});
+ for(active of ['control','authorizing','collecting','generating'])await assert.rejects(verifyIdleProducts(config),{code:'SERVICE_BUSY'});
+ active='auto-mail';await verifyIdleProducts(config);
+ active=null;await verifyIdleProducts(config);
+});
+
+const pause=milliseconds=>new Promise(done=>setTimeout(done,milliseconds));
+function automaticFixture(t){
+ const f=fixture(t),seen=new Set();
+ const track=()=>{try{const record=JSON.parse(readFileSync(registry(f)));if(record.pid&&record.pid!==process.pid){seen.add(record.pid);if(!f.services.includes(record.pid))f.services.push(record.pid)}return record}catch{return null}};
+ // Replacement is autonomous, so a launch result cannot account for every child.
+ const timer=setInterval(track,50);timer.unref();t.after(()=>clearInterval(timer));
+ return {...f,seen,track};
+}
+async function automaticallyReplaced(f,previous,{timeout=20000}={}){
+ const deadline=Date.now()+timeout;
+ while(Date.now()<deadline){
+  const record=f.track();
+  if(record&&record.instanceId!==previous.instanceId){
+   try{
+    const url=`http://127.0.0.1:${record.port}/?projectId=${record.projectId}`;
+    const response=await fetch(new URL('/__project-entry',url),{signal:AbortSignal.timeout(800)}),actual=await response.json();
+    if(response.ok&&actual.instanceId===record.instanceId&&actual.pid===record.pid&&actual.sourceDigest===record.sourceDigest&&!alive(previous.pid))return {...record,url};
+   }catch{}
+  }
+  await pause(100);
+ }
+ assert.fail('源码稳定变化后服务未自动替换');
+}
+async function automaticReady(result){
+ await identity(result);await resources(result);
+ const state=await (await fetch(new URL('/api/channel-state',result.url))).json();
+ assert.equal(state.projectId,result.projectId);assert.equal(state.entryInstanceId,result.instanceId);assert.equal(state.formalEnabled,false);
+}
+
+test('稳定源码更新无需再次打开入口即自动替换，原数据库和历史保持且只替换一次',{timeout:60000},async t=>{
+ const f=automaticFixture(t),p=await port(),seeded=seed(f,'entry-project',{timezone:'Europe/Berlin',reportLocation:'history',day:'2026-01-12'}),before=snapshot(seeded.path),inode=statSync(seeded.path).ino;
+ const first=await launch(f,p);assert.equal(first.code,0,first.stderr);await automaticReady(first.result);f.track();
+ // A syntactically valid broken import must not retire a working instance.
+ const page=resolve(f.root,'components/app/public/app.js'),sourceText=readFileSync(page,'utf8');
+ for(const broken of ["import './missing.js';","import {missingExport} from './core/adapter.js';"]){
+  writeFileSync(page,sourceText+'\n'+broken+'\n');
+  const rejected=await launch(f,p);assert.equal(rejected.code,1);assert.match(rejected.stderr,/START_FAILED/);
+  await identity(first.result);
+ }
+ writeFileSync(page,sourceText);
+ const adapterFile=resolve(f.root,'components/app/public/core/adapter.js');appendFileSync(adapterFile,'\n// fictional stable automatic reload\n');
+ // No further launch command is issued after the valid edit.
+ const second=await automaticallyReplaced(f,first.result);assert.notEqual(second.pid,first.result.pid);assert.notEqual(second.sourceDigest,first.result.sourceDigest);
+ await automaticReady(second);assert.equal(alive(first.result.pid),false);assert.equal(statSync(seeded.path).ino,inode);assert.deepEqual(snapshot(seeded.path),before);
+ const asset=await fetch(new URL('/core/adapter.js',second.url));assert.deepEqual(Buffer.from(await asset.arrayBuffer()),readFileSync(adapterFile));
+ await pause(7000);const stable=f.track();assert.equal(stable.instanceId,second.instanceId);assert.equal(stable.pid,second.pid);assert.equal(f.seen.size,2);assert.deepEqual(snapshot(seeded.path),before);
+});
+
+test('在途写请求结束后自动替换，语法损坏保留旧实例，修复后恢复且请求只执行一次',{timeout:100000},async t=>{
+ const f=automaticFixture(t),p=await port(),seeded=seed(f,'entry-project',{timezone:'Europe/Berlin',reportLocation:'history',day:'2026-01-12'}),before=snapshot(seeded.path),inode=statSync(seeded.path).ino;
+ const entered=resolve(f.stateRoot,'fictional-entered'),release=resolve(f.stateRoot,'fictional-release'),executions=resolve(f.stateRoot,'fictional-executions');
+ const serverFile=resolve(f.root,'components/app/src/server.mjs'),original=readFileSync(serverFile,'utf8'),needle='const server=createServer(async(req,res)=>{';assert.equal(original.split(needle).length,2);
+ const blocking=`if(req.method==='POST'&&req.url==='/fictional-held-write'){fixtureAppend(${JSON.stringify(executions)},'executed\\n');fixtureWrite(${JSON.stringify(entered)},'entered');while(!fixtureExists(${JSON.stringify(release)}))await new Promise(done=>setTimeout(done,50));res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({completed:true}));return;}`;
+ const valid="import {writeFileSync as fixtureWrite,appendFileSync as fixtureAppend,existsSync as fixtureExists} from 'node:fs';\n"+original.replace(needle,needle+blocking);writeFileSync(serverFile,valid);
+ const first=await launch(f,p);assert.equal(first.code,0,first.stderr);await automaticReady(first.result);f.track();
+ // Always release the fixture request before the service cleanup hook runs.
+ let response;const request=fetch(new URL('/fictional-held-write',first.result.url),{method:'POST',signal:AbortSignal.timeout(35000)}).then(value=>{response=value;return value.json()});request.catch(()=>{});
+ try{
+  const deadline=Date.now()+5000;while(!existsSync(entered)&&Date.now()<deadline)await pause(50);assert.equal(existsSync(entered),true,'确认写请求已进入服务');
+  appendFileSync(resolve(f.root,'components/app/public/core/adapter.js'),'\n// fictional edit during active request\n');
+  await pause(7000);assert.equal(f.track().instanceId,first.result.instanceId);assert.equal(alive(first.result.pid),true);await identity(first.result);
+  const reopened=await launch(f,p);assert.equal(reopened.code,0,reopened.stderr);assert.equal(reopened.result.state,'reused');assert.equal(reopened.result.instanceId,first.result.instanceId);
+ }finally{writeFileSync(release,'released')}
+ assert.deepEqual(await request,{completed:true});assert.equal(response.status,200);assert.equal(readFileSync(executions,'utf8'),'executed\n');
+ const second=await automaticallyReplaced(f,first.result);await automaticReady(second);assert.deepEqual(snapshot(seeded.path),before);assert.equal(statSync(seeded.path).ino,inode);
+ writeFileSync(serverFile,valid+'\nexport function (\n');
+ await pause(7000);assert.equal(f.track().instanceId,second.instanceId);assert.equal(alive(second.pid),true);await identity(second);
+ writeFileSync(serverFile,valid+'\n// fictional repaired module\n');
+ const third=await automaticallyReplaced(f,second);await automaticReady(third);assert.equal(alive(second.pid),false);assert.equal(readFileSync(executions,'utf8'),'executed\n');assert.deepEqual(snapshot(seeded.path),before);assert.equal(statSync(seeded.path).ino,inode);
+ await pause(7000);assert.equal(f.track().instanceId,third.instanceId);assert.equal(f.seen.size,3);
+});
+
+test('客户端两个请求之间暂停时等待明确完成通知再自动重启',{timeout:40000},async t=>{
+ const f=automaticFixture(t),p=await port(),first=await launch(f,p);
+ assert.equal(first.code,0,first.stderr);f.track();
+ const operation=randomUUID(),url=new URL('/__project-entry',first.result.url);
+ const lease=async headers=>{const result=await (await fetch(url,{headers})).json();assert.equal(result.instanceId,first.result.instanceId)};
+ await lease({'x-entry-operation':operation,'x-entry-write':'1'});
+ appendFileSync(resolve(f.root,'components/app/public/styles.css'),'\n/* pause between requests */\n');
+ await pause(8000);
+ await lease({'x-entry-operation':operation});
+ assert.equal(f.track().pid,first.result.pid);
+ const reopened=await launch(f,p);assert.equal(reopened.code,0,reopened.stderr);assert.equal(reopened.result.state,'reused');assert.equal(reopened.result.instanceId,first.result.instanceId);
+ await lease({'x-entry-finished':operation});
+ const second=await automaticallyReplaced(f,first.result);
+ await automaticReady(second);assert.equal(f.seen.size,2);
+});
+
+
+test('预览任务运行且页面源码已更新时重复打开复用冻结旧页，坏资源及错项目仍拒绝，任务完成后自动更新',{timeout:60000},async t=>{
+ const f=automaticFixture(t),p=await port();
+ const release=resolve(f.stateRoot,'preview-release'),bad=resolve(f.stateRoot,'response-fault');
+ const serverFile=resolve(f.root,'components/app/src/server.mjs'),original=readFileSync(serverFile,'utf8');
+ const marker='const server=createServer(async(req,res)=>{';assert.equal(original.split(marker).length,2);
+ const faults=`if(fixtureExists(${JSON.stringify(bad)})){const fault=fixtureRead(${JSON.stringify(bad)},'utf8');if(fault==='resource'&&req.url==='/styles.css'){res.writeHead(200,{'content-security-policy':"frame-ancestors 'none'"});res.end('fictional corrupt CSS');return;}if(fault==='state'&&req.url==='/api/channel-state'){res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({projectId:'other-project',formalEnabled:false}));return;}}`;
+ const busy=`const fixtureTask=Promise.resolve().then(async()=>{while(!fixtureExists(${JSON.stringify(release)}))await new Promise(done=>setTimeout(done,25));campaign.active.delete('fictional-preview');});campaign.active.set('fictional-preview',{kind:'sample',task:fixtureTask});`;
+ writeFileSync(serverFile,"import {existsSync as fixtureExists,readFileSync as fixtureRead} from 'node:fs';\n"+original.replace(marker,busy+'\n'+marker+faults));
+ let first;
+ try{
+  first=await launch(f,p);assert.equal(first.code,0,first.stderr);f.track();
+  const initial=readFileSync(registry(f)),database=resolve(f.stateRoot,'entry-project/state.sqlite'),before=snapshot(database);
+  const css=await (await fetch(new URL('/styles.css',first.result.url))).text();
+  appendFileSync(resolve(f.root,'components/app/public/styles.css'),'\n/* fictional new CSS while preview runs */\n');
+  for(let i=0;i<2;i++){
+   const reopened=await launch(f,p);assert.equal(reopened.code,0,reopened.stderr);assert.equal(reopened.result.state,'reused');
+   for(const key of ['instanceId','pid','sourceDigest','url'])assert.equal(reopened.result[key],first.result[key]);
+   assert.equal(await (await fetch(new URL('/styles.css',first.result.url))).text(),css);
+   assert.deepEqual(readFileSync(registry(f)),initial);assert.deepEqual(snapshot(database),before);assert.equal(alive(first.result.pid),true);
+  }
+  for(const fault of ['resource','state']){
+   writeFileSync(bad,fault);const rejected=await launch(f,p);assert.equal(rejected.code,1);assert.match(rejected.stderr,fault==='resource'?/RESOURCE_NOT_READY/:/SERVICE_MISMATCH/);
+   assert.deepEqual(readFileSync(registry(f)),initial);assert.deepEqual(snapshot(database),before);assert.equal(alive(first.result.pid),true);
+  }
+  rmSync(bad);const recovered=await launch(f,p);assert.equal(recovered.code,0,recovered.stderr);assert.equal(recovered.result.instanceId,first.result.instanceId);
+ }finally{writeFileSync(release,'released')}
+ const replacement=await automaticallyReplaced(f,first.result);await automaticReady(replacement);assert.equal(alive(first.result.pid),false);
 });

@@ -35,7 +35,7 @@
         </button>
       </nav>
 
-      <div class="topbar-right" aria-hidden="true"></div>
+      <div class="topbar-right"></div>
     </div>
   </header>
 
@@ -47,19 +47,24 @@
           <button class="filter-tab" role="tab" data-filter="replies" aria-selected="true" type="button"><span data-i18n="tab_replies">回复与通知</span> <span id="count-replies" class="filter-num">0</span></button>
           <button class="filter-tab" role="tab" data-filter="needs_assets" aria-selected="false" type="button"><span data-i18n="tab_pending">待我处理</span> <span id="count-needs-assets" class="filter-num filter-num-amber">0</span></button>
           <button class="filter-tab" role="tab" data-filter="sent" aria-selected="false" type="button"><span data-i18n="tab_sent">已提交</span> <span id="count-sent" class="filter-num">0</span></button>
-          <button class="filter-tab" role="tab" data-filter="system" aria-selected="false" type="button"><span data-i18n="tab_system">系统回执</span> <span id="count-system" class="filter-num">0</span></button>
+          <button class="filter-tab" role="tab" data-filter="system" aria-selected="false" type="button"><span data-i18n="tab_system">运行记录</span> <span id="count-system" class="filter-num">0</span></button>
         </div>
 
-        <span id="inbox-channel-wrap" class="select-wrap select-toolbar">
-          <select id="inbox-channel-filter" aria-label="按来源渠道筛选">
-            <option value="all" data-i18n="ch_all">全部渠道</option>
-            <option value="media" data-i18n="ch_media">媒体与专栏</option>
-            <option value="directories" data-i18n="ch_directories">目录与导航站</option>
-            <option value="appstores" data-i18n="ch_appstores">应用商店与软件站</option>
-          </select>
-          <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
+        <div class="inbox-toolbar-right">
+          <div id="inbox-gmail-action" class="inbox-gmail-action"></div>
+          <span id="inbox-channel-wrap" class="select-wrap select-toolbar">
+            <select id="inbox-channel-filter" aria-label="按来源渠道筛选">
+              <option value="all" data-i18n="ch_all">全部渠道</option>
+              <option value="media" data-i18n="ch_media">媒体与专栏</option>
+              <option value="directories" data-i18n="ch_directories">目录与导航站</option>
+              <option value="appstores" data-i18n="ch_appstores">应用商店与软件站</option>
+            </select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
       </div>
+
+      <aside class="workbench-guide" id="inbox-guide" hidden></aside>
 
       <div id="inbox-empty" class="empty-stage" hidden></div>
 
@@ -76,7 +81,7 @@
       <div class="tasks-sheet">
         <div class="section-header section-header-centered">
           <h1 data-i18n="tasks_title">分发任务</h1>
-          <button id="btn-new-task" class="btn-primary" type="button" data-i18n="tasks_new">+ 创建定时任务</button>
+          <button id="btn-new-task" class="btn-primary" type="button" data-i18n="tasks_new">设置每日发现</button>
         </div>
 
         <div id="tasks-prereq-bar" class="nudge-bar" hidden>
@@ -84,10 +89,11 @@
           <button id="btn-tasks-sync" class="btn-text-accent" type="button" data-i18n="btn_sync_now">立即同步官网</button>
         </div>
 
+        <aside class="workbench-guide" id="tasks-guide" hidden></aside>
         <div id="tasks-list" class="tasks-list"></div>
 
         <section id="tasks-available-section" class="tasks-available" hidden>
-          <h2 data-i18n="tasks_add_more">按需添加其他渠道任务</h2>
+          <h2 data-i18n="tasks_add_more">其他渠道（尚未接入）</h2>
           <div id="tasks-available-list" class="available-grid"></div>
         </section>
       </div>
@@ -96,6 +102,7 @@
     <!-- VIEW 3: MATERIALS & ASSETS (SHARED FACT SOURCE) -->
     <section id="view-assets" class="view view-assets" hidden aria-label="产品与素材">
       <div class="content-sheet">
+        <aside class="workbench-guide" id="assets-guide" hidden></aside>
         <div id="assets-next-bar" class="next-step-bar" hidden>
           <span id="assets-next-text"></span>
           <button id="btn-assets-go-tasks" class="btn-primary" type="button" data-i18n="btn_go_create_task">前往创建定时任务 →</button>
@@ -104,27 +111,30 @@
         <section class="sheet-section">
           <div class="section-header">
             <div>
-              <h1 data-i18n="assets_facts_title">产品资料</h1>
+              <h1 id="library-profile-title">产品档案</h1>
               <p id="sync-meta" class="section-sub"></p>
             </div>
             <div class="header-actions">
-              <button id="btn-version-history" class="btn-text" type="button" data-i18n="btn_version_history">历史版本</button>
-              <button id="btn-sync-site" class="btn-secondary" type="button" data-i18n="btn_sync_site">同步官网资料</button>
+              <button id="btn-version-history" class="btn-text btn-compact" type="button" data-i18n="btn_version_history" hidden>历史版本</button>
+              <button id="btn-edit-profile" class="btn-secondary" type="button">编辑资料</button>
+              <button id="btn-sync-site" aria-describedby="sync-meta" aria-live="polite" class="btn-primary" type="button" data-i18n="btn_sync_site">采集并整理</button>
             </div>
           </div>
 
+          <dl id="product-profile"></dl>
+          <div id="library-profile-summary" class="library-facts"></div>
           <div id="product-facts-grid" class="facts-columns"></div>
+          <div id="library-copy-actions" class="header-actions profile-review-actions"></div>
         </section>
 
-        <hr class="section-rule">
-
-        <section class="sheet-section">
+        <section class="sheet-section library-section" aria-labelledby="library-media-title">
           <div class="section-header">
             <div>
-              <h2 data-i18n="assets_media_title">图片与视频资产</h2>
-              <p class="section-sub" data-i18n="assets_media_sub">各渠道定时任务需要配图或演示视频时，统一从这里按用途自动匹配</p>
+              <h2 id="library-media-title">视觉素材</h2>
             </div>
-            <button id="btn-open-upload" class="btn-primary" type="button" data-i18n="btn_upload_media">上传图片或视频</button>
+            <div class="header-actions">
+              <button id="btn-open-upload" class="btn-secondary" type="button" data-i18n="btn_upload_media">上传图片或视频</button>
+            </div>
           </div>
 
           <div id="asset-nudge" class="nudge-bar" hidden>
@@ -136,10 +146,11 @@
             <button class="filter-tab" role="tab" data-asset-filter="all" aria-selected="true" type="button" data-i18n="asset_all">全部</button>
             <button class="filter-tab" role="tab" data-asset-filter="screenshot" aria-selected="false" type="button" data-i18n="asset_screenshot">产品截图</button>
             <button class="filter-tab" role="tab" data-asset-filter="video" aria-selected="false" type="button" data-i18n="asset_video">演示视频</button>
-            <button class="filter-tab" role="tab" data-asset-filter="brand" aria-selected="false" type="button" data-i18n="asset_brand">Logo 与封面</button>
           </div>
 
+          <div id="asset-selection" class="asset-selection" hidden></div>
           <div id="asset-gallery" class="asset-gallery"></div>
+          <div id="library-discovered-media"></div>
         </section>
       </div>
     </section>
@@ -149,112 +160,75 @@
       <div class="prefs-sheet">
         <div class="prefs-head">
           <div class="section-header">
-            <div>
-              <h1 data-i18n="settings_title">设置</h1>
-              <p class="section-sub" data-i18n="settings_sub">项目级基础配置，作用于当前项目的全部定时任务；具体渠道的频率、市场与限额在「分发任务」中单独配置</p>
-            </div>
-            <div class="header-actions">
-              <button id="btn-reload-baseline" class="btn-secondary" type="button" data-i18n="reload_baseline"></button>
-            </div>
+            <h1 data-i18n="settings_title">设置</h1>
           </div>
-          <p class="settings-boundary-note" data-i18n="metadata_boundary"></p>
           <p id="settings-feedback" class="settings-feedback" role="status" aria-live="polite"></p>
         </div>
 
         <form id="prefs-form" class="prefs-form" novalidate>
+          <section id="automation-settings" class="prefs-group"></section>
+
           <section class="prefs-group">
-            <h2 data-i18n="sec_project">推广项目</h2>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-project-name" data-i18n="lbl_proj_name">项目名称</label>
-                <span data-i18n="desc_proj_name">用于工作台内区分不同推广产品</span>
+            <h2 data-i18n="sec_mailbox">邮箱与发信</h2>
+            <div class="prefs-card">
+              <div class="pref-row pref-row-mailbox">
+                <div class="pref-label">
+                  <span class="label-strong" data-i18n="lbl_mailbox">当前发信邮箱</span>
+                  <div class="prefs-mailbox-meta">
+                    <span id="pref-mailbox-address" class="prefs-mailbox-address"></span>
+                    <span id="pref-mailbox-desc"></span>
+                  </div>
+                </div>
+                <div class="pref-mailbox-actions">
+                  <div id="gmail-controls" class="outreach-actions"></div>
+                  <button id="btn-connect-mail" class="btn-secondary" type="button" data-i18n="btn_connect_mail">连接 Gmail</button>
+                </div>
               </div>
-              <input id="pref-project-name" readonly name="name" type="text">
-            </div>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-domain" data-i18n="lbl_domain">所属领域与受众</label>
-                <span data-i18n="desc_domain">决定各渠道定时任务寻找哪些垂类媒体、行业目录与平台</span>
-              </div>
-              <input id="pref-domain" readonly name="domain" type="text">
-            </div>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-site-url" data-i18n="lbl_site">官网地址</label>
-                <span data-i18n="desc_site">同步产品资料与写信引用的唯一依据</span>
-              </div>
-              <input id="pref-site-url" readonly name="siteUrl" type="url">
-            </div>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-signature" data-i18n="lbl_signature">发信署名</label>
-                <span data-i18n="desc_signature">对外邮件显示名与正文落款</span>
-              </div>
-              <input id="pref-signature" readonly name="signature" type="text">
+              <div id="gmail-extra" class="prefs-mailbox-extra" hidden></div>
+              <div id="campaign-mode-settings"></div>
+              <p id="mail-permission-note" class="prefs-card-note"></p>
             </div>
           </section>
 
-          <hr class="section-rule">
+          <section id="runtime-quota" class="prefs-group"></section>
 
           <section class="prefs-group">
-            <h2 data-i18n="sec_mailbox">邮箱与发送模式</h2>
-            <div class="pref-row">
-              <div class="pref-label">
-                <span class="label-strong" data-i18n="lbl_mailbox">当前发信邮箱</span>
-                <span id="pref-mailbox-desc"></span>
+            <h2 data-i18n="sec_locale">语言</h2>
+            <div class="prefs-card">
+              <div class="pref-row pref-row-language">
+                <div class="pref-label">
+                  <label for="pref-language" data-i18n="lbl_language">界面语言</label>
+                </div>
+                <span class="select-wrap select-compact">
+                  <select id="pref-language" name="uiLanguage">
+                    <option value="system" data-i18n="follow_system">跟随系统</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="pt">Português</option>
+                    <option value="it">Italiano</option>
+                    <option value="ru">Русский</option>
+                    <option value="ar">العربية</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="id">Bahasa Indonesia</option>
+                    <option value="th">ไทย</option>
+                    <option value="vi">Tiếng Việt</option>
+                  </select>
+                  <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
               </div>
-              <button id="btn-connect-mail" class="btn-secondary" type="button" data-i18n="btn_connect_mail">连接 Gmail 账号</button>
-            </div>
-          </section>
-
-          <hr class="section-rule">
-
-          <section class="prefs-group">
-            <h2 data-i18n="sec_locale">语言与时区</h2>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-language" data-i18n="lbl_language">界面语言</label>
-                <span data-i18n="desc_language">切换工作台显示语言（不影响各目标市场按当地语言写信）</span>
-              </div>
-              <span class="select-wrap select-compact">
-                <select id="pref-language" name="uiLanguage">
-                  <option value="zh-CN">简体中文</option>
-                  <option value="en">English</option>
-                  <option value="ja">日本語</option>
-                  <option value="de">Deutsch</option>
-                </select>
-                <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </div>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-timezone" data-i18n="lbl_timezone">默认运行时区</label>
-                <span data-i18n="desc_timezone">用于计算每日额度归属与 MAH 定时任务触发时间</span>
-              </div>
-              <span class="select-wrap select-compact">
-                <select id="pref-timezone" name="timezone">
-                  <option value="Asia/Shanghai" data-i18n="tz_shanghai">上海（中国标准时间）</option>
-                  <option value="Europe/Berlin" data-i18n="tz_berlin">柏林（中欧时间）</option>
-                  <option value="Europe/London" data-i18n="tz_london">伦敦（格林威治时间）</option>
-                  <option value="America/New_York" data-i18n="tz_ny">纽约（美国东部时间）</option>
-                  <option value="Asia/Tokyo" data-i18n="tz_tokyo">东京（日本标准时间）</option>
-                </select>
-                <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </div>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-custom-timezone" data-i18n="custom_timezone"></label>
-                <span id="timezone-help" data-i18n="custom_timezone_help"></span>
-              </div>
-              <input id="pref-custom-timezone" name="timezoneCustom" type="text" aria-describedby="timezone-help settings-feedback">
-            </div>
-            <div class="pref-row">
-              <div class="pref-label">
-                <label for="pref-confirmed" data-i18n="confirm_config"></label>
-              </div>
-              <div class="pref-check-control">
-                <input id="pref-confirmed" name="confirmed" type="checkbox">
+              <div class="pref-row pref-row-confirmed">
+                <div class="pref-label">
+                  <label for="pref-confirmed" data-i18n="confirm_config"></label>
+                </div>
+                <div class="pref-check-control">
+                  <input id="pref-confirmed" name="confirmed" type="checkbox">
+                </div>
               </div>
             </div>
           </section>

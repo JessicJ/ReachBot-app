@@ -1,3 +1,14 @@
+import {initDaily} from './mah-daily.mjs';
+import {initDistributionTasks} from './distribution-tasks.mjs';
+import {initAutomation} from './automation.mjs';
+import {initCampaign} from './campaign.mjs';
+import {initMah} from './mah-dispatch.mjs';
+import {initBriefs} from './product-brief.mjs';
+import {initMail} from './mail.mjs';
+import {initGmail} from './gmail.mjs';
+import {initLibrary} from './library.mjs';
+import {initProducts} from './products.mjs';
+import {initLive} from './live.mjs';
 import {validateMaterials} from './materials.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync,chmodSync,realpathSync,lstatSync,existsSync,statSync} from 'node:fs';
@@ -83,6 +94,30 @@ export class Store {
    if(!this.db.prepare('PRAGMA table_info(settings)').all().some(x=>x.name==='config_revision'))this.db.exec('ALTER TABLE settings ADD COLUMN config_revision INTEGER NOT NULL DEFAULT 1');
    this.db.exec(`CREATE TRIGGER IF NOT EXISTS settings_config_revision_guard BEFORE UPDATE OF config,config_revision ON settings WHEN typeof(NEW.config_revision)!='integer' OR NEW.config_revision IS NOT OLD.config_revision+1 BEGIN SELECT RAISE(ABORT,'配置更新必须恰好递增一次保存版本'); END;`);
    if(version<2)this.db.exec('UPDATE settings SET enabled=0');
+   initProducts(this.db);
+   initMail(this.db);
+   initGmail(this.db);
+   initLibrary(this.db);
+   initBriefs(this.db);
+   initLive(this.db,this.config().time);
+   initMah(this.db);
+   initDaily(this.db);
+   initCampaign(this.db);
+   initAutomation(this.db);
+   initDistributionTasks(this.db);
+   this.db.exec(`CREATE TABLE IF NOT EXISTS outreach_drafts(candidate_id TEXT NOT NULL,version INTEGER NOT NULL,body TEXT NOT NULL,binding TEXT NOT NULL,PRIMARY KEY(candidate_id,version));
+   CREATE TABLE IF NOT EXISTS outreach_results(
+   candidate_id TEXT PRIMARY KEY,status TEXT NOT NULL CHECK(status IN ('published','rejected','bounced','pending')),
+   url TEXT NOT NULL,at TEXT NOT NULL,version INTEGER NOT NULL CHECK(version>0),stopped INTEGER NOT NULL CHECK(stopped IN (0,1)));
+   CREATE TABLE IF NOT EXISTS outreach_result_history(
+   id INTEGER PRIMARY KEY AUTOINCREMENT,candidate_id TEXT NOT NULL,version INTEGER NOT NULL,
+   previous_status TEXT NOT NULL,previous_url TEXT NOT NULL,status TEXT NOT NULL,url TEXT NOT NULL,at TEXT NOT NULL,
+   source TEXT NOT NULL CHECK(source='manual'),UNIQUE(candidate_id,version));
+   CREATE TABLE IF NOT EXISTS outreach_jobs(
+   id TEXT PRIMARY KEY,candidate_id TEXT NOT NULL REFERENCES news_candidates(id),version INTEGER NOT NULL,
+   mode TEXT NOT NULL,at TEXT NOT NULL,due TEXT NOT NULL,expires TEXT NOT NULL,
+   sender TEXT NOT NULL,digest TEXT NOT NULL,session TEXT NOT NULL,activation INTEGER NOT NULL,status TEXT NOT NULL,
+   UNIQUE(candidate_id,version));`);
   });
   this.config();}catch(error){this.db.close();throw error}
  }

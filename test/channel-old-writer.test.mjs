@@ -4,14 +4,13 @@ import {mkdtempSync,mkdirSync,writeFileSync,rmSync,appendFileSync} from 'node:fs
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {spawn,execFileSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {Store} from '../src/store.mjs';
+import {schemaNineCommit as originalCommit, schemaNineSource} from './fixtures/schema-nine.mjs';
 
-const originalCommit='1735ba3fca455d34e4c1d6c1d1144bf2df04725f';
-const originalSha256='4ac8e79a4a17c60da565a20cf51c4bdb96654b204ad2c64800fcb4558b8d2c1c';
 function temporary(t){const root=mkdtempSync(join(tmpdir(),'domore-old-writer-'));t.after(()=>rmSync(root,{recursive:true,force:true}));return root;}
 function snapshot(store){return JSON.stringify(store.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").all().map(({name})=>[name,store.db.prepare('SELECT * FROM "'+name+'" ORDER BY rowid').all()]));}
 function facts(store){return {config:store.config(),version:store.configVersion(),schemaVersion:store.db.prepare('PRAGMA user_version').get().user_version,calls:store.db.prepare('SELECT run_id,day FROM calls ORDER BY id').all(),deliveryReservations:store.db.prepare('SELECT intent_id,day,kind FROM delivery_reservations ORDER BY intent_id,kind').all(),fingerprint:createHash('sha256').update(snapshot(store)).digest('hex')};}
@@ -19,7 +18,7 @@ function record(t,data){if(process.env.DOMORE_CHANNEL_EVIDENCE_PATH)appendFileSy
 
 test('升级前已打开的独立旧Store不能跨升级无版本保存；全库保留且新CAS仍可保存',async t=>{
  const root=temporary(t),dataPath=join(root,'state.sqlite'),legacyRoot=join(root,'legacy','src');mkdirSync(legacyRoot,{recursive:true});
- const original=execFileSync('git',['show',originalCommit+':src/store.mjs'],{cwd:new URL('..',import.meta.url),encoding:'utf8'});assert.equal(createHash('sha256').update(original).digest('hex'),originalSha256);
+ const {source:original,sha256:originalSha256}=schemaNineSource('store.mjs');
  const legacy=original.replace("from './materials.mjs'",'from '+JSON.stringify(new URL('../src/materials.mjs',import.meta.url).href)).replace("from './config.mjs'",'from '+JSON.stringify(new URL('../src/config.mjs',import.meta.url).href));
  const oldPath=join(legacyRoot,'store.mjs');writeFileSync(oldPath,legacy);
  const code=`import {Store} from ${JSON.stringify(pathToFileURL(oldPath).href)};const s=new Store(process.argv[1]);s.saveConfig({...s.config(),confirmed:true,timezone:'UTC'});s.reserveCall('legacy-consumption',new Date('2026-11-28T12:00:00Z'));process.send({ready:true,schemaVersion:s.db.prepare('PRAGMA user_version').get().user_version});process.on('message',action=>{if(action==='write'){try{s.saveConfig({...s.config(),time:'01:23'});process.send({unexpectedWrite:true});}catch(e){process.send({blocked:true,code:e.code,message:e.message});}}if(action==='close'){s.close();process.disconnect();}});`;

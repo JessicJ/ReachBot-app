@@ -1,5 +1,7 @@
 # Controlled mail and form submission
 
+Real discovered candidates can use [Gmail connection and outreach](gmail.md). The controlled historical workflow below retains its own verification and authorization boundary.
+
 Stage 06 covers controlled submission in an isolated local environment. Real mailboxes, external forms, real login, and live enabling remain unavailable. Loopback acceptance does not prove receipt, reading, or adoption by a real outlet.
 
 The `Submission` coordinator owns every action. Legacy ledger actions also require an explicit saved reviewed draft. Writing checks do not replace current entry, opt-out, format, attachment, signature, and review-binding checks. Controlled services and authorization resolvers are injected on the server. The browser cannot change destinations, authorization, or approval. The sender name and signature remain DoMore Team.

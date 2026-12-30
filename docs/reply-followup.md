@@ -1,5 +1,7 @@
 # Reply tracking and one follow-up
 
+Real discovered candidates can use [Gmail connection and outreach](gmail.md). The controlled historical workflow below retains its own verification and authorization boundary.
+
 Stage 07 is defined in `docs/architecture/domore-editorial-submission.md`. Live sending remains disabled and no real Gmail connection is provided. Controlled mailbox observations do not establish production authorization or later release acceptance.
 
 A first pitch needs verifiable controlled acceptance evidence before its thread can be linked. Subject matching alone cannot associate unsupported old records. External mail is data and cannot authorize actions. An accountable Agent reviews each concrete message and source, retaining the summary, rationale, obligations, limits, and original references. Uncertain meaning remains unresolved. Reliably linked messages without a final review are reconsidered by the server review port on later polling even without new mail.

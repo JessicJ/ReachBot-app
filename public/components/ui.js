@@ -1,6 +1,6 @@
 // 工作台共享呈现：业务摘要、额度、基础控件与同身份重绘焦点。
 
-import { t, lcountry } from '../core/i18n.js';
+import { t, lcountry, words } from '../core/i18n.js';
 import { showToast,setModalFocusContext } from './modal.js';
 
 const renderOwners=new WeakMap();
@@ -13,8 +13,10 @@ export function preserveView(ctx,view,render){
   let views=renderOwners.get(adapter);if(!views){views=new Map();renderOwners.set(adapter,views);}
   const identity=JSON.stringify([owner,epoch]),same=views.get(view)===identity;
   const active=document.activeElement;
-  const key=element=>element?.id?'id:'+element.id:element?.getAttribute?.('data-ui-key');
+  const key=element=>element?.getAttribute?.('data-ui-key')||(element?.id?'id:'+element.id:null);
   const focusKey=same&&root.contains(active)?key(active):null;
+  const selection=focusKey&&Number.isInteger(active.selectionStart)?[active.selectionStart,active.selectionEnd]:null;
+  const scroll=new Map(same?[...root.querySelectorAll('.candidate-drawer')].filter(el=>el.scrollTop).map(el=>[key(el),el.scrollTop]):[]);
   const opened=new Map(same?[...root.querySelectorAll('details[data-ui-key]')].map(element=>[key(element),element.open]):[]);
   const result=render();views.set(view,identity);
   for(const element of root.querySelectorAll('button, a, summary, input')){
@@ -23,14 +25,20 @@ export function preserveView(ctx,view,render){
     element.onclick=event=>{if(owner===adapter.state.currentProjectId&&epoch===adapter.state.projectEpoch&&adapter.state.currentView===view)return handler(event);};
   }
   if(owner!==adapter.state.currentProjectId||epoch!==adapter.state.projectEpoch)return result;
-  for(const element of root.querySelectorAll('details[data-ui-key]'))if(opened.has(key(element)))element.open=opened.get(key(element));
+  for(const element of root.querySelectorAll('details[data-ui-key]'))if(opened.has(key(element))){
+    const open=opened.get(key(element));
+    element.open=open;
+  }
+  if(scroll.size)for(const el of root.querySelectorAll('.candidate-drawer'))if(scroll.has(key(el)))el.scrollTop=scroll.get(key(el));
   if(adapter.state.currentView!==view||!focusKey)return result;
   const controls=[...root.querySelectorAll('[id], [data-ui-key]')];
   // summary 本身在关闭的 details 中仍然可见。
   const available=element=>element&&!element.disabled&&!element.closest('[hidden]')&&element.getClientRects().length>0;
   const target=controls.find(element=>key(element)===focusKey&&available(element));
   const fallback=[...root.querySelectorAll('.msg-row, .filter-tab, button, summary, input')].find(available);
-  (target??fallback)?.focus();return result;
+  (target??fallback)?.focus();
+  if(selection)target?.setSelectionRange?.(...selection);
+  return result;
 }
 
 export function uiKey(element,key){element.setAttribute('data-ui-key',key);return element;}
@@ -54,15 +62,18 @@ export function renderDailySnapshot(parent,report,{current=false,extraAllowance=
  titleGroup.append(reportNode('h3',t(current?'report_today':'report_saved')),reportNode('span',t('report_date',{date:reportDate(report.date)}),'daily-snapshot-date'));
  head.append(titleGroup);
  if(report.generatedAt)head.append(reportNode('span',t(current?'report_current_at':'report_at',{time:new Date(report.generatedAt).toLocaleString()}),'daily-snapshot-time'));
- section.append(head,reportNode('p',t(current?'report_current_scope':'report_saved_scope'),'section-sub daily-snapshot-scope'));
+ section.append(head);
+ if(report.realMail?.deliveries?.length){
+  const {sent,unknown}=report.realMail;
+  section.append(reportNode('p','Gmail · '+words('已发送','Sent','送信済み','Gesendet')+' '+sent+' · '+words('待核实','Unconfirmed','未確認','Unbestätigt')+' '+unknown,'snapshot-metric'));
+ }
  const body=current?uiKey(reportNode('details','','daily-details'),'today:details'):section;
  if(current){
   const metrics=reportNode('div','','snapshot-metrics');
   metrics.append(
    reportNode('p',t('report_delivery_counts',Object.fromEntries(['sent','unknown','pending','historical'].map(key=>[key,report.deliverySummary?.[key]??t('unknown')]))),'snapshot-metric'),
    reportNode('p',t('report_reply_count',{count:report.replies?.editorialReplyCount??t('unknown')}),'snapshot-metric'),
-   reportNode('p',t('report_todos',{count:report.todos?.length??0}),'snapshot-metric'),
-   reportNode('p',t(report.replies?.complete?'report_complete':'report_incomplete'),'snapshot-metric'+(report.replies?.complete?' is-ok':' is-warn'))
+   reportNode('p',t('report_todos',{count:report.todos?.length??0}),'snapshot-metric')
   );
   section.append(metrics);
   body.append(uiKey(reportNode('summary',t('detail_record')),'today:details:toggle'));

@@ -38,7 +38,7 @@ test('Escape or close permits a new confirmation and invalidates the old callbac
 });
 
 test('in-flight writes and readback block initial requests and stale confirmations',()=>{
-  for(const key of ['saving','loading']) {
+  for(const key of ['saving','loading','reading','entryBusy']) {
     const x=fixture();x.state[key]=true;x.controller.request();assert.deepEqual(x.calls,[]);
     const y=fixture(true);y.controller.request();y.state[key]=true;y.confirm();assert.deepEqual(y.calls,[]);
   }
@@ -61,4 +61,22 @@ test('four languages provide distinct page reload and draft protection labels',(
 test('URL project identity change blocks both a new request and an existing confirmation',()=>{
   const x=fixture();x.setDocumentProject('other');x.controller.request();assert.deepEqual(x.calls,[]);
   const y=fixture(true);y.controller.request();y.setDocumentProject('other');y.confirm();assert.deepEqual(y.calls,[]);
+});
+
+test('only explicit discard allows a single unload for the same document',()=>{
+ const clean=fixture();clean.controller.request();assert.equal(clean.controller.consumeApproval(),false);
+ for(const invalidate of [x=>x.controller.revoke(),x=>x.state.projectEpoch++,x=>x.state.currentView='assets',x=>x.state.raw={productId:'other'},x=>x.state.saving=true]){
+  const x=fixture(true);x.controller.request();x.confirm();invalidate(x);
+  assert.equal(x.controller.consumeApproval(),false);
+ }
+ const x=fixture(true);x.controller.request();x.confirm();
+ assert.equal(x.controller.consumeApproval(),true);
+ assert.equal(x.controller.consumeApproval(),false);
+});
+
+test('a failed reload leaves draft protection active',()=>{
+ const controller=createPageReload({adapter:{state:{trusted:true},persistUiState(){}},hasDraft:()=>true,
+  confirmDiscard:yes=>yes(),reload(){throw Error('reload blocked')}});
+ assert.throws(()=>controller.request(),/reload blocked/);
+ assert.equal(controller.consumeApproval(),false);
 });

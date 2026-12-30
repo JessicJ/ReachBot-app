@@ -24,10 +24,18 @@ const expectedPublicAssets=[
  ['/styles.css', 'styles.css', 'text/css; charset=utf-8'],
  ['/favicon.svg', 'favicon.svg', 'image/svg+xml'],
  ['/core/adapter.js', 'core/adapter.js', 'text/javascript; charset=utf-8'],
+ ['/core/operations.js', 'core/operations.js', 'text/javascript; charset=utf-8'],
  ['/core/i18n.js', 'core/i18n.js', 'text/javascript; charset=utf-8'],
+ ['/core/market-time.js', 'core/market-time.js', 'text/javascript; charset=utf-8'],
+ ['/core/submission.js', 'core/submission.js', 'text/javascript; charset=utf-8'],
+ ['/core/locales.js', 'core/locales.js', 'text/javascript; charset=utf-8'],
+ ['/core/task-locales.js', 'core/task-locales.js', 'text/javascript; charset=utf-8'],
+ ['/core/phrases.js', 'core/phrases.js', 'text/javascript; charset=utf-8'],
+ ['/core/asset-locales.js', 'core/asset-locales.js', 'text/javascript; charset=utf-8'],
  ['/components/custom-select.js', 'components/custom-select.js', 'text/javascript; charset=utf-8'],
  ['/components/modal.js', 'components/modal.js', 'text/javascript; charset=utf-8'],
  ['/components/page-reload.js', 'components/page-reload.js', 'text/javascript; charset=utf-8'],
+ ['/components/next-step.js', 'components/next-step.js', 'text/javascript; charset=utf-8'],
  ['/components/ui.js', 'components/ui.js', 'text/javascript; charset=utf-8'],
  ['/views/topbar.js', 'views/topbar.js', 'text/javascript; charset=utf-8'],
  ['/views/inbox-view.js', 'views/inbox-view.js', 'text/javascript; charset=utf-8'],
@@ -35,7 +43,7 @@ const expectedPublicAssets=[
  ['/views/assets-view.js', 'views/assets-view.js', 'text/javascript; charset=utf-8'],
  ['/views/settings-view.js', 'views/settings-view.js', 'text/javascript; charset=utf-8']
 ];
-test('15项公开资源独立清单、不可变登记、实际HTTP字节与拒绝边界',async t=>{
+test('22项公开资源独立清单、不可变登记、实际HTTP字节与拒绝边界',async t=>{
  assert.deepEqual(publicAssets.map(({path,file,type})=>[path,file,type]),expectedPublicAssets);
  assert.equal(Object.isFrozen(publicAssets),true);for(const asset of publicAssets)assert.equal(Object.isFrozen(asset),true);
  assert.throws(()=>publicAssets.push({path:'/fictional'}),TypeError);assert.throws(()=>{publicAssets[0].file='app.js'},TypeError);
@@ -52,7 +60,7 @@ test('15项公开资源独立清单、不可变登记、实际HTTP字节与拒�
  });
  for(const path of ['/unregistered.js','/core/','/core/unknown.js','/src/config.mjs','/scripts/project-entry.mjs','/channel-preview.html','/../app.js','/core/../app.js','/%2e%2e/app.js','//app.js','/%61pp.js','/app.js/','/public/index.html'])assert.equal(await raw(path),404,path);
  for(const method of ['HEAD','POST','PUT','DELETE'])assert.equal(await raw('/app.js',method),404,method);
- t.diagnostic('15项独立预期各核对普通GET和查询串GET的字节、MIME、CSP及no-store；13项未登记或非法路径与4项非GET请求均拒绝。');
+ t.diagnostic('22项独立预期各核对普通GET和查询串GET的字节、MIME、CSP及no-store；13项未登记或非法路径与4项非GET请求均拒绝。');
 });
 test('配置白名单、非法时区、非法限额及未确认默认值',()=>{const c=defaults();assert.equal(c.confirmed,false);assert.equal(validateConfig({...c,reportLocation:'history'}).reportLocation,'history');for(const value of [{...c,unexpected:'private'},{...c,schemaVersion:2},{...c,time:'25:00'},{...c,timezone:'invalid'},{...c,dailyCalls:1001},{...c,markets:['DE','DE']},{...c,confirmed:'true'}])assert.throws(()=>validateConfig(value),{code:'CONFIG_INVALID'});});
 test('新建、独立进程重启、跨日及跨进程事务竞争不超额，重试占用额度',async t=>{const dir=temporary(t),path=join(dir,'db.sqlite');let s=new Store(path);assert.equal(s.enabled(),false);const c={...defaults(),timezone:'UTC',confirmed:true};s.saveConfig(c);s.close();const runs=await Promise.all(Array.from({length:8},(_,i)=>exec(process.execPath,['test/counter-worker.mjs',path,`run_${i}`])));assert.equal(runs.reduce((n,r)=>n+Number(r.stdout),0),20);s=new Store(path);assert.deepEqual(s.config(),c);assert.equal(s.enabled(),false);assert.throws(()=>s.reserveCall('retry',new Date('2026-11-27T23:59:00Z')),{code:'BUDGET_EXHAUSTED'});for(let i=0;i<20;i++)s.reserveCall('next_day',new Date('2026-11-28T00:00:00Z'));assert.throws(()=>s.reserveCall('next_day',new Date('2026-11-29T00:00:00Z')),{code:'BUDGET_EXHAUSTED'});s.close();assert.equal(statSync(path).mode&0o777,0o600);});

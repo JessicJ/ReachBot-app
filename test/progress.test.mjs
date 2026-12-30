@@ -48,7 +48,7 @@ test('四页入口不再承载旧工程面板，完整历史目录保持独立�
 });
 
 test('四页原生模块保持唯一业务适配入口与外部正文原语言边界',()=>{
- const paths=['views/topbar.js','views/inbox-view.js','views/tasks-view.js','views/assets-view.js','views/settings-view.js','components/custom-select.js','components/modal.js','components/ui.js'];
+ const paths=['views/topbar.js','views/inbox-view.js','views/tasks-view.js','views/assets-view.js','views/settings-view.js','components/custom-select.js','components/modal.js','components/next-step.js','components/ui.js'];
  for(const path of paths){
   const source=readFileSync(new URL('../public/'+path,import.meta.url),'utf8');
   assert.doesNotMatch(source,/\bfetch\s*\(|XMLHttpRequest|mock-data|createSeedProjects|innerHTML|insertAdjacentHTML|document\.write/,path);
@@ -75,7 +75,7 @@ test('适配层保存携带完整基线及版本和头部CSRF，POST和新回读
  const x=adapterFixture();await x.adapter.refresh();const original=x.adapter.getConfigBaseline(),post=deferred(),read=deferred();let complete=false;
  x.answer(path=>path==='/api/config'?post.promise:read.promise);
  const saving=x.adapter.saveProjectSettings({timezone:'Etc/UTC'}).then(()=>{complete=true;});
- assert.equal(x.adapter.state.saving,true);assert.equal(x.adapter.canWrite(),false);
+ assert.equal(x.adapter.state.saving,true);assert.equal(x.adapter.canWrite('/api/config'),false);assert.equal(x.adapter.canWrite('/api/library/upload'),true);
  await assert.rejects(x.adapter.saveProjectSettings({timezone:'UTC'}),{code:'ACTION_BUSY'});
  await assert.rejects(x.adapter.refresh(),{code:'ACTION_BUSY'});await assert.rejects(x.adapter.reloadBaseline(),{code:'ACTION_BUSY'});
  const request=x.requests.at(-1);assert.equal(request.path,'/api/config');assert.equal(request.options.credentials,'same-origin');
@@ -122,10 +122,10 @@ test('界面偏好按项目保存四语言与页签，业务状态和凭据不�
  x.location.href='http://127.0.0.1:4317/?projectId=other-project';x.location.hash='';const isolated=createWorkbenchAdapter({location:x.location,storage:{getItem:key=>x.values.get(key)},history:{}});isolated.restoreUiState();assert.equal(isolated.state.currentView,'inbox');
 });
 
-test('二期动作明确拒绝且无业务写请求、无伪造数据',async()=>{
+test('未开放设置字段继续明确拒绝且无业务写请求、无伪造数据',async()=>{
  const x=adapterFixture();await x.adapter.refresh();const before=JSON.stringify(x.adapter.state.raw),count=x.requests.length;
- for(const method of ['createProject','createTask','updateTask','deleteTask','markManualSubmitted','addAsset','updateAsset','deleteAsset'])await assert.rejects(x.adapter[method]({name:'example'}),{code:'PHASE2_UNAVAILABLE'});
  await assert.rejects(x.adapter.saveProjectSettings({domain:'new'}),{code:'PHASE2_UNAVAILABLE'});assert.equal(x.requests.length,count);assert.equal(JSON.stringify(x.adapter.state.raw),before);
+ await assert.rejects(x.adapter.markManualSubmitted('missing-message'),{code:'ACTION_BINDING'});assert.equal(x.requests.length,count);
 });
 
 test('真实候选必须同时满足已知规格、用途、摘要、核验与数量，未知不能算匹配',()=>{
@@ -165,7 +165,7 @@ function settingsDom(adapter){adapter.setView('settings');
   addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}
   async emit(type,target=this){for(const handler of this.listeners[type]??[])await handler({target,preventDefault(){}});}
  }
- for(const id of ['pref-project-name','pref-domain','pref-site-url','pref-signature','pref-language','pref-timezone','pref-custom-timezone','pref-confirmed','save-bar','save-bar-text','btn-save-prefs','btn-discard-prefs','btn-reload-baseline','btn-connect-mail','prefs-form','settings-feedback','pref-mailbox-desc','toast'])nodes.set(id,new Element(id));
+ for(const id of ['pref-project-name','pref-domain','pref-site-url','pref-signature','pref-audience','pref-language','pref-timezone','pref-custom-timezone','pref-confirmed','save-bar','save-bar-text','btn-save-prefs','btn-discard-prefs','btn-connect-mail','prefs-form','settings-feedback','pref-mailbox-desc','toast'])nodes.set(id,new Element(id));
  globalThis.document={getElementById:id=>nodes.get(id),createElement:()=>new Element()};
  resetSettingsDraft();const ctx={adapter,onRenderAll:()=>renderSettingsView({adapter}),onLanguageChanged:()=>renderSettingsView({adapter})};bindSettingsEvents(ctx);renderSettingsView(ctx);
  return {nodes,focused:()=>focused,restore(){resetSettingsDraft();if(prior===undefined)delete globalThis.document;else globalThis.document=prior;},change:async(id,value)=>{const input=nodes.get(id);if(id==='pref-confirmed')input.checked=value;else input.value=value;await nodes.get('prefs-form').emit('input',input);},click:id=>nodes.get(id).emit('click')};
@@ -175,7 +175,7 @@ test('设置实际模块延迟保存锁定控件，失败保留草稿，纠正�
  const x=adapterFixture();await x.adapter.refresh();const ui=settingsDom(x.adapter);
  try{
   await ui.change('pref-custom-timezone','invalid-zone');assert.equal(hasSettingsDraft(x.adapter),true);x.adapter.setView('tasks');assert.equal(hasSettingsDraft(x.adapter),true);x.adapter.setView('settings');const pending=deferred();x.answer(()=>pending.promise);const saving=ui.click('btn-save-prefs');
-  for(const id of ['pref-timezone','pref-custom-timezone','pref-confirmed','btn-save-prefs','btn-discard-prefs','btn-reload-baseline'])assert.equal(ui.nodes.get(id).disabled,true,id);
+  for(const id of ['pref-timezone','pref-custom-timezone','pref-confirmed','btn-save-prefs','btn-discard-prefs'])assert.equal(ui.nodes.get(id).disabled,true,id);
   pending.resolve(response({code:'CONFIG_INVALID',errors:{timezone:'invalid'}},false));await saving;
   assert.equal(ui.nodes.get('pref-custom-timezone').value,'invalid-zone');assert.equal(ui.nodes.get('settings-feedback').getAttribute('role'),'alert');assert.equal(ui.nodes.get('pref-custom-timezone').getAttribute('aria-invalid'),'true');assert.equal(ui.focused(),ui.nodes.get('pref-custom-timezone'));
   assert.equal(ui.nodes.get('btn-discard-prefs').disabled,false);assert.equal(x.adapter.getConfigBaseline().version,1);
@@ -189,8 +189,8 @@ test('设置实际模块冲突后保留输入并禁保存，重读失败不解�
  try{
   await ui.change('pref-custom-timezone','US/Eastern');await ui.change('pref-confirmed',true);
   x.answer(()=>response({code:'CONFIG_CONFLICT'},false));await ui.click('btn-save-prefs');assert.equal(ui.nodes.get('btn-save-prefs').disabled,true);assert.equal(ui.nodes.get('pref-custom-timezone').value,'US/Eastern');
-  x.answer(()=>{throw Error('offline');});await ui.click('btn-reload-baseline');assert.equal(x.adapter.state.conflicted,true);assert.equal(ui.nodes.get('pref-custom-timezone').value,'US/Eastern');assert.equal(ui.nodes.get('settings-feedback').getAttribute('role'),'alert');
-  const next={...defaults(),timezone:'Asia/Tokyo'};x.answer(()=>response(snapshot({config:next,configVersion:7})));await ui.click('btn-reload-baseline');assert.equal(x.adapter.state.conflicted,false);assert.equal(ui.nodes.get('pref-custom-timezone').value,'US/Eastern');assert.equal(ui.nodes.get('pref-confirmed').checked,true);assert.equal(ui.nodes.get('settings-feedback').textContent,'');assert.equal(ui.nodes.get('btn-save-prefs').disabled,false);
+  x.answer(()=>{throw Error('offline');});await assert.rejects(x.adapter.reloadBaseline());renderSettingsView({adapter:x.adapter});assert.equal(x.adapter.state.conflicted,true);assert.equal(ui.nodes.get('pref-custom-timezone').value,'US/Eastern');assert.equal(ui.nodes.get('settings-feedback').getAttribute('role'),'alert');
+  const next={...defaults(),timezone:'Asia/Tokyo'};x.answer(()=>response(snapshot({config:next,configVersion:7})));await x.adapter.reloadBaseline();renderSettingsView({adapter:x.adapter});assert.equal(x.adapter.state.conflicted,false);assert.equal(ui.nodes.get('pref-custom-timezone').value,'US/Eastern');assert.equal(ui.nodes.get('pref-confirmed').checked,true);assert.equal(ui.nodes.get('btn-save-prefs').disabled,false);
   const saved={...next,timezone:'US/Eastern',confirmed:true};x.answer(path=>path==='/api/config'?response({config:saved,configVersion:8}):response(snapshot({config:saved,configVersion:8})));await ui.click('btn-save-prefs');
   assert.equal(ui.nodes.get('save-bar').hidden,true);assert.equal(ui.nodes.get('pref-custom-timezone').value,'US/Eastern');assert.equal(x.adapter.getConfigBaseline().version,8);assert.equal(ui.nodes.get('settings-feedback').getAttribute('role'),'status');
  }finally{ui.restore();}
@@ -244,7 +244,7 @@ test('资产实际模块完整展示能力，来源全文只在默认关闭的�
   replaceChildren(...items){this.children=[];this._text='';this.append(...items);}
   setAttribute(key,value){this.attributes.set(key,String(value));}getAttribute(key){return this.attributes.get(key)??null;}
  }
- for(const id of ['sync-meta','btn-sync-site','assets-next-bar','asset-nudge','product-facts-grid','asset-gallery'])nodes.set(id,new Element());
+ for(const id of ['library-profile-title', 'library-profile-summary', 'library-copy-actions', 'library-media-title', 'library-discovered-media', 'library-monitor', 'btn-version-history','sync-meta','btn-sync-site','assets-next-bar','asset-nudge','product-facts-grid','asset-gallery'])nodes.set(id,new Element());
  globalThis.document={getElementById:id=>nodes.get(id),createElement:tag=>new Element(tag),querySelectorAll:()=>[]};
  const source='官方页面完整原文：第一段。\nOriginal website text <img src="https://outside.test/pixel">。\n'+ '保留来源全文与换行，不截断或重写。'.repeat(80);
  const capabilities=['已核对能力一：完整保留事实与限定条件。','已核对能力二：<script>外部文本仅作为文字</script>。','已核对能力三：完整展示，不改写。'];
@@ -309,17 +309,15 @@ test('普通读取解析失败保留过期快照与基线但暂停写入',async(
  const x=adapterFixture();await x.adapter.refresh();const raw=x.adapter.state.raw,baseline=x.adapter.getConfigBaseline();
  x.answer(()=>({ok:true,json:async()=>{throw Error('parse')}}));await assert.rejects(x.adapter.refresh(),{code:'READ_FAILED'});assert.equal(x.adapter.state.raw,raw);assert.deepEqual(x.adapter.getConfigBaseline(),baseline);assert.equal(x.adapter.state.trusted,true);assert.equal(x.adapter.canWrite(),false);
 });
-test('设置保存及重读身份拒绝清掉草稿，迟到回调不覆盖新项目输入或反馈',async()=>{
- for(const action of ['btn-save-prefs','btn-reload-baseline']){
+test('设置保存身份拒绝清掉草稿，迟到回调不覆盖新项目输入或反馈',async()=>{
   const x=adapterFixture();await x.adapter.refresh();const ui=settingsDom(x.adapter);
   try{
-   await ui.change('pref-custom-timezone','old-draft');x.answer(()=>response({code:'PROJECT_MISMATCH'},false));await ui.click(action);assertCleared(x.adapter);assert.equal(ui.nodes.get('pref-custom-timezone').value,'');assert.equal(ui.nodes.get('pref-timezone').options.some(option=>option.value==='old-draft'),false);assert.equal(ui.nodes.get('settings-feedback').textContent,'');assert.equal(ui.focused(),null);
+   await ui.change('pref-custom-timezone','old-draft');x.answer(()=>response({code:'PROJECT_MISMATCH'},false));await ui.click('btn-save-prefs');assertCleared(x.adapter);assert.equal(ui.nodes.get('pref-custom-timezone').value,'');assert.equal(ui.nodes.get('pref-timezone').options.some(option=>option.value==='old-draft'),false);assert.equal(ui.nodes.get('settings-feedback').textContent,'');assert.equal(ui.focused(),null);
    x.answer(()=>response(snapshot()));await x.adapter.reloadBaseline();renderSettingsView({adapter:x.adapter});assert.equal(ui.nodes.get('pref-custom-timezone').value,defaults().timezone);
-   await ui.change('pref-custom-timezone','old-draft');const late=deferred();x.answer(()=>late.promise);const pending=ui.click(action);
+   await ui.change('pref-custom-timezone','old-draft');const late=deferred();x.answer(()=>late.promise);const pending=ui.click('btn-save-prefs');
    x.location.href='http://127.0.0.1:4317/?projectId=new-project';x.adapter.currentProject();x.answer(()=>response(snapshot({projectId:'new-project',config:{...defaults(),timezone:'Asia/Tokyo'}})));await x.adapter.refresh();renderSettingsView({adapter:x.adapter});await ui.change('pref-custom-timezone','new-draft');
    late.resolve(response({code:'PROJECT_MISMATCH'},false));await pending;assert.equal(ui.nodes.get('pref-custom-timezone').value,'new-draft');assert.equal(ui.nodes.get('settings-feedback').textContent,'');assert.equal(ui.focused(),null);assert.equal(ui.nodes.get('toast').textContent,'');
   }finally{ui.restore();}
- }
 });
 
 test('实际app刷新保持焦点及单请求，身份失效清空所有页面且不抢焦点',async()=>{
@@ -340,8 +338,25 @@ test('实际app刷新保持焦点及单请求，身份失效清空所有页面�
  const globals={document:doc,window:{location,addEventListener:(type,fn)=>windowListeners.set(type,fn)},location,history:{replaceState(){}},localStorage:{getItem:()=>null,setItem(){}},fetch:async()=>{fetchCount++;return answer();}};
  for(const [key,value]of Object.entries(globals))Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});
  try{
+  const success=answer;
+  let attempts=0;
+  answer=()=>{if(++attempts===1)throw Error('temporary offline');return success()};
+  // The previous startup path attempted to render all tabs before its first GET.
+  const lookup=doc.getElementById;
+  doc.getElementById=id=>{if(id==='library-profile-title')throw Error('unavailable hidden panel');return lookup(id)};
   resetSettingsDraft();await import('../public/app.js?identity-dom-regression');await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(attempts,1);
+  assert.equal(get('count-replies').textContent,'');
+  assert.doesNotMatch(get('inbox-empty').textContent,/未知|Unknown/);
+  assert.equal(get('refresh-state').hidden,false);
+  await new Promise(resolve=>setTimeout(resolve,1100));
+  assert.equal(attempts,2);doc.getElementById=lookup;
+  answer=success;
   assert.match(get('message-detail').textContent,new RegExp(secret));
+  assert.equal(get('reload-page').hidden,true);
+  assert.equal(get('refresh-state').hidden,false);
+  assert.equal(get('refresh-state').parentElement,get('.topbar-right'));
+  assert.ok(get('refresh-state').getAttribute('aria-label'));
   assert.match(get('reload-page').textContent,/^(重新载入页面|Reload page|ページを再読み込み|Seite neu laden)$/);
   await get('reload-page').emit('click');assert.equal(reloadCount,1);
   const initialAnswer=answer,refresh=get('refresh-state');
@@ -351,6 +366,8 @@ test('实际app刷新保持焦点及单请求，身份失效清空所有页面�
    await refresh.emit('click');await refresh.emit('click');assert.equal(fetchCount,before+1);
    if(outcome==='failed')delayed.reject(Error('offline'));else delayed.resolve(initialAnswer());await pending;
    assert.equal(doc.activeElement,refresh);assert.equal(refresh.getAttribute('aria-disabled'),'false');
+   assert.equal(refresh.hidden,false);
+   assert.equal(get('reload-page').hidden,outcome!=='failed');
    answer=initialAnswer;await refresh.emit('click');
   }
   const delayed=deferred();answer=()=>delayed.promise;refresh.focus();const pending=refresh.emit('click');location.hash='#tasks';windowListeners.get('hashchange')();const destination=doc.activeElement;assert.notEqual(destination,refresh);delayed.resolve(initialAnswer());await pending;assert.equal(doc.activeElement,destination);answer=initialAnswer;
@@ -359,18 +376,28 @@ test('实际app刷新保持焦点及单请求，身份失效清空所有页面�
   for(const view of ['tasks','assets','settings']){location.hash='#'+view;windowListeners.get('hashchange')();}
   assert.ok(get('tasks-list').children.length);assert.match(get('product-facts-grid').textContent,new RegExp(secret));assert.match(get('asset-gallery').textContent,new RegExp(secret));
   const input=get('pref-custom-timezone');input.id='pref-custom-timezone';input.value='OLD/DRAFT';await get('prefs-form').emit('input',input);
+  await refresh.emit('click');assert.equal(input.value,'OLD/DRAFT');
   location.hash='#tasks';windowListeners.get('hashchange')();
   get('reload-page').focus();await get('reload-page').emit('click');
   assert.equal(reloadCount,1);assert.equal(get('modal-backdrop').hidden,false);assert.equal(get('read-status').inert,true);
   get('modal-body').children[1].onclick();assert.equal(reloadCount,1);assert.equal(get('pref-custom-timezone').value,'OLD/DRAFT');
+  const blocked=()=>{
+   let prevented=false;
+   windowListeners.get('beforeunload')({preventDefault(){prevented=true}});
+   return prevented;
+  };
+  assert.equal(blocked(),true);
+  location.reload=()=>{reloadCount++;assert.equal(blocked(),false)};
   await get('reload-page').emit('click');get('modal-body').children[2].onclick();assert.equal(reloadCount,2);
+  assert.equal(blocked(),true);
+  assert.equal(get('pref-custom-timezone').value,'OLD/DRAFT');
   const {openModal,closeModal,showToast}=await import('../public/components/modal.js');
   const {enhanceSelect}=await import('../public/components/custom-select.js');
   openModal(secret,body=>{const text=new Element();text.textContent=secret;body.append(text);});closeModal();
   assert.equal(get('modal-title').textContent,'');assert.equal(get('modal-body').textContent,'');
   // 隐藏弹层也必须清理，不能依赖可见状态决定是否含有项目内容。
   get('modal-title').textContent=secret;get('modal-body').textContent=secret;
-  const pendingRead=deferred();answer=()=>pendingRead.promise;const reloading=get('btn-reload-baseline').emit('click');
+  const pendingRead=deferred();answer=()=>pendingRead.promise;const reloading=refresh.emit('click');
   const wrap=new Element(),timezone=get('pref-timezone');timezone.id='pref-timezone';timezone.closest=()=>wrap;wrap.append(timezone);enhanceSelect(timezone);await timezone._cselectTrigger.emit('click');
   assert.ok(wrap.children.some(child=>child.className==='cselect-menu'));assert.match(wrap.textContent,/OLD\/DRAFT/);showToast(secret);
   pendingRead.resolve(response({code:'PROJECT_MISMATCH'},false));await reloading;
@@ -407,8 +434,153 @@ test('设置摘要仅列真实改动，草稿确认不会冒充已保存确认',
  const x=adapterFixture();x.adapter.setLanguage('zh-CN');x.answer(()=>response(snapshot({runControl:{capabilities:{environment:'unsupported',state:'config_required',configConfirmed:false}}})));await x.adapter.refresh();const ui=settingsDom(x.adapter);
  try{
   await ui.change('pref-confirmed',true);const text=ui.nodes.get('save-bar-text').textContent;
-  assert.doesNotMatch(text,/时区/);assert.match(text,/否 → 是/);assert.equal(ui.nodes.get('save-bar').hidden,false);assert.match(ui.nodes.get('pref-mailbox-desc').textContent,/已保存配置：未确认/);
+  assert.doesNotMatch(text,/时区/);assert.match(text,/否 → 是/);assert.equal(ui.nodes.get('save-bar').hidden,false);assert.equal(ui.nodes.get('pref-mailbox-desc').textContent,'');
   await ui.change('pref-custom-timezone','Europe/Berlin');assert.match(ui.nodes.get('save-bar-text').textContent,/Europe\/Berlin/);assert.match(ui.nodes.get('save-bar-text').textContent,/否 → 是/);
   await ui.change('pref-confirmed',false);assert.doesNotMatch(ui.nodes.get('save-bar-text').textContent,/否 → 是/);
  }finally{ui.restore();}
+});
+
+test('产品请求绑定目标，错误产品回读清空可信数据且禁止写入',async()=>{
+ const x=adapterFixture();x.location.href='http://127.0.0.1:4317/?projectId=current-project&productId=second';
+ x.answer(()=>response(snapshot({productId:'second'})));await x.adapter.refresh();
+ assert.equal(x.requests.at(-1).options.headers['x-product-id'],'second');
+ x.answer(()=>response(snapshot({productId:'default'})));await assert.rejects(x.adapter.refresh(),{code:'PROJECT_MISMATCH'});
+ assert.equal(x.adapter.state.raw,null);assert.equal(x.adapter.canWrite(),false);
+});
+
+const settingsProduct=()=>({id:'default',name:'Initial product',domain:'Tools',siteUrl:'https://example.com',audience:'Teams',signature:'Product team',version:3});
+test('设置五项产品资料直接保存产品版本，不误写运行配置',async()=>{
+ const x=adapterFixture();let product=settingsProduct();
+ x.answer(path=>response(snapshot({productId:'default',products:[product]})));await x.adapter.refresh();const ui=settingsDom(x.adapter);
+ try{
+  const patch={name:'New product',domain:'Productivity',siteUrl:'https://example.org',audience:'Design teams',signature:'New team'};
+  for(const [id,key]of [['pref-project-name','name'],['pref-domain','domain'],['pref-site-url','siteUrl'],['pref-audience','audience'],['pref-signature','signature']]){assert.equal(ui.nodes.get(id).disabled,false);await ui.change(id,patch[key]);}
+  assert.equal(hasSettingsDraft(x.adapter),true);
+  x.answer((path,options)=>{if(path==='/api/products/update'){assert.deepEqual(JSON.parse(options.body),{...patch,expectedVersion:3});product={...product,...patch,version:4};return response({product})}return response(snapshot({productId:'default',products:[product]}))});
+  await ui.click('btn-save-prefs');
+  assert.equal(x.requests.filter(r=>r.path==='/api/products/update').length,1);assert.equal(x.requests.filter(r=>r.path==='/api/config').length,0);assert.equal(ui.nodes.get('save-bar').hidden,true);assert.equal(hasSettingsDraft(x.adapter),false);
+ }finally{ui.restore();}
+});
+
+test('设置产品版本冲突保留五项草稿与反馈',async()=>{
+ const x=adapterFixture();const product=settingsProduct();
+ x.answer(()=>response(snapshot({productId:'default',products:[product]})));await x.adapter.refresh();const ui=settingsDom(x.adapter);
+ try{
+  await ui.change('pref-project-name','Unsaved name');await ui.change('pref-audience','Unsaved audience');
+  x.answer(path=>path==='/api/products/update'?response({code:'PRODUCT_CONFLICT'},false):response(snapshot({productId:'default',products:[{...product,version:4}]})));
+  await ui.click('btn-save-prefs');
+  assert.equal(ui.nodes.get('pref-project-name').value,'Unsaved name');assert.equal(ui.nodes.get('pref-audience').value,'Unsaved audience');assert.equal(ui.nodes.get('settings-feedback').getAttribute('role'),'alert');assert.equal(hasSettingsDraft(x.adapter),true);assert.equal(x.requests.filter(r=>r.path==='/api/config').length,0);
+ }finally{ui.restore();}
+});
+
+test('同时修改产品与运行设置时，先保存产品再保存完整运行配置',async()=>{
+ const x=adapterFixture();let product=settingsProduct(),config=defaults(),configVersion=1;
+ x.answer(()=>response(snapshot({productId:'default',products:[product],config,configVersion})));await x.adapter.refresh();const ui=settingsDom(x.adapter);
+ try{
+  await ui.change('pref-project-name','Updated name');await ui.change('pref-custom-timezone','Asia/Tokyo');await ui.change('pref-confirmed',true);
+  x.answer((path,options)=>{
+   if(path==='/api/products/update'){const body=JSON.parse(options.body);assert.equal(body.expectedVersion,3);product={...product,...body,version:4};delete product.expectedVersion;return response({product})}
+   if(path==='/api/config'){const body=JSON.parse(options.body);assert.equal(body.expectedVersion,1);assert.equal(body.config.timezone,'Asia/Tokyo');assert.equal(body.config.confirmed,true);assert.equal(body.config.dailyCalls,defaults().dailyCalls);config=body.config;configVersion=2;return response({config,configVersion})}
+   return response(snapshot({productId:'default',products:[product],config,configVersion}));
+  });
+  await ui.click('btn-save-prefs');
+  assert.deepEqual(x.requests.filter(r=>r.options?.method==='POST').map(r=>r.path),['/api/products/update','/api/config']);assert.equal(ui.nodes.get('save-bar').hidden,true);assert.equal(hasSettingsDraft(x.adapter),false);
+ }finally{ui.restore();}
+});
+
+test('产品保存期间冻结同一设置表单，独立的素材上传可继续',async()=>{
+ const x=adapterFixture(),post=deferred();let product=settingsProduct();
+ x.answer(path=>path==='/api/products/update'?post.promise:response(snapshot({productId:'default',products:[product]})));
+ await x.adapter.refresh();const ui=settingsDom(x.adapter);
+ try{
+  await ui.change('pref-project-name','New name');
+  const save=ui.click('btn-save-prefs');
+  for(const id of ['pref-project-name','pref-timezone','pref-custom-timezone','pref-confirmed','btn-save-prefs','btn-discard-prefs'])assert.equal(ui.nodes.get(id).disabled,true,id);
+  assert.equal(x.adapter.canWrite('/api/library/upload'),true);
+  await ui.click('btn-discard-prefs');
+  assert.equal(hasSettingsDraft(x.adapter),true);
+  product={...product,name:'New name',version:4};
+  post.resolve(response({product}));await save;
+  assert.equal(x.requests.filter(r=>r.path==='/api/config').length,0);
+  assert.equal(ui.nodes.get('pref-project-name').value,'New name');
+  assert.equal(ui.nodes.get('pref-timezone').disabled,false);
+ }finally{ui.restore()}
+});
+
+test('settings with no time-zone widgets preserve the ledger zone and language changes never save configuration',async()=>{
+ const x=adapterFixture();let config={...defaults(),timezone:'America/New_York'},version=1;
+ x.answer(()=>response(snapshot({config,configVersion:version})));await x.adapter.refresh();
+ const ui=settingsDom(x.adapter);
+ try{
+  ui.nodes.delete('pref-timezone');ui.nodes.delete('pref-custom-timezone');
+  renderSettingsView({adapter:x.adapter});
+  const language=ui.nodes.get('pref-language');language.value='fr';await language.emit('change');
+  assert.equal(getLang(),'fr');assert.equal(hasSettingsDraft(x.adapter),false);
+  assert.equal(x.requests.some(r=>r.options?.method==='POST'),false);
+  await ui.change('pref-confirmed',true);
+  x.answer((path,options)=>{
+   if(path==='/api/config'){config=JSON.parse(options.body).config;version++;return response({config,configVersion:version})}
+   return response(snapshot({config,configVersion:version}));
+  });
+  await ui.click('btn-save-prefs');
+  assert.equal(config.timezone,'America/New_York');assert.equal(config.confirmed,true);
+ }finally{setLang('zh-CN');ui.restore()}
+});
+
+test('initial request and body timeouts release loading and discard late responses',async()=>{
+ for(const phase of ['request','body']){
+  const late=deferred();let signal,attempts=0;
+  const adapter=createWorkbenchAdapter({location:{href:'http://localhost/?projectId=current-project'},storage:null,readTimeoutMs:20,
+   fetch:(_path,options)=>{
+    if(++attempts>1)return response(snapshot({configVersion:3}));
+    signal=options.signal;
+    return phase==='request'?late.promise:{ok:true,json:()=>late.promise};
+   }});
+  await assert.rejects(adapter.refresh(),{code:'READ_TIMEOUT'});
+  assert.ok(signal.aborted);assert.equal(adapter.state.loading,false);assert.equal(adapter.state.trusted,false);
+  await adapter.refresh();assert.equal(adapter.state.raw.configVersion,3);
+  late.resolve(phase==='request'?response(snapshot()):snapshot());
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(adapter.state.raw.configVersion,3);assert.equal(adapter.state.readFailed,false);
+ }
+});
+
+test('a timed out readback preserves the saved baseline and never repeats the write',async()=>{
+ let posts=0,reads=0;
+ const adapter=createWorkbenchAdapter({location:{href:'http://localhost/?projectId=current-project'},storage:null,readTimeoutMs:20,
+  fetch:async(_path,options)=>{
+   if(options.method==='POST'){posts++;return response({config:{...defaults(),timezone:'UTC'},configVersion:2})}
+   if(++reads===1)return response(snapshot());
+   return new Promise(()=>{});
+  }});
+ await adapter.refresh();
+ const raw=adapter.state.raw,baseline=adapter.getConfigBaseline();
+ await assert.rejects(adapter.saveProjectSettings({timezone:'UTC'}),{code:'READBACK_FAILED'});
+ assert.equal(posts,1);assert.equal(reads,2);
+ assert.equal(adapter.state.raw,raw);assert.deepEqual(adapter.getConfigBaseline(),baseline);
+ assert.equal(adapter.state.readFailed,true);assert.equal(adapter.state.saving,false);assert.equal(adapter.canWrite(),false);
+});
+
+test('runtime allowance keeps four edits on invalid save and saves against the current configuration version',async()=>{
+ const x=adapterFixture();let config={...defaults(),timezone:'Asia/Shanghai'},version=1;
+ x.answer(()=>response(snapshot({config,configVersion:version})));await x.adapter.refresh();
+ const ui=settingsDom(x.adapter);
+ try{
+  const Element=ui.nodes.get('pref-confirmed').constructor;
+  for(const key of ['dailyCalls','runCalls','searchRequests','searchSeconds'])ui.nodes.set('pref-'+key,new Element('pref-'+key));
+  await ui.change('pref-dailyCalls','200');await ui.change('pref-runCalls','50');await ui.change('pref-searchRequests','12');await ui.change('pref-searchSeconds','0');
+  assert.equal(hasSettingsDraft(x.adapter),true);
+  await ui.click('btn-save-prefs');
+  assert.equal(x.requests.filter(r=>r.options?.method==='POST').length,0);
+  assert.match(ui.nodes.get('settings-feedback').textContent,/86400/);
+  await ui.change('pref-searchSeconds','900');
+  x.answer((path,options)=>{
+   if(path==='/api/config'){const body=JSON.parse(options.body);assert.equal(body.expectedVersion,1);config=body.config;version++;return response({config,configVersion:version})}
+   return response(snapshot({config,configVersion:version}));
+  });
+  await ui.click('btn-save-prefs');
+  assert.deepEqual([config.dailyCalls,config.runCalls,config.searchRequests,config.searchSeconds],[200,50,12,900]);
+  assert.equal(config.timezone,'Asia/Shanghai');
+  assert.equal(hasSettingsDraft(x.adapter),false);
+ }finally{ui.restore()}
 });

@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync,statSync,appendFileSync,writeFileSync,readFileSync,existsSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {execFile,execFileSync} from 'node:child_process';
+import {execFile} from 'node:child_process';
+import {schemaNineCommit as sourceCommit, schemaNineSource} from './fixtures/schema-nine.mjs';
 import {promisify} from 'node:util';
 import {Store} from '../src/store.mjs';
 import {createApp} from '../src/server.mjs';
@@ -45,7 +46,7 @@ test('统一及旧GET在授权真实失效后保持全库与出站不变，今�
  for(const name of ['authorize','credential'])x.app.control[name]=()=>{throw Error('读取不应调用授权');};x.app.submission.gate=()=>{throw Error('读取不应调用业务门禁');};
  const before=snapshot(x.app.store),beforeFacts=facts(x.app.store),arrivals=x.service.arrivals.length,checks=x.checks();
  for(const path of ['/api/channel-state','/api/state','/api/run-control','/api/submission','/api/reply-followup','/api/daily-report','/api/daily-report/'+old.id,'/api/schedule','/api/local-writing','/api/editorial-ledger','/api/discovery','/api/materials','/api/materials/history','/api/materials/1'])assert.equal((await x.get(path)).status,200,path);
- const state=await x.get('/api/channel-state').then(r=>r.json());assert.equal(state.projectId,'channel-project');assert.equal(state.today.deliveries.length,1);assert.equal(state.reports.latest.id,old.id);assert.equal(state.submission.authorization.checked,false);assert.equal(state.runControl.controlledEnabled,true);assert.equal(state.progress.total,95);assert.equal(state.history.entries.length,11);assert.ok(state.history.entries.some(e=>e.records.some(r=>r.status==='failed')));assert.equal(JSON.stringify(state.history).includes('sourceRationale'),false);
+ const state=await x.get('/api/channel-state').then(r=>r.json());assert.equal(state.projectId,'channel-project');assert.equal(state.today.deliveries.length,1);assert.equal(state.reports.latest.id,old.id);assert.equal(state.submission.authorization.checked,false);assert.equal(state.runControl.controlledEnabled,true);assert.equal(state.progress.total,95);assert.equal(Object.hasOwn(state,'history'),false);assert.ok(state.reports.history.some(r=>r.id===old.id));
  assert.equal(snapshot(x.app.store),before);assert.equal(x.service.arrivals.length,arrivals);assert.equal(x.checks(),checks);record(t,{before:beforeFacts,after:facts(x.app.store),outboundBefore:arrivals,outboundAfter:x.service.arrivals.length,authorizationChecksBefore:checks,authorizationChecksAfter:x.checks(),today:{date:state.today.date,deliveries:state.today.deliveries.length,replies:state.today.replies.counts},latestSavedReport:{id:old.id,date:old.date}});
 });
 
@@ -150,9 +151,9 @@ test('发现与编辑部公共合同在POST、旧GET和统一快照三路一致�
 
 test('schema十原位保留并拒绝旧版九Store无版本写入，旧程序真实执行无法降级',async t=>{
  const path=temporary(t),store=new Store(path,{projectId:'schema-project'});store.saveConfig({...defaults(),confirmed:true});store.reserveCall('preserved',now());const before=facts(store);assert.equal(store.db.prepare('PRAGMA user_version').get().user_version,10);
- const sourceCommit='1735ba3fca455d34e4c1d6c1d1144bf2df04725f',legacyRoot=path+'.legacy/src',legacySourceFiles=[];mkdirSync(legacyRoot,{recursive:true});
+ const legacyRoot=path+'.legacy/src',legacySourceFiles=[];mkdirSync(legacyRoot,{recursive:true});
  // Load the entire legacy Store dependency boundary from its exact schema-nine baseline.
- for(const file of ['store.mjs','materials.mjs','config.mjs']){const original=execFileSync('git',['show',sourceCommit+':src/'+file],{cwd:new URL('..',import.meta.url),encoding:'utf8'});writeFileSync(join(legacyRoot,file),original);legacySourceFiles.push({path:'src/'+file,sha256:createHash('sha256').update(original).digest('hex')});}
+ for(const file of ['store.mjs','materials.mjs','config.mjs']){const {source,sha256}=schemaNineSource(file);writeFileSync(join(legacyRoot,file),source);legacySourceFiles.push({path:'src/'+file,sha256});}
  const oldModule=join(legacyRoot,'store.mjs');
  const code=`import {Store} from ${JSON.stringify('file://'+oldModule)};try{const s=new Store(process.argv[1]);s.saveConfig({...s.config(),time:'01:01'});console.log(JSON.stringify({unexpectedWrite:true}));s.close();}catch(e){console.log(JSON.stringify({code:e.code}));}`;
  const result=await child(code,path);assert.equal(result.code,'SCHEMA_UNKNOWN');assert.deepEqual(facts(store),before);record(t,{schemaVersion:10,legacySource:{sourceCommit,files:legacySourceFiles},oldProgram:result,before,after:facts(store)});store.close();
@@ -160,7 +161,7 @@ test('schema十原位保留并拒绝旧版九Store无版本写入，旧程序真
 
 
 test('四页全部模块按精确字节加载，严格CSP与静态越界拒绝保持',async t=>{
- const x=await fixture(t),files=['app.js','styles.css','favicon.svg','core/adapter.js','core/i18n.js','components/custom-select.js','components/modal.js','components/page-reload.js','components/ui.js','views/topbar.js','views/inbox-view.js','views/tasks-view.js','views/assets-view.js','views/settings-view.js'];
+ const x=await fixture(t),files=['app.js','styles.css','favicon.svg','core/adapter.js','core/operations.js','core/i18n.js','core/market-time.js','core/submission.js','core/locales.js','core/task-locales.js','core/phrases.js','core/asset-locales.js','components/custom-select.js','components/modal.js','components/page-reload.js','components/next-step.js','components/ui.js','views/topbar.js','views/inbox-view.js','views/tasks-view.js','views/assets-view.js','views/settings-view.js'];
  const before=snapshot(x.app.store);
  for(const file of files){
   const response=await fetch(x.origin+'/'+file);assert.equal(response.status,200,file);

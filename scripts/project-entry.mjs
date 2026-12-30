@@ -1,4 +1,4 @@
-import {mkdirSync,readFileSync,writeFileSync,renameSync,readdirSync,lstatSync,realpathSync,existsSync,statSync,openSync,closeSync} from 'node:fs';
+import {mkdtempSync,rmSync,mkdirSync,readFileSync,writeFileSync,renameSync,readdirSync,lstatSync,realpathSync,existsSync,statSync,openSync,closeSync} from 'node:fs';
 import {resolve,dirname,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {homedir} from 'node:os';
@@ -41,14 +41,17 @@ export function entryConfig(argv){
 export function writeRegistry(config,record){const target=resolve(config.stateDir,'service.json'),temp=target+'.'+randomUUID();writeFileSync(temp,JSON.stringify(record)+'\n',{mode:0o600,flag:'wx'});renameSync(temp,target)}
 export function readRegistry(config){try{return JSON.parse(readFileSync(resolve(config.stateDir,'service.json'),'utf8'))}catch(error){if(error.code==='ENOENT')return null;fail('STATE_INVALID')}}
 const alive=pid=>{if(!Number.isSafeInteger(pid)||pid<=0)return false;try{process.kill(pid,0);return true}catch(error){return error.code!=='ESRCH'}};
-async function get(url){return fetch(url,{signal:AbortSignal.timeout(1500),redirect:'error'})}
-async function serviceIdentity(config,record){
- let response;try{response=await get(`http://127.0.0.1:${config.port}/__project-entry`)}catch{return null}
+async function get(url,headers){return fetch(url,{headers,signal:AbortSignal.timeout(1500),redirect:'error'})}
+async function serviceIdentity(config,record,replacing=false){
+ const headers=replacing?{'x-entry-replace':record.instanceId,'x-entry-digest':config.sourceDigest}:
+  record&&record.sourceDigest!==config.sourceDigest?{'x-entry-check':record.instanceId}:undefined;
+ let response;try{response=await get(`http://127.0.0.1:${config.port}/__project-entry`,headers)}catch{return null}
  if(!response.ok)fail('PORT_CONFLICT');let identity;try{identity=await response.json()}catch{fail('PORT_CONFLICT')}
  if(!identity||typeof identity!=='object'||!record||typeof record!=='object'||record.schemaVersion!==1||record.port!==config.port)fail('SERVICE_MISMATCH');
  if(typeof identity.instanceId!=='string'||!identity.instanceId||identity.instanceId!==record.instanceId||!Number.isSafeInteger(identity.pid)||identity.pid<=0||identity.pid!==record.pid)fail('SERVICE_MISMATCH');
  for(const key of ['projectId','projectRoot'])if(identity[key]!==config[key]||record[key]!==config[key])fail('SERVICE_MISMATCH');
  if(typeof identity.sourceDigest!=='string'||!/^[0-9a-f]{64}$/.test(identity.sourceDigest)||identity.sourceDigest!==record.sourceDigest)fail('SERVICE_MISMATCH');
+ if(replacing&&identity.replacementReady!==true)fail(identity.replacementReady===false?'SERVICE_BUSY':'OWNER_UNVERIFIED');
  return identity;
 }
 
@@ -67,23 +70,79 @@ function verifyOwner(config,pid){
  }catch{fail('OWNER_UNVERIFIED')}
 }
 
-async function channelState(config){
- const response=await get(`http://127.0.0.1:${config.port}/api/channel-state`);
+async function channelState(config,{reuse=false,productId}={}){
+ const response=await get(`http://127.0.0.1:${config.port}/api/channel-state`,productId?{'x-product-id':productId}:undefined);
  const data=await response.json();
- if(!response.ok||data.projectId!==config.projectId||data.formalEnabled!==false)fail('SERVICE_MISMATCH');
+ // An already running manual Gmail session may be reopened, never silently replaced;
+ // persistent Automatic Promotion sessions restore themselves after restart when idle.
+ const persistentAuto=data.automation?.enabled===true&&data.formalEnabled===true&&data.gmail?.connected===true&&data.mail?.enabled===true&&data.submission?.formalEnabled===false;
+ const activeGmail=persistentAuto||(reuse&&data.formalEnabled===true&&data.gmail?.connected===true&&data.mail?.enabled===true&&data.submission?.formalEnabled===false);
+ if(!response.ok||(productId&&data.productId!==productId)||data.projectId!==config.projectId||(!activeGmail&&data.formalEnabled!==false))fail('SERVICE_MISMATCH');
  return data;
+}
+
+export async function verifyIdleProducts(config){
+ const state=await channelState(config);
+ function idle(item){
+  if(typeof item.runControl?.executionOwned!=='boolean')fail('OWNER_UNVERIFIED');
+  const manualMailActive=item.mail?.enabled===true&&item.automation?.enabled!==true;
+  if(item.runControl.executionOwned||manualMailActive||item.gmail?.authorizing===true||item.library?.collecting===true||item.library?.generating===true)fail('SERVICE_BUSY');
+ }
+ idle(state);
+ // Pre-product services returned no directory and owned only the default DB.
+ if(state.products===undefined&&state.productId===undefined)return;
+ if(!Array.isArray(state.products)||state.productId!=='default'||!state.products.some(p=>p.id==='default'))fail('SERVICE_MISMATCH');
+ for(const product of state.products){
+  if(!product.id||typeof product.id!=='string')fail('SERVICE_MISMATCH');
+  if(product.id!=='default')idle(await channelState(config,{productId:product.id}));
+ }
+}
+
+// Link the exact browser module graph without evaluating DOM code or following external URLs.
+export async function linkPage(){
+ const {SourceTextModule}=await import('node:vm');
+ const base='http://127.0.0.1/';
+ const modules=new Map();
+ for(const {path,file} of publicAssets){
+  if(file.endsWith('.js')){
+   const identifier=new URL(path,base).href;
+   modules.set(identifier,new SourceTextModule(readFileSync(resolve(componentRoot,'public',file),'utf8'),{identifier}));
+  }
+ }
+ await modules.get(new URL('/app.js',base).href).link((specifier,parent)=>{
+  if(!/^(?:\.\.?\/|\/)/.test(specifier))fail('RESOURCE_NOT_READY');
+  const dependency=modules.get(new URL(specifier,parent.identifier).href);
+  if(!dependency)fail('RESOURCE_NOT_READY');
+  return dependency;
+ });
+}
+
+// Check candidate dependencies and syntax in the new launcher, never in the serving process.
+async function preflight(config){
+ try{
+  const {createApp}=await import('../src/server.mjs');
+  const dir=mkdtempSync(resolve(config.stateDir,'preflight-'));
+  try{
+   const probe=createApp({dataPath:resolve(dir,'state.sqlite'),projectId:config.projectId});
+   try{probe.channelState()}finally{await probe.close()}
+  }finally{rmSync(dir,{recursive:true,force:true})}
+  execFileSync(process.execPath,['--check',hostScript],{timeout:3000,stdio:'ignore'});
+  execFileSync(process.execPath,['--experimental-vm-modules','--input-type=module','-e',
+   'await (await import(process.argv[1])).linkPage()',import.meta.url],{timeout:5000,stdio:'ignore'});
+ }catch{fail('START_FAILED')}
+ if(sourceDigest()!==config.sourceDigest)fail('SOURCE_CHANGED');
 }
 
 async function stopOutdated(config,record){
  verifyOwner(config,record.pid);
- const state=await channelState(config);
- if(state.runControl?.executionOwned!==false)fail('OWNER_UNVERIFIED');
+ await verifyIdleProducts(config);
+ await preflight(config);
  const current=readRegistry(config);
  if(!current||current.instanceId!==record.instanceId||current.pid!==record.pid||
     current.sourceDigest!==record.sourceDigest)fail('SERVICE_MISMATCH');
- if(!await serviceIdentity(config,current))fail('OWNER_UNVERIFIED');
  if(sourceDigest()!==config.sourceDigest)fail('SOURCE_CHANGED');
  verifyOwner(config,current.pid);
+ if(!await serviceIdentity(config,current,true))fail('OWNER_UNVERIFIED');
  try{process.kill(current.pid,'SIGTERM')}catch{fail('OWNER_UNVERIFIED')}
  const deadline=Date.now()+5000;
  while(alive(current.pid)){
@@ -104,22 +163,48 @@ export async function inspectService(config,record){
  return checkReady(config,identity);
 }
 
-async function checkReady(config,identity){
- for(const {path,file} of publicAssets){const resource=await get(`http://127.0.0.1:${config.port}${path}`);if(!resource.ok||!resource.headers.get('content-security-policy')?.includes("frame-ancestors 'none'")||hash(Buffer.from(await resource.arrayBuffer()))!==hash(readFileSync(resolve(componentRoot,'public',file))))fail('RESOURCE_NOT_READY')}
- await channelState(config);
- if(sourceDigest()!==config.sourceDigest)fail('SOURCE_CHANGED');
- return {instanceId:identity.instanceId,pid:identity.pid,projectId:config.projectId,projectRoot:config.projectRoot,sourceDigest:config.sourceDigest,port:config.port,url:config.url};
+async function checkReady(config,identity,{deferred=false}={}){
+ // Compare a deferred page with the running host's own immutable manifest, never
+ // with a newer checkout whose module graph can already be different.
+ const assets=deferred?identity.assets:Object.fromEntries(publicAssets.map(({path,file})=>
+  [path,hash(readFileSync(resolve(componentRoot,'public',file)))]));
+ if(!assets?.['/']||!assets['/app.js']||!assets['/styles.css'])fail('RESOURCE_NOT_READY');
+ for(const [path,digest] of Object.entries(assets)){
+  if(!/^\/[a-zA-Z0-9_./-]*$/.test(path)||path.includes('..')||path.startsWith('//')||path.startsWith('/api/')||
+     !/^[a-f0-9]{64}$/.test(digest))fail('RESOURCE_NOT_READY');
+  const resource=await get(`http://127.0.0.1:${config.port}${path}`);
+  if(!resource.ok||!resource.headers.get('content-security-policy')?.includes("frame-ancestors 'none'")||
+     hash(Buffer.from(await resource.arrayBuffer()))!==digest)fail('RESOURCE_NOT_READY');
+ }
+ const state=await channelState(config,{reuse:true});
+ if(deferred){
+  if(state.entryInstanceId!==identity.instanceId||state.productId!=='default')fail('SERVICE_MISMATCH');
+  const current=await serviceIdentity(config,readRegistry(config));
+  if(current?.instanceId!==identity.instanceId||current.pid!==identity.pid||current.sourceDigest!==identity.sourceDigest)fail('SERVICE_MISMATCH');
+ }else if(sourceDigest()!==config.sourceDigest)fail('SOURCE_CHANGED');
+ return {instanceId:identity.instanceId,pid:identity.pid,projectId:config.projectId,projectRoot:config.projectRoot,sourceDigest:identity.sourceDigest,port:config.port,url:config.url};
 }
-export async function prepare(config){
+
+export async function prepare(config,expected=null){
  const lock=new DatabaseSync(resolve(config.stateDir,'coordination.sqlite'));lock.exec('PRAGMA busy_timeout=25000');
  try{
   lock.exec('BEGIN EXCLUSIVE');
   if(sourceDigest()!==config.sourceDigest)fail('SOURCE_CHANGED');
   const previous=readRegistry(config);
   const identity=await serviceIdentity(config,previous);
+  if(expected&&(!identity||identity.instanceId!==expected.instanceId||config.sourceDigest!==expected.digest))fail('SOURCE_CHANGED');
   if(identity){
    if(identity.sourceDigest===config.sourceDigest)return {...await checkReady(config,identity),state:'reused'};
-   await stopOutdated(config,previous);
+   try{
+    if(identity.replacementReady===false)fail('SERVICE_BUSY');
+    await stopOutdated(config,previous);
+   }catch(error){
+    // Only a verified busy host is reusable. Never reinterpret ownership,
+    // failed preflight, shutdown or registry errors as a successful launch.
+    if(expected||error.code!=='SERVICE_BUSY'||!identity.assets)throw error;
+    verifyOwner(config,identity.pid);
+    return {...await checkReady(config,identity,{deferred:true}),state:'reused'};
+   }
    if(sourceDigest()!==config.sourceDigest)fail('SOURCE_CHANGED');
   }
   // 即使超时，也不移除或终止仍存活而未核实的持有者。
@@ -134,4 +219,4 @@ export async function prepare(config){
   fail('START_TIMEOUT');
  }finally{if(lock.isTransaction)lock.exec('ROLLBACK');lock.close()}
 }
-if(import.meta.main){try{console.log(JSON.stringify(await prepare(entryConfig(process.argv.slice(2)))))}catch(error){console.error(JSON.stringify({code:error.code??'PREPARE_FAILED',message:'渠道运营暂时无法准备。请核实本机服务与项目环境后重试。'}));process.exitCode=1}}
+if(import.meta.main){try{console.log(JSON.stringify(await prepare(entryConfig(process.argv.slice(2)),process.env.DOMORE_AUTO_UPDATE?JSON.parse(process.env.DOMORE_AUTO_UPDATE):null)))}catch(error){console.error(JSON.stringify({code:error.code??'PREPARE_FAILED',message:'渠道运营暂时无法准备。请核实本机服务与项目环境后重试。'}));process.exitCode=1}}
