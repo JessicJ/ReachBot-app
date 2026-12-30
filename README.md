@@ -1,6 +1,18 @@
 # ReachBot
 
-安装 ReachBot 请从[主项目的安装说明](https://github.com/JessicJ/ReachBot#get-started)开始。用户只需将主项目地址 `https://github.com/JessicJ/ReachBot.git` 粘贴到 MAH 的「Open Existing Project」仓库地址入口，MAH 会按主项目配置获取本应用组件。运行工作台入口需要 Node.js 24.22.1 或更新版本及 npm。本仓库是应用组件，下面保留开发、运行与验证说明。
+## 让 AI 一句话安装到 MAH
+
+Mac 上已安装 [MAH](https://mah.bot/download) 时，把下面这句话发给能操作本机终端的 Codex、Claude Code 等 AI 助手。
+
+```text
+请按 https://github.com/JessicJ/ReachBot/blob/main/INSTALL.md 将 ReachBot 安装到我本机的 MAH，并验证安装结果。
+```
+
+核对项目来源和可能出现的升级提示，确认后在 MAH 侧栏选择 **ReachBot**。安装无需授权邮箱。
+
+**[手动安装](https://github.com/JessicJ/ReachBot#install-manually)**　登录 MAH，在 **Open Existing Project → Repository Address** 中粘贴主仓地址 `https://github.com/JessicJ/ReachBot.git`。MAH 会自动获取本仓库的应用组件，无需单独导入。工作台需要 Node.js 24.22.1 或更新版本及 npm。
+
+## 应用组件与开发说明
 
 当前后端保留基础能力、官网资料、媒体发现、编辑部账本、投稿写作、受控提交、回信与一次跟进、启停预算、不可变日报和端到端受控验证。四页渠道工作台通过唯一适配层复用这些业务事实，日常界面为收件与待办、分发任务、产品与素材、设置。95 项建设目录、十一项历史及完整模拟验证能力保留在后端公开投影与验证入口，生产页面不再承载旧三页和工程建设面板。受控提交始终隔离。真实候选通过独立的 [Gmail 设置与授权](docs/gmail.md) 投递，默认关闭。
 
